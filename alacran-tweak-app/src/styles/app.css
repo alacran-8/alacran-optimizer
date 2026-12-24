@@ -3678,6 +3678,7 @@ button.tile:hover {
   }
 }
 
+.main :is(h1, h2):focus,
 .sheet:focus {
   outline: none;
 }

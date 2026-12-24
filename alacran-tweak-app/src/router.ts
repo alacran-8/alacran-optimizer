@@ -56,7 +56,19 @@ async function paint(route: Route): Promise<void> {
     next.textContent = t("common.error");
   }
   if (my !== token) return; // a newer navigation won
+  const from = document.activeElement;
+  const inside = container.contains(from);
   container.replaceChildren(next);
+  if (inside) keepFocus(next, from!);
+}
+
+/** The old page took the keyboard's place with it: back to the same menu item, or to the heading. */
+function keepFocus(page: HTMLElement, from: Element): void {
+  const same = from.matches(".nav") ? ".nav.on" : from.matches(".tab") ? ".tab.on" : null;
+  const to = (same && page.querySelector<HTMLElement>(same)) || page.querySelector<HTMLElement>(".main h1, .main h2");
+  if (!to) return;
+  if (!same) to.tabIndex = -1;
+  to.focus({ preventScroll: true });
 }
 
 export async function go(route: Route): Promise<void> {
