@@ -4,7 +4,7 @@ import { errorText } from "../apply";
 import { catalogViews } from "../data";
 import { h } from "../dom";
 import { getLang, t } from "../i18n";
-import { batteryBand, batteryLeft, stopKind } from "../logic";
+import { batteryBand, batteryLeft, stopDays, stopKind } from "../logic";
 import { pageHead, withSidebar } from "./layout";
 import { formatDate } from "./shared";
 
@@ -70,17 +70,31 @@ const appRow = (a: AppCrash) =>
       .join(", "),
   );
 
+/** The last 30 days at a glance; the list below names each day. */
+function monthStrip(stops: Stop[]): HTMLElement {
+  const days = stopDays(stops.map((s) => s.at), new Date());
+  const strip = h("div", "days", ...days.map((hit) => h("i", hit ? "hit" : "")));
+  strip.setAttribute("aria-hidden", "true");
+  return h(
+    "div",
+    "month",
+    strip,
+    h("div", "days-ends", h("span", "", t("crashes.monthAgo")), h("span", "", t("crashes.today"))),
+  );
+}
+
 export async function renderCrashes(el: HTMLElement): Promise<void> {
   const main = withSidebar(el, await catalogViews(), "tools");
   main.append(pageHead(t("crashes.title"), t("crashes.subtitle")));
   try {
     const { stops, apps } = await readCrashes();
-    const section = (title: string, rows: HTMLElement[], none: string) => [
+    const section = (title: string, rows: HTMLElement[], none: string, top: HTMLElement | null = null) => [
       h("h3", "section-label", title),
+      ...(top ? [top] : []),
       rows.length ? h("div", "tool-list", ...rows) : h("p", "", none),
     ];
     main.append(
-      ...section(t("crashes.stops"), stops.map(stopRow), t("crashes.noStops")),
+      ...section(t("crashes.stops"), stops.map(stopRow), t("crashes.noStops"), stops.length ? monthStrip(stops) : null),
       ...section(t("crashes.apps"), apps.map(appRow), t("crashes.noApps")),
       ...(apps.length ? [h("p", "fine", t("crashes.advice"))] : []),
     );

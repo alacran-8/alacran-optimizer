@@ -40,6 +40,33 @@ function slidePill(side: HTMLElement): HTMLElement {
   return pill;
 }
 
+let lastTab: { group: string; left: number; width: number } | null = null;
+
+/** The line under the open tab slides over from the tab that was open before. */
+export function slideTab(tabs: HTMLElement, group: string): void {
+  const line = h("span", "tab-line");
+  const place = () => {
+    const on = tabs.querySelector<HTMLElement>(".tab.on");
+    if (!on || !tabs.isConnected) return;
+    const { offsetLeft: left, offsetWidth: width } = on;
+    line.style.left = `${left}px`;
+    line.style.top = `${on.offsetTop + on.offsetHeight - 2}px`;
+    line.style.width = `${width}px`;
+    if (lastTab?.group === group && lastTab.left !== left && !reducedMotion()) {
+      line.animate(
+        [
+          { transform: `translateX(${lastTab.left - left}px) scaleX(${lastTab.width / width})` },
+          { transform: "none" },
+        ],
+        { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" },
+      );
+    }
+    lastTab = { group, left, width };
+  };
+  tabs.append(line);
+  new ResizeObserver(place).observe(tabs); // first call: once the page is attached
+}
+
 /**
  * Renders the sidebar into `el` and returns the content panel.
  * `active` is a route ("home", "restore", "category/network", ...).

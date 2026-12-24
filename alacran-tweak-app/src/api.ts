@@ -405,7 +405,10 @@ export interface Thermal {
 export interface LoadSample {
   second: number;
   total: number;
+  /** Percent of the fastest second so far. */
   speed: number;
+  /** Raw work of this second, comparable only within one test. */
+  work: number;
   cpu_c: number | null;
 }
 

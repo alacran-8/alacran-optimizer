@@ -2,27 +2,35 @@
 import { readThermal, runLoadTest, type LoadResult, type LoadSample, type Thermal } from "../api";
 import { errorText } from "../apply";
 import { progressBar } from "../components/progress";
+import { speedTrace, type Trace } from "../components/trace";
 import { catalogViews, lockWhileBusy, pageJob, stopJob } from "../data";
 import { button, h, ic } from "../dom";
 import { t } from "../i18n";
-import { dropBand, tempBand } from "../logic";
+import { dropBand, loadAdvice, tempBand } from "../logic";
 import { pageHead, withSidebar } from "./layout";
 
 const deg = (c: number | null) => (c === null ? t("thermal.unknown") : `${Math.round(c)} °C`);
 
 const meaning = (c: number) => t(`thermal.band.${tempBand(c)}`);
 
+/** 0 to 100 °C; the note above it names the same band in words. */
+function heatBar(c: number): HTMLElement {
+  const fill = h("span", `tube-fill heat-${tempBand(c)}`);
+  fill.style.width = `${Math.max(0, Math.min(100, c))}%`;
+  return h("span", "tube", fill);
+}
+
 function readings(r: Thermal): HTMLElement[] {
-  const row = (name: string, value: string, note: string) =>
+  const row = (name: string, value: string, note: string, c: number | null = null) =>
     h(
       "div",
       "tool",
-      h("div", "tool-tx", h("b", "", name), h("p", "", note)),
+      h("div", "tool-tx", h("b", "", name), h("p", "", note), c === null ? null : heatBar(c)),
       h("span", "reading num", value),
     );
   return [
-    row(t("thermal.cpu"), deg(r.cpu_c), r.cpu_c === null ? t("thermal.cpuMissing") : `${meaning(r.cpu_c)} ${t("thermal.cpuNote")}`),
-    ...r.gpus.map((g) => row(g.name, deg(g.celsius), meaning(g.celsius))),
+    row(t("thermal.cpu"), deg(r.cpu_c), r.cpu_c === null ? t("thermal.cpuMissing") : `${meaning(r.cpu_c)} ${t("thermal.cpuNote")}`, r.cpu_c),
+    ...r.gpus.map((g) => row(g.name, deg(g.celsius), meaning(g.celsius), g.celsius)),
     ...(r.cpu_speed === null
       ? []
       : [
@@ -45,7 +53,7 @@ function result(r: LoadResult): HTMLElement {
     "answer",
     h("h3", "", t(`thermal.result.${dropBand(r.drop)}`)),
     h("p", "num", `${t("thermal.drop", { drop: Math.round(r.drop) })} ${heat}`),
-    h("p", "", t(`thermal.advice.${dropBand(r.drop)}`)),
+    h("p", "", t(`thermal.advice.${loadAdvice(r)}`)),
   );
 }
 
@@ -65,6 +73,7 @@ export async function renderThermal(el: HTMLElement): Promise<void> {
     const barHost = h("div", "bar-host");
     const bar = progressBar(barHost, t("thermal.testing"));
     const now = h("p", "num", t("thermal.testing"));
+    let trace: Trace | null = null;
     test.replaceChildren(
       now,
       barHost,
@@ -73,11 +82,16 @@ export async function renderThermal(el: HTMLElement): Promise<void> {
     try {
       const res = await pageJob<LoadSample, LoadResult>(test, runLoadTest, (s) => {
         bar.set((s.second / s.total) * 100);
+        if (!trace) {
+          trace = speedTrace(s.total);
+          test.append(trace.el); // below the stop button, which must stay in view
+        }
+        trace.add(s.second, s.work);
         now.textContent =
           t("thermal.sample", { speed: Math.round(s.speed) }) +
           (s.cpu_c === null ? "" : `, ${deg(s.cpu_c)}`);
       });
-      idle(...(res ? [result(res)] : []));
+      idle(...(res ? [result(res)] : []), ...(res && trace ? [(trace as Trace).el] : []));
     } catch (e) {
       idle(h("p", "job-err", errorText(e)));
     }

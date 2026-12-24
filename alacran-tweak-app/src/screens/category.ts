@@ -25,7 +25,7 @@ import {
 } from "../logic";
 import * as router from "../router";
 import { summaryOf } from "../summaries";
-import { pageHead, withSidebar } from "./layout";
+import { pageHead, slideTab, withSidebar } from "./layout";
 import { meter } from "./shared";
 
 const VENDORS: (Vendor | null)[] = ["nvidia", "amd", "intel", null];
@@ -237,6 +237,7 @@ export async function renderCategory(el: HTMLElement, id = ""): Promise<void> {
       }),
     );
     tabs.setAttribute("aria-label", t(`group.${group!.id}`));
+    slideTab(tabs, group!.id);
     bar.append(tabs);
   }
 

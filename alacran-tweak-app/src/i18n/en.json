@@ -593,6 +593,8 @@
     "testStart": "Start the 45 second test",
     "testing": "Loading the processor",
     "sample": "Speed {speed}%",
+    "traceTitle": "Processor speed during the test",
+    "seconds": "{n} s",
     "heat": "The temperature went from {from} to {to} degrees.",
     "drop": "By the end of the test the speed was {drop}% lower than at the start.",
     "result": {
@@ -602,6 +604,7 @@
     },
     "advice": {
       "good": "The cooling was sufficient in this test.",
+      "hot": "Speed held up, but the processor got very hot. Clear the air vents and clean out the dust.",
       "normal": "This is normal for laptops. Raising the back a little helps.",
       "bad": "First clean the dust from the air vents. If that does not help, the thermal paste may need replacing."
     },
@@ -646,7 +649,7 @@
       "offline": "Check your connection. Some networks block measuring packets; if web pages open, that may be the reason."
     },
     "dnsHeading": "DNS servers",
-    "dnsWhat": "DNS finds the address of web sites. A faster one opens pages sooner, it does not change latency in games.",
+    "dnsWhat": "DNS finds the address of web sites. A faster one opens pages sooner, it does not change latency in games. A shorter bar is faster.",
     "yourServer": "Your current server",
     "current": "in use",
     "better": "{name} is faster for you. You can enter {address} as the DNS server in Windows network settings.",
@@ -730,6 +733,8 @@
     }
   },
   "crashes": {
+    "monthAgo": "30 days ago",
+    "today": "Today",
     "title": "Crashes",
     "short": "Blue screens and crashed programs of the last 30 days.",
     "subtitle": "The last 30 days, from Windows' own records.",

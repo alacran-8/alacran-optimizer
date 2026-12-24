@@ -34,6 +34,12 @@ function report(r: NetReport): HTMLElement[] {
       h("td", "", t("common.percent", { n: Math.round(s.loss) })),
     );
   const wifi = r.connection?.wifi ?? false;
+  const slowest = Math.max(1, ...r.dns.map((d) => d.ms ?? 0));
+  const speedBar = (v: number) => {
+    const fill = h("span", "tube-fill");
+    fill.style.width = `${(v / slowest) * 100}%`;
+    return h("span", "tube", fill);
+  };
   return [
     h(
       "div",
@@ -85,6 +91,7 @@ function report(r: NetReport): HTMLElement[] {
                 d.current ? h("span", "tag ok", t("internet.current")) : null,
               ),
               h("p", "num selectable", d.address),
+              d.ms === null ? null : speedBar(d.ms),
             ),
             h("span", "reading num", ms(d.ms)),
           ),

@@ -227,6 +227,8 @@ export async function renderDisk(el: HTMLElement): Promise<void> {
       );
       if (map) last = { drive, map };
       show();
+      // Below the drive list a small window would cut the map in half.
+      if (map) body.querySelector(".map-top")?.scrollIntoView({ block: "start" });
     } catch (e) {
       show(errorText(e));
     }

@@ -8,6 +8,9 @@ import type {
   TweakView,
 } from "./api";
 import {
+  stopDays,
+  loadAdvice,
+  relativeSpeed,
   errorKind, batteryBand, batteryLeft, diskKind, fold, rankMatches, stopKind, tempBand } from "./logic";
 import {
   appendScanHistory,
@@ -666,5 +669,27 @@ describe("errorKind", () => {
       ["something else", null],
     ];
     for (const [text, kind] of cases) expect(errorKind(text), text).toBe(kind);
+  });
+});
+
+describe("tool charts", () => {
+  it("does not call cooling fine when the test ran very hot", () => {
+    expect(loadAdvice({ drop: 6, max_c: 102 })).toBe("hot");
+    expect(loadAdvice({ drop: 6, max_c: 80 })).toBe("good");
+    expect(loadAdvice({ drop: 6, max_c: null })).toBe("good");
+    expect(loadAdvice({ drop: 30, max_c: 102 })).toBe("bad");
+  });
+
+  it("shows a slow start as slow once a faster second follows", () => {
+    expect(relativeSpeed([40, 50, 25])).toEqual([80, 100, 50]);
+    expect(relativeSpeed([0, 0])).toEqual([0, 0]);
+  });
+
+  it("puts stops on their local day and ignores older ones", () => {
+    const now = new Date(2026, 11, 25, 9);
+    const at = (d: number, hour: number) => new Date(2026, 11, d, hour).toISOString();
+    const days = stopDays([at(25, 1), at(24, 23), at(24, 2), new Date(2026, 10, 25).toISOString()], now);
+    expect(days).toHaveLength(30);
+    expect(days.flatMap((hit, i) => (hit ? [i] : []))).toEqual([28, 29]);
   });
 });

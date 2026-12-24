@@ -618,6 +618,29 @@ export function dropBand(drop: number): "good" | "normal" | "bad" {
   return drop < 10 ? "good" : drop <= 25 ? "normal" : "bad";
 }
 
+/** Each second as a percent of the fastest one of the whole test. */
+export function relativeSpeed(work: readonly number[]): number[] {
+  const best = Math.max(0, ...work);
+  return work.map((w) => (best > 0 ? (w / best) * 100 : 0));
+}
+
+/** Which of the last 30 days had a stop, oldest first; the last one is today. */
+export function stopDays(dates: readonly string[], now: Date): boolean[] {
+  const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000;
+  const days = Array<boolean>(30).fill(false);
+  for (const at of dates) {
+    const ago = day(now) - day(new Date(at));
+    if (ago >= 0 && ago < 30) days[29 - ago] = true;
+  }
+  return days;
+}
+
+/** Steady speed at a very high temperature is not "cooling is fine". */
+export function loadAdvice(r: { drop: number; max_c: number | null }): "good" | "hot" | "normal" | "bad" {
+  const band = dropBand(r.drop);
+  return band === "good" && r.max_c !== null && tempBand(r.max_c) === "hot" ? "hot" : band;
+}
+
 // ---- internet test ----------------------------------------------------------
 
 export type NetVerdict = "offline" | "router" | "loss" | "jitter" | "slow" | "good";

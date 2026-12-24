@@ -603,7 +603,7 @@ export function installMock(): void {
       case "read_thermal":
         return { cpu_c: 71.4, gpus: [{ name: "NVIDIA GeForce RTX 5080 Laptop GPU", celsius: 58 }], cpu_speed: 164, limited: false };
       case "run_load_test":
-        await steps(a.onProgress, 10, (i) => ({ second: i, total: 10, speed: 100 - i, cpu_c: 70 + i }));
+        await steps(a.onProgress, 10, (i) => ({ second: i, total: 10, speed: 100 - i, work: 100 - i, cpu_c: 70 + i }));
         return { drop: 14, start_c: 71, max_c: 96 };
       case "run_net_test":
         await steps(a.onProgress, 10, (i) => i * 10);

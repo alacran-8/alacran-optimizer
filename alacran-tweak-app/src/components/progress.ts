@@ -1,4 +1,6 @@
 // Flat horizontal progress bar (no circular progress ring).
+import { t } from "../i18n";
+
 export interface ProgressBar {
   el: HTMLElement;
   set(pct: number): void;
@@ -27,7 +29,7 @@ export function progressBar(parent: HTMLElement, label = ""): ProgressBar {
 
   const pctEl = document.createElement("span");
   pctEl.className = "progress-pct num";
-  pctEl.textContent = "0%";
+  pctEl.textContent = t("common.percent", { n: 0 });
 
   el.append(track, pctEl);
   parent.appendChild(el);
@@ -39,7 +41,7 @@ export function progressBar(parent: HTMLElement, label = ""): ProgressBar {
     value = Math.max(0, Math.min(100, pct));
     bar.style.width = `${value}%`;
     const rounded = Math.round(value);
-    pctEl.textContent = `${rounded}%`;
+    pctEl.textContent = t("common.percent", { n: rounded });
     track.setAttribute("aria-valuenow", String(rounded));
   };
 

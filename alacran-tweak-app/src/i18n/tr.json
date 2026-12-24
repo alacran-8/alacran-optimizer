@@ -593,6 +593,8 @@
     "testStart": "45 saniyelik testi başlat",
     "testing": "İşlemci zorlanıyor",
     "sample": "Hız %{speed}",
+    "traceTitle": "Test boyunca işlemci hızı",
+    "seconds": "{n} sn",
     "heat": "Sıcaklık {from} dereceden {to} dereceye çıktı.",
     "drop": "Test sonunda hız, başlangıca göre %{drop} düştü.",
     "result": {
@@ -602,6 +604,7 @@
     },
     "advice": {
       "good": "Bu testte soğutma yeterli kaldı.",
+      "hot": "Hız korundu ama işlemci çok ısındı. Havalandırma deliklerini aç, tozunu temizle.",
       "normal": "Dizüstülerde bu normaldir. Arkasını biraz yükseltmek yardımcı olur.",
       "bad": "Önce havalandırma deliklerindeki tozu temizle. Düzelmezse termal macunun yenilenmesi gerekebilir."
     },
@@ -646,7 +649,7 @@
       "offline": "Bağlantını kontrol et. Bazı ağlar ölçüm paketlerini engeller; sayfalar açılıyorsa sorun bu olabilir."
     },
     "dnsHeading": "DNS sunucuları",
-    "dnsWhat": "DNS, sitelerin adresini bulur. Hızlısı sayfaları daha çabuk açar, oyundaki gecikmeyi değiştirmez.",
+    "dnsWhat": "DNS, sitelerin adresini bulur. Hızlısı sayfaları daha çabuk açar, oyundaki gecikmeyi değiştirmez. Kısa çubuk daha hızlıdır.",
     "yourServer": "Şu anki sunucun",
     "current": "kullanılıyor",
     "better": "{name} sende daha hızlı. Windows ağ ayarlarında DNS sunucusu olarak {address} yazabilirsin.",
@@ -730,6 +733,8 @@
     }
   },
   "crashes": {
+    "monthAgo": "30 gün önce",
+    "today": "Bugün",
     "title": "Çökmeler",
     "short": "Son 30 günün mavi ekranları ve kapanan programları.",
     "subtitle": "Son 30 gün, Windows'un kendi kayıtlarından.",

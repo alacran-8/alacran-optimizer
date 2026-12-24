@@ -124,6 +124,8 @@ pub struct LoadSample {
     pub total: u32,
     /// Speed as a percent of the fastest second so far.
     pub speed: f64,
+    /// Work done in this second; only its ratio to the other seconds means something.
+    pub work: f64,
     pub cpu_c: Option<f64>,
 }
 
@@ -181,6 +183,7 @@ pub fn load_test(
                 second,
                 total: LOAD_SECONDS,
                 speed: if best > 0.0 { v / best * 100.0 } else { 0.0 },
+                work: v,
                 cpu_c,
             });
             Ok(())
