@@ -19,6 +19,7 @@ export function openSheet(wide = false): Sheet {
   const panel = glass(h("div", wide ? "sheet sheet-wide" : "sheet", body));
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-modal", "true");
+  panel.tabIndex = -1;
   const overlay = h("div", "sheet-overlay", panel);
   let dismissable = true;
   let done!: () => void;
@@ -63,7 +64,10 @@ export function openSheet(wide = false): Sheet {
       void body.offsetWidth; // restart the animation
       body.classList.add("swap");
       body.replaceChildren(...nodes);
-      body.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+      const title = body.querySelector("h3")?.textContent ?? body.querySelector("input")?.ariaLabel;
+      panel.setAttribute("aria-label", title ?? "");
+      // Without a main control (progress) the panel itself keeps the focus.
+      (body.querySelector<HTMLElement>("[data-autofocus]") ?? panel).focus();
     },
     setDismissable(v) {
       dismissable = v;

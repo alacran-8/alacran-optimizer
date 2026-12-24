@@ -18,10 +18,14 @@ function confirm(opts: ConfirmOptions): Promise<boolean> {
     glass(box);
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "modal-title");
+    box.setAttribute("aria-describedby", "modal-text");
 
     const h = document.createElement("h3");
+    h.id = "modal-title";
     h.textContent = opts.title;
     const p = document.createElement("p");
+    p.id = "modal-text";
     p.textContent = opts.body;
     const actions = document.createElement("div");
     actions.className = "modal-actions";

@@ -137,6 +137,8 @@
     "errorDetails": "Teknik ayrıntı",
     "runningTitle": "Bilgisayar taranıyor",
     "progress": "{done} / {total} adım",
+    "finished": "Tarama bitti",
+    "finishedScore": "Tarama bitti. Sağlık {score}",
     "stop": "Durdur",
     "stopping": "Durduruluyor...",
     "benchWarning": "Test sırasında bilgisayarı kullanma",

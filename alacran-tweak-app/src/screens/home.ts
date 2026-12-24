@@ -90,6 +90,7 @@ function createHomeRunningView(initial: RunningState, info: SystemInfo): HomeRun
   const pc = progressPc(info);
   const title = h("h3", "stage-h", t("scan.runningTitle"));
   const now = h("p", "stage-p");
+  now.setAttribute("role", "status");
   const stopBtn = button("btn btn-ghost", [ic("stop"), t("scan.stop")], () => void stopScan());
   const el = stage(pc.el, title, now, h("div", "stage-act", stopBtn));
 

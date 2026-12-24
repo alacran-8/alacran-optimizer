@@ -4,7 +4,8 @@
 
 | Sürüm | Destek durumu |
 | --- | --- |
-| 2.x | Destekleniyor |
+| 3.x | Destekleniyor |
+| 2.x | Desteklenmiyor |
 | 1.x | Desteklenmiyor |
 
 ## Güvenlik açığı bildirimi

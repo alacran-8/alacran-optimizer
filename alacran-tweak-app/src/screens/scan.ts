@@ -128,6 +128,7 @@ function createRunningView(initial: RunningState, info: SystemInfo): RunningView
   );
 
   const countEl = h("span", "num scan-run-count");
+  countEl.setAttribute("role", "status");
   const pc = progressPc(info, "pc-sm");
   const benchWarn = h("div", "notice warn", ic("warn"), h("span", "", t("scan.benchWarning")));
 

@@ -11,6 +11,8 @@ import {
   type SystemInfo,
   type TweakView,
 } from "./api";
+import { toast } from "./components/toast";
+import { t } from "./i18n";
 import {
   appendScanHistory,
   isQuietStep,
@@ -192,6 +194,10 @@ export async function startScan(compare = false): Promise<void> {
     };
     saveStoredScan(stored);
     emitScan(finishedState());
+    // The user may be on another page by now.
+    toast(
+      report.health === null ? t("scan.finished") : t("scan.finishedScore", { score: report.health }),
+    );
   } catch (e) {
     const cancelled = isCommandError(e) && e.code === "scan_cancelled";
     emitScan(cancelled ? finishedState() : finishedState(messageOf(e)));

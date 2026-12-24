@@ -2967,6 +2967,9 @@ button.tool > .ic {
     padding-block: 0;
     margin-block: -14px;
   }
+  .scan-result .hero:not(.scan-run-head) {
+    margin-top: 0;
+  }
   .home-body {
     gap: 14px;
   }
@@ -3609,4 +3612,8 @@ button.tile:hover {
   .plan .step-item {
     padding-block: 7px;
   }
+}
+
+.sheet:focus {
+  outline: none;
 }

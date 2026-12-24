@@ -137,6 +137,8 @@
     "errorDetails": "Technical details",
     "runningTitle": "Scanning PC",
     "progress": "{done} / {total} steps",
+    "finished": "Scan finished",
+    "finishedScore": "Scan finished. Health {score}",
     "stop": "Stop",
     "stopping": "Stopping...",
     "benchWarning": "Do not use the computer during the benchmark",
