@@ -24,9 +24,6 @@ Kurulum yok, gizli işlem yok — sadece tek bir `AlacranTweak.exe`.
 
 <br>
 
-> [!IMPORTANT]
-> Bu sayfa **3.0** sürümünü anlatır. 3.0 henüz indirilebilir değil, kaynak kodu burada; **Releases** sayfasındaki son sürüm 2.0.
-
 ## ✨ Neler var?
 
 <table>
@@ -179,8 +176,6 @@ scripts\build.cmd
 <details>
 <summary><b>Read in English</b></summary>
 <br>
-
-> This page describes **3.0**, which is not released yet. The latest download is still 2.0.
 
 A free, single-file tweak app for Windows 10 (21H2+) and Windows 11. Every change shows what it does before you apply it.
 
