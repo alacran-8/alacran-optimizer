@@ -30,15 +30,15 @@
         "en": "Turn off the diagnostic services"
       },
       "description": {
-        "tr": "Tanılama İlkesi Servisi (DPS), onun başlattığı Tanılama Hizmeti/Sistem Ana Bilgisayarı (WdiServiceHost, WdiSystemHost), Tanılama Yürütme Servisi (diagsvc) ve Visual Studio tanılama toplayıcısını (diagnosticshub.standardcollector.service) devre dışı bırakır. Yalnızca DPS sürekli çalışır; kazanç biraz bellektir, oyun performansına ölçülebilir etkisi yoktur. Yeniden başlattıktan sonra geçerli olur.",
-        "en": "Disables the Diagnostic Policy Service (DPS), the Diagnostic Service/System Hosts it starts (WdiServiceHost, WdiSystemHost), the Diagnostic Execution Service (diagsvc) and the Visual Studio diagnostics collector (diagnosticshub.standardcollector.service). Only DPS runs all the time; the gain is a little memory, with no measurable effect on game performance. Takes effect after a restart."
+        "tr": "Tanılama servislerini (DPS, WdiServiceHost, WdiSystemHost, diagsvc, sorun giderme), hata raporu desteğini, program uyumluluk yardımcısını, veri kullanımı ölçümünü, grafik performans izleyicisini ve envanter servisini kapatır. Kazanç biraz bellek ve daha az arka plan işidir; oyunda ölçülebilir fark beklenmez. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the diagnostic services (DPS, WdiServiceHost, WdiSystemHost, diagsvc, troubleshooting), error report support, the program compatibility assistant, data usage metering, the graphics performance monitor and the inventory service. The gain is a little memory and less background work; expect no measurable difference in games. Takes effect after a restart."
       },
       "caution_note": {
-        "tr": "Windows sorun gidericileri ve ağ tanılaması ('Sorunları gider') çalışmaz, Görev Yöneticisi'ndeki 'Uygulama geçmişi' ve pil kullanımı bilgileri güncellenmez. Visual Studio'nun tanılama araçları da çalışmaz.",
-        "en": "Windows troubleshooters and network diagnostics ('Troubleshoot problems') stop working, and Task Manager's 'App history' and battery usage data stop updating. Visual Studio's diagnostic tools stop working too."
+        "tr": "Windows sorun gidericileri ve ağ tanılaması ('Sorunları gider') çalışmaz, Görev Yöneticisi'ndeki 'Uygulama geçmişi' ve pil kullanımı bilgileri güncellenmez. Visual Studio'nun tanılama araçları da çalışmaz. Ayarlar'daki veri kullanımı da ölçülmez.",
+        "en": "Windows troubleshooters and network diagnostics ('Troubleshoot problems') stop working, and Task Manager's 'App history' and battery usage data stop updating. Visual Studio's diagnostic tools stop working too. Data usage in Settings is not measured either."
       },
       "risk": "caution",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "required",
       "one_way": false,
@@ -48,33 +48,15 @@
         { "op": "service_start", "name": "WdiServiceHost", "start": 4 },
         { "op": "service_start", "name": "WdiSystemHost", "start": 4 },
         { "op": "service_start", "name": "diagsvc", "start": 4 },
-        { "op": "service_start", "name": "diagnosticshub.standardcollector.service", "start": 4 }
-      ]
-    },
-    {
-      "id": "svc_print_spooler_off",
-      "category": "services",
-      "title": {
-        "tr": "Yazdırma servislerini kapat",
-        "en": "Turn off the print services"
-      },
-      "description": {
-        "tr": "Yazdırma Biriktiricisi (Spooler) ve yazıcı bildirim servisini (PrintNotify) devre dışı bırakır. Spooler her zaman çalışır ve geçmişte saldırılarda kullanıldı (PrintNightmare); yazıcı kullanmıyorsan kapatmak biraz bellek kazandırır ve saldırı yüzeyini küçültür. Yeniden başlattıktan sonra geçerli olur.",
-        "en": "Disables the Print Spooler (Spooler) and the printer notification service (PrintNotify). Spooler always runs and has been used in attacks (PrintNightmare); if you do not print, turning it off saves a little memory and shrinks the attack surface. Takes effect after a restart."
-      },
-      "caution_note": {
-        "tr": "Hiçbir şey yazdırılamaz: yazıcılar, 'Microsoft Print to PDF' ve faks çalışmaz, bazı programların yazdırma/PDF'ye aktarma menüleri hata verir. Yazdırman gerektiğinde geri al.",
-        "en": "Nothing can be printed: printers, 'Microsoft Print to PDF' and fax stop working, and the print/export-to-PDF menus of some programs show errors. Revert it when you need to print."
-      },
-      "risk": "caution",
-      "in_one_click": false,
-      "new": false,
-      "reboot": "required",
-      "one_way": false,
-      "min_build": 19044,
-      "ops": [
-        { "op": "service_start", "name": "Spooler", "start": 4 },
-        { "op": "service_start", "name": "PrintNotify", "start": 4 }
+        { "op": "service_start", "name": "diagnosticshub.standardcollector.service", "start": 4 },
+        { "op": "service_start", "name": "TroubleshootingSvc", "start": 4 },
+        { "op": "service_start", "name": "svsvc", "start": 4 },
+        { "op": "service_start", "name": "wercplsupport", "start": 4 },
+        { "op": "service_start", "name": "PcaSvc", "start": 4 },
+        { "op": "service_start", "name": "DusmSvc", "start": 4 },
+        { "op": "service_start", "name": "Ndu", "start": 4 },
+        { "op": "service_start", "name": "GraphicsPerfSvc", "start": 4 },
+        { "op": "service_start", "name": "InventorySvc", "start": 4 }
       ]
     },
     {
@@ -89,7 +71,7 @@
         "en": "Stops Windows Update from delivering drivers with quality updates (the ExcludeWUDriversInQualityUpdate policy) and stops Windows from looking for drivers on Windows Update when a new device is connected (SearchOrderConfig = 0). This keeps Windows from replacing the graphics driver you installed with an older one. Windows security updates are not affected."
       },
       "risk": "safe",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "none",
       "one_way": false,
@@ -127,7 +109,7 @@
         "en": "Security risk: updates that fix security holes no longer arrive on their own. If you do not update by hand regularly (at least once a month), your PC stays open to known attacks. Some editions and enterprise management may ignore this policy."
       },
       "risk": "caution",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "recommended",
       "one_way": false,

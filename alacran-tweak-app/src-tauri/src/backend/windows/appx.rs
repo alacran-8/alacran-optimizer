@@ -32,6 +32,21 @@ pub fn wildcard_match(pattern: &str, text: &str) -> bool {
     p[pi..].iter().all(|&c| c == '*')
 }
 
+/// Family names of the packages installed for the interactive user, who must be
+/// the process account.
+pub fn installed(interactive_sid: &str) -> Result<Vec<String>> {
+    super::session::require_process_is_user(interactive_sid)?;
+    let _com = ComGuard::new()?;
+    let packages = PackageManager::new()
+        .and_then(|pm| pm.FindPackagesByUserSecurityId(&HSTRING::new()))
+        .context("cannot list installed packages")?;
+    let mut names = Vec::new();
+    for pkg in packages {
+        names.push(pkg.Id()?.FamilyName()?.to_string_lossy());
+    }
+    Ok(names)
+}
+
 /// Removes every package of the interactive user (who must be the process
 /// account) whose family name matches
 /// `pattern`. Returns the number removed; any failed removal is an error that
@@ -76,7 +91,11 @@ pub fn remove(pattern: &str, interactive_sid: &str) -> Result<u32> {
                 }
             });
         match outcome {
-            Ok(()) => removed += 1,
+            Ok(()) => {
+                removed += 1;
+                // Keeps it from coming back for new accounts; needs admin rights, so best effort.
+                let _ = pm.DeprovisionPackageForAllUsersAsync(&family).and_then(|op| op.get());
+            }
             Err(e) => failed.push(format!("{full}: {e}")),
         }
     }

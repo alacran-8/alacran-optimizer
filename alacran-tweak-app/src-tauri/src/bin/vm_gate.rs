@@ -106,8 +106,11 @@ fn load(path: &str) -> Result<BTreeMap<String, Value>> {
 
 /// The option the UI preselects (logic.ts `chosenOptionId`): `ram_gb` picks the
 /// smallest "<n>gb" option not below installed RAM, else the largest; otherwise
-/// `None` lets the engine use `default_option`.
+/// `None` lets the engine use `default_option`. `laptop` picks "laptop" or "desktop".
 fn option_for(t: &Tweak, info: &SystemInfo) -> Option<String> {
+    if let Some(id) = engine::laptop_option(t, info) {
+        return Some(id.into());
+    }
     if t.auto_option.as_deref() != Some("ram_gb") {
         return None;
     }
@@ -208,7 +211,11 @@ fn expand(op: &Op, be: &dyn SystemBackend) -> Result<Vec<Op>> {
             name: DX_NAME.into(),
             data: RegData::Dword(0),
         }],
-        Op::AppxRemove { .. } | Op::Cleanup { .. } => vec![],
+        Op::AppxRemove { .. }
+        | Op::Cleanup { .. }
+        | Op::AppUninstall { .. }
+        | Op::WindowsFeature { .. }
+        | Op::RegSetEach { .. } => vec![],
         other => vec![other.clone()],
     })
 }

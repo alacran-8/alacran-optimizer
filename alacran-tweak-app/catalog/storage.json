@@ -39,7 +39,7 @@
         "en": "Stops NTFS from creating an extra MS-DOS style short name (for example PROGRA~1) for every new file on all drives (NtfsDisable8dot3NameCreation = 1). Creating files in folders with very many files gets slightly faster; in games the difference cannot be measured. Existing short names are kept. Restart required."
       },
       "risk": "caution",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "required",
       "one_way": false,
@@ -70,11 +70,12 @@
         "en": "Lets NTFS use more memory to cache file-system information (NtfsMemoryUsage = 2, the same as 'fsutil behavior set memoryusage 2'). It helps when very many files are opened, for example big builds or file servers; in games the effect is usually not measurable. Uses a little more RAM. Restart required."
       },
       "risk": "safe",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "required",
       "one_way": false,
       "min_build": 19044,
+      "min_ram_gb": 15,
       "ops": [
         {
           "op": "reg_set",

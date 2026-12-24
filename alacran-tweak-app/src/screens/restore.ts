@@ -6,53 +6,58 @@ import {
   runTool,
   type SessionList,
   type SessionSummary,
+  type TweakView,
 } from "../api";
-import { errorText, runRevert } from "../apply";
+import { changeName, errorText, runRevert } from "../apply";
 import { modal } from "../components/modal";
 import { openSheet } from "../components/sheet";
 import { toast } from "../components/toast";
 import { catalogViews, lockWhileBusy, setBlocked } from "../data";
 import { button, h, ic } from "../dom";
-import { getLang, t } from "../i18n";
+import { t } from "../i18n";
 import { pageHead, withSidebar } from "./layout";
+import { formatDate } from "./shared";
 
-function formatDate(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString(getLang() === "tr" ? "tr-TR" : "en-GB", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+/** Names of the settings in a session; old sessions may hold settings that no longer exist. */
+function sessionText(s: SessionSummary, views: TweakView[]): string {
+  if (s.internal) return t("restore.internalSession");
+  const names = [
+    ...new Set(
+      s.tweaks.flatMap((id) => {
+        const name = changeName(id, views);
+        return name ? [name] : [];
+      }),
+    ),
+  ];
+  if (!names.length) return t("restore.changes", { count: s.count });
+  const shown = names.slice(0, 3).join(", ");
+  return names.length > 3 ? t("drift.more", { names: shown, count: names.length - 3 }) : shown;
 }
 
-function sessionCard(s: SessionSummary, i: number): HTMLElement {
+function sessionCard(s: SessionSummary, views: TweakView[]): HTMLElement {
   const date = formatDate(s.created);
   const revert = lockWhileBusy(
-    button("btn btn-ghost btn-sm", [ic("restore"), t("restore.revert")], async () => {
+    button("btn btn-ghost btn-sm", t("restore.revert"), async () => {
       const ok = await modal.confirm({
         title: t("restore.sessionTitle"),
         body: t("restore.sessionBody", { date, count: s.count }),
         confirmText: t("restore.revert"),
         danger: true,
       });
-      if (ok) void runRevert(openSheet(), () => revertSession(s.id));
+      if (ok) void runRevert(openSheet(), revertSession(s.id));
     }),
   );
-  setBlocked(revert, s.reverted);
   const el = h(
     "div",
     s.reverted ? "session reverted" : "session",
-    h("div", "session-ic", ic(s.reverted ? "check" : "restore")),
     h(
       "div",
       "session-tx",
       h("b", "", date),
-      h("span", "", s.internal ? t("restore.internalSession") : t("restore.changes", { count: s.count })),
+      h("span", "", sessionText(s, views)),
     ),
-    s.reverted ? h("span", "tag ok", t("restore.reverted")) : null,
-    revert,
+    s.reverted ? h("span", "session-done", ic("check"), t("restore.reverted")) : revert,
   );
-  el.style.setProperty("--i", String(Math.min(i, 14)));
   return el;
 }
 
@@ -89,7 +94,7 @@ export async function renderRestore(el: HTMLElement): Promise<void> {
   );
 
   main.append(
-    pageHead("restore", t("restore.title"), t("restore.subtitle")),
+    pageHead(t("restore.title"), t("restore.subtitle")),
     h("div", "toolbar", all, rstrui),
   );
 
@@ -113,5 +118,19 @@ export async function renderRestore(el: HTMLElement): Promise<void> {
     main.append(h("div", "empty", ic("restore", "ic empty-ic"), h("p", "", t("restore.empty"))));
     return;
   }
-  main.append(h("div", "rows", ...sessions.map(sessionCard)));
+  const list = (items: SessionSummary[]) =>
+    h("div", "rows", ...items.map((s) => sessionCard(s, views)));
+  const own = sessions.filter((s) => s.internal);
+  const changes = sessions.filter((s) => !s.internal);
+  if (changes.length) main.append(list(changes));
+  // The program's own bookkeeping: out of the way, but still revertable.
+  if (own.length)
+    main.append(
+      h(
+        "details",
+        "own-sessions",
+        h("summary", "", ic("chevron", "ic chev"), t("restore.internalGroup", { count: own.length })),
+        list(own),
+      ),
+    );
 }

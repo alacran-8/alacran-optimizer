@@ -88,6 +88,15 @@ pub fn key_exists(h: Hive, sid: &str, path: &str) -> Result<bool> {
     Ok(open(h, sid, path, KEY_QUERY_VALUE)?.is_some())
 }
 
+pub fn subkeys(h: Hive, sid: &str, path: &str) -> Result<Vec<String>> {
+    let Some(key) = open(h, sid, path, KEY_READ)? else {
+        return Ok(Vec::new());
+    };
+    key.enum_keys()
+        .collect::<std::io::Result<_>>()
+        .with_context(|| format!("cannot list {}", display(h, path)))
+}
+
 pub fn set(h: Hive, sid: &str, path: &str, name: &str, data: &RegData) -> Result<()> {
     let (root, sub) = locate(h, sid, path)?;
     if sub.is_empty() {

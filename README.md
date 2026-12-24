@@ -9,14 +9,14 @@
 [![Lisans](https://img.shields.io/badge/Lisans-MIT-2b2b2b?style=for-the-badge)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/alacran-8/alacran-tweaking-tool/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/alacran-8/alacran-tweaking-tool/actions/workflows/ci.yml)
 
-**Türkçe** · [English](#-english) · [Geliştiricinin portfolyosu](https://alacran.vercel.app)
+**Türkçe** · [English](#-english) · [Geliştiricinin portfolyosu](https://dilsadseker.dev)
 
 </div>
 
 <br>
 
 Oyun ve sistem ayarlarını tek bir pencereden, **ne yaptığını görerek** ve **istediğin an geri alarak** değiştir.<br>
-Kurulum yok, internet yok, gizli işlem yok — sadece tek bir `AlacranTweak.exe`.
+Kurulum yok, gizli işlem yok — sadece tek bir `AlacranTweak.exe`.
 
 <div align="center">
 <img src="docs/assets/screenshot.png" alt="Alacran Tweak Tool ana ekran" width="88%">
@@ -24,20 +24,37 @@ Kurulum yok, internet yok, gizli işlem yok — sadece tek bir `AlacranTweak.exe
 
 <br>
 
+> [!IMPORTANT]
+> Bu sayfa **3.0** sürümünü anlatır. 3.0 henüz indirilebilir değil, kaynak kodu burada; **Releases** sayfasındaki son sürüm 2.0.
+
 ## ✨ Neler var?
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### ⚡ Tek tıkla optimizasyon
-**OPTİMİZE ET** düğmesi yalnızca güvenli ayarları uygular. Neyin değişeceğini uygulamadan önce listeler.
+### 🩺 Bilgisayarını tara
+12 kontrol ve 5 hız testi, genelde 10 saniyede. İki puan verir: **Sağlık** (seni yavaşlatan ayarlar) ve **Güç** (donanım hızı). Tarama hiçbir ayarı değiştirmez. Son sonuç ana sayfada durur, yeni taramada farkı görürsün.
 
 </td>
 <td width="50%" valign="top">
 
-### ↩️ Her şey geri alınabilir
-Her değişiklikten önce eski değer yedeklenir. **Geri Al** sayfasından tek tek ya da hepsi birden.
+### 🎯 Sorunun yerine götürür
+Bulunan her sorun kaç puan götürdüğünü gösterir. Mümkün olanlarda ilgili Windows sayfasını açan düğme var.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ⚡ Tek tıkla optimizasyon
+**Önerilen ayarları uygula** düğmesi listeyi üçe ayırıp gösterir: geri alınamaz, dikkat gerektirir, güvenli. Hepsi işaretli gelir; istemediğinin işaretini kaldırır ya da tek tıkla yalnız güvenlileri seçersin.
+
+</td>
+<td width="50%" valign="top">
+
+### ↩️ Ayarlar geri alınabilir
+Her değişiklikten önce eski değer yedeklenir. Ayarın kendi düğmesinden tek tek, ya da **Geri Al** sayfasından hepsi birden. Kaldırılan uygulamalar ve silinen dosyalar geri gelmez; bunlar listede ayrı durur.
 
 </td>
 </tr>
@@ -51,7 +68,7 @@ Her ayarın altında sade bir açıklama var: ne işe yarar, ne zaman fark etmez
 <td valign="top">
 
 ### 🛡️ Riskliler ayrı
-Güvenliği etkileyen ayarlar **DİKKAT** etiketli, varsayılan kapalı ve açmadan önce onay ister.
+Güvenliği etkileyen ayarlar **DİKKAT** etiketlidir ve ne kaybettirdiği uygulamadan önce altında yazar.
 
 </td>
 </tr>
@@ -59,13 +76,16 @@ Güvenliği etkileyen ayarlar **DİKKAT** etiketli, varsayılan kapalı ve açma
 <td valign="top">
 
 ### 🎮 Kategoriler
-Ağ · Güç · Oyun · GPU · CPU · Mouse/Klavye · Temizlik · Gizlilik · Diğer — 87 ayar.
+Hız · Oyun · Ağ · Görünüm · Gizlilik ve servisler · Disk ve temizlik: 151 ayar.
 
 </td>
 <td valign="top">
 
 ### 🧰 Araçlar
-SFC, DISM, DNS temizleme, Winsock sıfırlama gibi onarım araçları tek tıkla, görünür pencerede.
+Açılış programları, disk haritası (uzun süredir dokunulmayan büyük dosyalarla), internet testi, sıcaklık testi, pil sağlığı ve son 30 günün çökmeleri. SFC, DISM, DNS temizleme, Winsock sıfırlama gibi onarım araçları tek tıkla, görünür pencerede.
+
+### 🎮 Profiller
+Oyun, Pil ve Sessiz profilleri tek tıkla. Oyun modu açıkken oyun başlayınca Oyun profiline geçer, seçtiğin programları kapatır ve oyun bitince geri açar (program açık kaldığı sürece; istersen pencere kapanınca saatin yanında çalışmaya devam eder).
 
 </td>
 </tr>
@@ -75,8 +95,9 @@ SFC, DISM, DNS temizleme, Winsock sıfırlama gibi onarım araçları tek tıkla
 
 1. **[Releases](https://github.com/alacran-8/alacran-tweaking-tool/releases/latest)** sayfasından `AlacranTweak.exe`'yi indir.
 2. Çift tıkla ve yönetici iznini onayla.
-3. **OPTİMİZE ET**'e bas ya da kategorilere girip istediğin ayarları seç.
-4. Bitince bilgisayarı yeniden başlat.
+3. **Bilgisayarı tara**'ya bas, sonuçlara bak.
+4. **Önerilen ayarları uygula**'ya bas ya da kategorilere girip istediğin ayarları seç.
+5. Bitince bilgisayarı yeniden başlat.
 
 > [!TIP]
 > Önce denemek mi istiyorsun? `AlacranTweak.exe --dry-run` ile aç: her şeyi gösterir ama **hiçbir şeyi değiştirmez**.
@@ -87,7 +108,7 @@ SFC, DISM, DNS temizleme, Winsock sıfırlama gibi onarım araçları tek tıkla
 |---|---|
 | 🧷 **Geri yükleme noktası** | İlk uygulamadan önce Windows geri yükleme noktası oluşturulur. |
 | 💾 **Yedek** | Eski değerler `C:\ProgramData\AlacranTweak\backups` klasöründe saklanır. |
-| 🌐 **İnternet** | Uygulama internete bağlanmaz, bir şey indirmez veya çalıştırmaz. |
+| 🌐 **İnternet** | Uygulama bir şey indirmez veya veri toplamaz. Yalnız sen İnternet testini başlatınca modemine, DNS sunucuna ve 1.1.1.1, 8.8.8.8, 9.9.9.9 adreslerine ölçüm paketi gönderir. |
 | 🧾 **Şeffaflık** | Kaynak kodu bu depoda. Yapılan her işlem `apply.log` dosyasına yazılır. |
 
 > [!NOTE]
@@ -159,13 +180,16 @@ scripts\build.cmd
 <summary><b>Read in English</b></summary>
 <br>
 
-A free, single-file tweak app for Windows 10 (21H2+) and Windows 11. Every change shows what it does and can be undone at any time.
+> This page describes **3.0**, which is not released yet. The latest download is still 2.0.
 
-- **One-click optimise** — the big button applies safe tweaks only, and lists them first.
-- **Everything is revertible** — old values are backed up; restore one by one or all at once.
+A free, single-file tweak app for Windows 10 (21H2+) and Windows 11. Every change shows what it does before you apply it.
+
+- **PC scan** — 12 checks and 5 speed tests give a Health score and a Power score. Scanning changes nothing.
+- **One-click optimise** — the big button lists everything in three groups first: cannot be undone, needs care, safe. All are ticked; untick what you do not want, or keep only the safe ones with one click.
+- **Settings are revertible** — old values are backed up; restore one by one or all at once. Removed apps and deleted files do not come back; the list shows them separately.
 - **Honest texts** — each tweak says what it does and when it makes no difference.
-- **Risky tweaks are separate** — marked **CAUTION**, off by default, confirmation required.
-- **No installer, no network access**, a system restore point before the first apply.
+- **Risky tweaks are separate** — marked **CAUTION**, with what you lose written below them before you apply.
+- **No installer, no downloads, no data collection.** Only the Internet test, when you start it, sends measurement packets to your modem, your DNS server, 1.1.1.1, 8.8.8.8 and 9.9.9.9. A system restore point is created before the first apply.
 
 **Use:** download `AlacranTweak.exe` from [Releases](https://github.com/alacran-8/alacran-tweaking-tool/releases/latest), run it, accept the admin prompt. `--dry-run` shows everything and changes nothing.
 
@@ -176,5 +200,5 @@ A free, single-file tweak app for Windows 10 (21H2+) and Windows 11. Every chang
 ---
 
 <div align="center">
-<sub>MIT Lisansı · <a href="LICENSE">LICENSE</a> · Tauri (MIT / Apache-2.0), threejs-components (ISC), three.js r180 (MIT)</sub>
+<sub>MIT Lisansı · <a href="LICENSE">LICENSE</a> · Tauri (MIT / Apache-2.0), Figtree (SIL OFL 1.1)</sub>
 </div>

@@ -3,7 +3,10 @@
     {
       "id": "new_windowed_game_opt",
       "category": "game",
-      "title": { "tr": "Pencereli oyun optimizasyonu", "en": "Windowed game optimization" },
+      "title": {
+        "tr": "Pencereli oyun optimizasyonu",
+        "en": "Windowed game optimization"
+      },
       "description": {
         "tr": "Pencereli ve çerçevesiz (borderless) DirectX 10/11 oyunlarında gecikmeyi düşürür. Mevcut DirectX tercihlerin korunur. Yalnızca Windows 11.",
         "en": "Lowers input latency in windowed and borderless DirectX 10/11 games. Your existing DirectX preferences are kept. Windows 11 only."
@@ -14,32 +17,21 @@
       "reboot": "none",
       "one_way": false,
       "min_build": 22000,
-      "ops": [{ "op": "dx_global_setting", "key": "SwapEffectUpgradeEnable", "value": "1" }]
-    },
-    {
-      "id": "new_ultimate_power",
-      "category": "power",
-      "title": { "tr": "Ultimate Performance güç planı", "en": "Ultimate Performance power plan" },
-      "description": {
-        "tr": "Gizli Ultimate Performance güç planını oluşturur ve etkinleştirir; işlemci beklemeye geçmez, oyunlarda daha tutarlı performans verir. Dizüstüde pil tüketimi artar, bu yüzden tek tuşla uygulamaya dahil edilmez. Geri alınca önceki plana dönülür.",
-        "en": "Creates and activates the hidden Ultimate Performance power plan so the CPU stays ready and games run more consistently. It drains a laptop battery faster, so it is offered on laptops but kept out of the one-click button. Reverting switches back to your previous plan."
-      },
-      "risk": "safe",
-      "in_one_click": true,
-      "new": true,
-      "reboot": "none",
-      "one_way": false,
-      "min_build": 19044,
-      "laptop": false,
-      "ops": [{ "op": "power_scheme_duplicate_activate", "source": "e9a42b02-d5df-448d-aa00-03f14749eb61" }]
+      "ops": [
+        { "op": "dx_global_setting", "key": "SwapEffectUpgradeEnable", "value": "1" },
+        { "op": "dx_global_setting", "key": "VRROptimizeEnable", "value": "0" }
+      ]
     },
     {
       "id": "new_network_throttling",
       "category": "network",
-      "title": { "tr": "Multimedya ağ kısıtlamasını kaldır", "en": "Remove multimedia network throttling" },
+      "title": {
+        "tr": "Multimedya ağ sınırını standart değere getir",
+        "en": "Set the multimedia network limit to standard"
+      },
       "description": {
-        "tr": "Windows, ses/video çalarken ağ trafiğini sınırlar. Bu ayar sınırı kaldırır; online oyunlarda ve indirmelerde daha az takılma sağlar.",
-        "en": "Windows limits network traffic while media is playing. This removes that limit for smoother online games and downloads."
+        "tr": "Ses ya da video çalarken ağa uygulanan sınırı Windows'un standart değerine (10) getirir. Başka bir araç bu sınırı kaldırdıysa düzeltir. Hiç değiştirilmediyse fark görmezsin.",
+        "en": "Sets the network limit used while media plays to the Windows standard (10). Fixes it if another tool removed the limit. You see no difference if it was never changed."
       },
       "risk": "safe",
       "in_one_click": true,
@@ -53,14 +45,17 @@
           "hive": "hklm",
           "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
           "name": "NetworkThrottlingIndex",
-          "data": { "type": "dword", "value": 4294967295 }
+          "data": { "type": "dword", "value": 10 }
         }
       ]
     },
     {
       "id": "new_fth_off",
       "category": "performance",
-      "title": { "tr": "Fault Tolerant Heap'i kapat", "en": "Turn off Fault Tolerant Heap" },
+      "title": {
+        "tr": "Fault Tolerant Heap'i kapat",
+        "en": "Turn off Fault Tolerant Heap"
+      },
       "description": {
         "tr": "Daha önce çöken uygulamaları Windows'un yavaşlatmasını engeller. Oyunların bir kez çökünce sürekli yavaş çalışmasının önüne geçer.",
         "en": "Stops Windows from slowing down apps that have crashed before, so a game that crashed once does not stay slow afterwards."
@@ -84,13 +79,16 @@
     {
       "id": "new_copilot_recall_off",
       "category": "privacy",
-      "title": { "tr": "Copilot ve Recall'u kapat", "en": "Turn off Copilot and Recall" },
+      "title": {
+        "tr": "Copilot ve Recall'u kapat",
+        "en": "Turn off Copilot and Recall"
+      },
       "description": {
         "tr": "Windows Copilot'u ve Recall'un yapay zekâ ile veri analizini politika ile kapatır. Gizliliğin için ayrı olarak açıp kapatabilirsin.",
         "en": "Turns off Windows Copilot and Recall's AI data analysis through policy. A separate privacy switch you can enable or disable on your own."
       },
       "risk": "safe",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": true,
       "reboot": "recommended",
       "one_way": false,
@@ -108,6 +106,329 @@
           "hive": "hklm",
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
           "name": "DisableAIDataAnalysis",
+          "data": { "type": "dword", "value": 1 }
+        },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsAI\\ClickToDo\\ModelCachingIdle" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsAI\\ClickToDo\\ModelCachingLimit" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsAI\\ClickToDo\\ModelCachingUpdate" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsAI\\Recall\\PolicyConfiguration" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsAI\\Settings\\InitialConfiguration" },
+        { "op": "service_start", "name": "MicrosoftCopilotElevationService", "start": 4 }
+      ]
+    },
+    {
+      "id": "new_audio_ducking_off",
+      "category": "game",
+      "title": {
+        "tr": "Görüşmede oyun sesinin kısılmasını kapat",
+        "en": "Stop calls from lowering game volume"
+      },
+      "description": {
+        "tr": "Windows bir sesli görüşme algılayınca diğer programların sesini kendiliğinden kısar. Bu ayar Ses > İletişim sekmesindeki 'Hiçbir şey yapma' seçeneğini açar. Discord'un kendi ses kısma ayarı ayrıdır, o değişmez.",
+        "en": "When Windows detects a voice call it lowers the volume of other programs. This picks 'Do nothing' in Sound > Communications. Discord's own attenuation setting is separate and stays as it is."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "data": { "type": "dword", "value": 3 }
+        }
+      ]
+    },
+    {
+      "id": "new_delivery_optimization_off",
+      "category": "network",
+      "title": {
+        "tr": "Güncellemeleri başka bilgisayarlarla paylaşmayı kapat",
+        "en": "Stop sharing updates with other PCs"
+      },
+      "description": {
+        "tr": "Windows indirdiği güncellemeleri ağındaki ya da internetteki başka bilgisayarlara gönderebilir ve yükleme hızını kullanır. Bu ayar paylaşımı kapatır (DODownloadMode = 0); güncellemeler yalnız Microsoft'tan inmeye devam eder. Evde birden çok bilgisayar varsa her biri güncellemeyi ayrı indirir.",
+        "en": "Windows can send the updates it downloaded to other PCs on your network or the internet, using your upload speed. This turns sharing off (DODownloadMode = 0); updates still download from Microsoft. If you have several PCs at home, each one downloads updates separately."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "new_start_web_search_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Başlat aramasında web sonuçlarını kapat",
+        "en": "Turn off web results in Start search"
+      },
+      "description": {
+        "tr": "Başlat menüsünde arama yapınca yalnız bilgisayarındaki uygulama, dosya ve ayarlar çıkar. Yazdıkların Bing önerileri için gönderilmez. Etkisini görmek için oturumu kapatıp açman gerekebilir.",
+        "en": "Start menu search shows only apps, files and settings on your PC. What you type is not sent for Bing suggestions. You may need to sign out and back in to see the change."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "new_silent_apps_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Kendiliğinden yüklenen uygulamaları ve ipuçlarını kapat",
+        "en": "Turn off auto-installed apps and tips"
+      },
+      "description": {
+        "tr": "Windows'un sana sormadan tanıtım uygulaması yüklemesini, Başlat menüsündeki uygulama önerilerini ve kullanım ipucu bildirimlerini kapatır. Zaten yüklenmiş uygulamalar silinmez.",
+        "en": "Stops Windows from installing promoted apps without asking, app suggestions in Start and tip notifications. Apps already installed are not removed."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "OemPreInstalledAppsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "new_app_ai_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Paint, Not Defteri ve Tıkla Yap yapay zekâsını kapat",
+        "en": "Turn off AI in Paint, Notepad and Click to Do"
+      },
+      "description": {
+        "tr": "Paint'teki görsel üretme, Not Defteri'ndeki yazı yardımı ve ekrandaki içeriği inceleyen Tıkla Yap (Click to Do) politika ile kapanır. Paint ve Not Defteri normal çalışır. Copilot ve Recall için ayrı ayar vardır.",
+        "en": "Turns off image generation in Paint, writing help in Notepad and Click to Do, which looks at what is on your screen, by policy. Paint and Notepad keep working normally. Copilot and Recall have their own setting."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 22000,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableImageCreator",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableCocreator",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableGenerativeFill",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\WindowsNotepad",
+          "name": "DisableAIFeatures",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableClickToDo",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "new_file_extensions_show",
+      "category": "visual",
+      "title": {
+        "tr": "Dosya uzantılarını göster",
+        "en": "Show file extensions"
+      },
+      "description": {
+        "tr": "Dosya adlarının sonundaki .exe, .pdf, .jpg gibi uzantılar görünür. 'fatura.pdf.exe' gibi belge kılığına girmiş programları fark etmeni sağlar. Açık klasör pencerelerini kapatıp açınca görünür.",
+        "en": "Shows endings such as .exe, .pdf and .jpg in file names. Helps you spot programs disguised as documents, like 'invoice.pdf.exe'. Close and reopen folder windows to see it."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "new_clipboard_history_on",
+      "category": "input",
+      "title": {
+        "tr": "Pano geçmişini aç (Win+V)",
+        "en": "Turn on clipboard history (Win+V)"
+      },
+      "description": {
+        "tr": "Win+V ile kopyaladığın son 25 öğeyi görür ve istediğini yapıştırırsın. Kopyaladığın şifreler de listede kalabilir; liste bilgisayar yeniden başlayınca silinir, sabitlediklerin kalır.",
+        "en": "Press Win+V to see the last 25 items you copied and paste any of them. Copied passwords can stay in the list too; it is cleared on restart, except for pinned items."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Clipboard",
+          "name": "EnableClipboardHistory",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "new_long_paths_on",
+      "category": "storage",
+      "title": {
+        "tr": "Uzun dosya yollarına izin ver",
+        "en": "Allow long file paths"
+      },
+      "description": {
+        "tr": "Destekleyen programlarda 260 karakterlik dosya yolu sınırını kaldırır. Mod klasörleri ve yazılım projelerinde çıkan 'yol çok uzun' hatalarını azaltır. Dosya Gezgini bu sınırı kullanmaya devam eder.",
+        "en": "Removes the 260-character path limit in programs that support it. Reduces 'path too long' errors in mod folders and software projects. File Explorer keeps the limit."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "LongPathsEnabled",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "new_wpbt_off",
+      "category": "services",
+      "title": {
+        "tr": "Anakartın kendiliğinden program yüklemesini engelle",
+        "en": "Block programs installed by the motherboard"
+      },
+      "description": {
+        "tr": "Bazı anakart ve dizüstü üreticileri, Windows temiz kurulsa bile BIOS içinden kendi programını çalıştırabilir (WPBT). Bu ayar o yolu kapatır. Zaten yüklenmiş üretici programlarını silmez.",
+        "en": "Some motherboard and laptop makers can run their own program from the BIOS even on a clean Windows install (WPBT). This closes that path. It does not remove maker software already installed."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Dizüstünde hırsızlık takip yazılımı (ör. Absolute) kullanıyorsan açma; bu yolla çalışır.",
+        "en": "Do not turn this on if your laptop uses anti-theft tracking (such as Absolute); it relies on this path."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "DisableWpbtExecution",
           "data": { "type": "dword", "value": 1 }
         }
       ]

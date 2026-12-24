@@ -7,6 +7,8 @@ use crate::catalog::Vendor;
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct SystemInfo {
     pub build: u32,
+    /// Monthly updates raise only this number (the part after the dot in `winver`).
+    pub revision: u32,
     /// e.g. "24H2".
     pub display_version: String,
     pub edition: String,
@@ -14,6 +16,8 @@ pub struct SystemInfo {
     pub ram_gb: u32,
     pub is_laptop: bool,
     pub interactive_sid: String,
+    /// A browser other than Edge and Internet Explorer is installed.
+    pub other_browser: bool,
 }
 
 /// Installed RAM in whole GiB, rounded to nearest (15.9 GiB usable → 16).
@@ -25,6 +29,40 @@ pub fn ram_gb_from_bytes(bytes: u64) -> u32 {
 /// `BatteryFlag` 128 = "no system battery", 255 = "unknown status".
 pub fn is_laptop_battery_flag(flag: u8) -> bool {
     flag != 128 && flag != 255
+}
+
+/// Program file of a registered browser; the quotes and arguments are dropped.
+fn browser_exe(command: &str) -> Option<&str> {
+    let c = command.trim();
+    let exe = match c.strip_prefix('"') {
+        Some(rest) => rest.split('"').next()?,
+        None => c,
+    };
+    let name = exe.rsplit('\\').next()?.to_lowercase();
+    (!name.is_empty() && !name.starts_with("msedge.exe") && !name.starts_with("iexplore.exe")).then_some(exe)
+}
+
+/// Browsers register here to be offered as the default one; removed ones can
+/// leave their entry behind, so the file must exist too.
+#[cfg(windows)]
+fn has_other_browser(sid: &str) -> bool {
+    use winreg::enums::{HKEY_LOCAL_MACHINE, HKEY_USERS};
+    use winreg::RegKey;
+
+    const CLIENTS: &str = r"SOFTWARE\Clients\StartMenuInternet";
+    [
+        RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(CLIENTS),
+        RegKey::predef(HKEY_USERS).open_subkey(format!(r"{sid}\{CLIENTS}")),
+    ]
+    .into_iter()
+    .flatten()
+    .any(|k| {
+        k.enum_keys().flatten().any(|name| {
+            k.open_subkey(format!(r"{name}\shell\open\command"))
+                .and_then(|c| c.get_value::<String, _>(""))
+                .is_ok_and(|c| browser_exe(&c).is_some_and(|p| std::path::Path::new(p).is_file()))
+        })
+    })
 }
 
 /// Reads the facts from the running system. Every field degrades to its
@@ -46,6 +84,7 @@ pub fn detect() -> SystemInfo {
         info.build = s("CurrentBuildNumber")
             .and_then(|b| b.trim().parse().ok())
             .unwrap_or(0);
+        info.revision = cv.get_value("UBR").unwrap_or(0);
         info.display_version = s("DisplayVersion")
             .or_else(|| s("ReleaseId"))
             .unwrap_or_default();
@@ -66,6 +105,7 @@ pub fn detect() -> SystemInfo {
         info.is_laptop = is_laptop_battery_flag(power.BatteryFlag);
     }
     info.interactive_sid = session::interactive_sid().unwrap_or_default();
+    info.other_browser = has_other_browser(&info.interactive_sid);
     info
 }
 
@@ -79,6 +119,17 @@ mod tests {
         assert_eq!(ram_gb_from_bytes(17_093_496_832), 16); // 15.92 GiB usable
         assert_eq!(ram_gb_from_bytes(8 << 30), 8);
         assert_eq!(ram_gb_from_bytes((3 << 30) + (1 << 29)), 4);
+    }
+
+    #[test]
+    fn edge_and_internet_explorer_are_not_another_browser() {
+        let brave = r"C:\Program Files\Brave\brave.exe";
+        assert_eq!(browser_exe(&format!("\"{brave}\"")), Some(brave));
+        assert_eq!(browser_exe(&format!("\"{brave}\" --x")), Some(brave));
+        assert_eq!(browser_exe(brave), Some(brave));
+        assert_eq!(browser_exe(r#""C:\Edge\Application\msedge.exe""#), None);
+        assert_eq!(browser_exe(r"C:\Program Files\Internet Explorer\iexplore.exe"), None);
+        assert_eq!(browser_exe(""), None);
     }
 
     #[test]

@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use anyhow::{anyhow, bail};
 
 use super::{Result, SystemBackend};
-use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData};
+use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData, UninstallApp};
 
 /// In-memory backend for tests. Registry key paths and value names are
 /// case-insensitive (both stored lower-cased), as on Windows.
@@ -15,14 +15,21 @@ pub struct FakeBackend {
     pub keys: BTreeSet<String>,
     pub services: BTreeMap<String, u32>,
     pub tasks: BTreeMap<String, bool>,
+    /// Tasks that exist but refuse every access.
+    pub locked_tasks: Vec<String>,
     /// (scheme, subgroup, setting) -> (ac, dc)
     pub power: BTreeMap<(String, String, String), (u32, u32)>,
     pub active: String,
     pub bcd: BTreeMap<String, String>,
     pub devices: Vec<(DeviceClass, String)>,
     pub nic_keys: Vec<String>,
+    /// Family names of the installed Store apps.
+    pub apps: Vec<String>,
+    pub features: BTreeMap<String, bool>,
     /// Full key paths (case-insensitive) whose writes fail with "access denied".
     pub fail_on: Vec<String>,
+    /// `power_set` writes the AC value, then fails on the DC one.
+    pub fail_dc: bool,
     pub sid: String,
     /// Human-readable line per successful setter call.
     pub writes: Vec<String>,
@@ -87,6 +94,17 @@ impl SystemBackend for FakeBackend {
         Ok(self.keys.contains(&self.full_key(h, path)))
     }
 
+    fn reg_subkeys(&self, h: Hive, path: &str) -> Result<Vec<String>> {
+        let prefix = self.full_key(h, path) + "\\";
+        Ok(self
+            .keys
+            .iter()
+            .filter_map(|k| k.strip_prefix(&prefix))
+            .filter(|k| !k.contains('\\'))
+            .map(String::from)
+            .collect())
+    }
+
     fn reg_set(&mut self, h: Hive, path: &str, name: &str, data: &RegData) -> Result<()> {
         let key = self.full_key(h, path);
         self.check_write(&key)?;
@@ -127,6 +145,9 @@ impl SystemBackend for FakeBackend {
     }
 
     fn task_enabled_get(&self, path: &str) -> Result<Option<bool>> {
+        if self.locked_tasks.iter().any(|t| t == path) {
+            return Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied).into());
+        }
         Ok(self.tasks.get(path).copied())
     }
 
@@ -158,6 +179,9 @@ impl SystemBackend for FakeBackend {
         if let Some(v) = ac {
             e.0 = v;
         }
+        if self.fail_dc && dc.is_some() {
+            bail!("access denied: dc");
+        }
         if let Some(v) = dc {
             e.1 = v;
         }
@@ -172,6 +196,21 @@ impl SystemBackend for FakeBackend {
     fn set_active_scheme(&mut self, guid: &str) -> Result<()> {
         self.active = guid.to_string();
         self.writes.push(format!("set_active_scheme {guid}"));
+        Ok(())
+    }
+
+    fn scheme_name(&self, guid: &str) -> Result<Option<String>> {
+        let exists = self.active == guid || self.power.keys().any(|(s, _, _)| s == guid);
+        // A copy keeps the name of its source.
+        Ok(exists.then(|| guid.rsplit("-of-").next().unwrap_or(guid).to_string()))
+    }
+
+    fn delete_scheme(&mut self, guid: &str) -> Result<()> {
+        if self.active == guid {
+            bail!("access denied: active plan");
+        }
+        self.power.retain(|(s, _, _), _| s != guid);
+        self.writes.push(format!("delete_scheme {guid}"));
         Ok(())
     }
 
@@ -206,9 +245,32 @@ impl SystemBackend for FakeBackend {
         Ok(())
     }
 
+    fn appx_installed(&self) -> Result<Vec<String>> {
+        Ok(self.apps.clone())
+    }
+
     fn appx_remove(&mut self, pattern: &str) -> Result<u32> {
         self.writes.push(format!("appx_remove {pattern}"));
         Ok(0)
+    }
+
+    fn app_installed(&self, _: UninstallApp) -> Result<bool> {
+        Ok(true)
+    }
+
+    fn app_uninstall(&mut self, app: UninstallApp) -> Result<()> {
+        self.writes.push(format!("app_uninstall {app:?}"));
+        Ok(())
+    }
+
+    fn feature_get(&self, name: &str) -> Result<Option<bool>> {
+        Ok(self.features.get(name).copied())
+    }
+
+    fn feature_set(&mut self, name: &str, enabled: bool) -> Result<()> {
+        self.features.insert(name.into(), enabled);
+        self.writes.push(format!("feature_set {name}={enabled}"));
+        Ok(())
     }
 
     fn cleanup(&mut self, t: CleanupTarget) -> Result<u64> {

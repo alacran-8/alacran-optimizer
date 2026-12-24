@@ -13,20 +13,20 @@ a tweak plus the ops of all its options.
 
 | category | tweaks | ops | one-click | caution | one-way |
 |---|---|---|---|---|---|
-| network | 10 | 28 | 2 | 5 | 0 |
-| power | 4 | 5 | 1 | 1 | 0 |
-| cpu | 7 | 8 | 1 | 3 | 0 |
-| gpu | 3 | 3 | 1 | 2 | 0 |
-| game | 8 | 14 | 3 | 3 | 0 |
-| input | 5 | 15 | 2 | 2 | 0 |
-| visual | 4 | 9 | 3 | 1 | 0 |
-| performance | 11 | 23 | 3 | 5 | 0 |
-| storage | 3 | 3 | 1 | 1 | 0 |
-| usb | 2 | 2 | 1 | 0 | 0 |
-| services | 5 | 12 | 1 | 3 | 0 |
-| privacy | 21 | 103 | 3 | 10 | 8 |
+| network | 10 | 69 | 10 | 1 | 0 |
+| power | 3 | 103 | 3 | 2 | 0 |
+| cpu | 5 | 31 | 5 | 2 | 0 |
+| gpu | 6 | 7 | 6 | 3 | 0 |
+| game | 8 | 27 | 8 | 0 | 0 |
+| input | 6 | 39 | 6 | 0 | 0 |
+| visual | 13 | 45 | 13 | 0 | 0 |
+| performance | 13 | 83 | 13 | 8 | 0 |
+| storage | 10 | 18 | 10 | 2 | 0 |
+| usb | 3 | 11 | 3 | 0 | 0 |
+| services | 26 | 190 | 26 | 16 | 0 |
+| privacy | 43 | 325 | 43 | 10 | 7 |
 | cleanup | 5 | 5 | 2 | 1 | 5 |
-| **total** | **88** | **230** | **24** | **37** | **13** |
+| **total** | **151** | **953** | **148** | **45** | **12** |
 
 This document: every table row below, and the rows that drop something (rows whose reason starts with
 "Not dropped" say where a value went). One row often groups many batch lines and values, so the number of
@@ -734,3 +734,61 @@ with the category `performance`; they act on the `{current}` boot entry only.
 | 5722 | `bcdedit /set nx optout` | The batch label "Disable nx" is wrong: OptOut turns DEP on for every program (the default OptIn covers only Windows components); no performance effect, and it can break old programs. |
 | 5728 | `bcdedit /set bootmenupolicy standard` | Windows default ("Standard"); no faster boot. |
 | 5740, 5743, 5746 | `bcdedit /set {globalsettings} custom:16000067`, `custom:16000069`, `custom:16000068 true` | Cosmetic (hide the boot logo, the spinning animation and boot messages, so boot errors are hidden too); they change `{globalsettings}`, which the app does not edit. |
+
+## Removed on 2026-12-24 (settings now follow the XOS setup)
+
+The catalog now sets what the XOS 0.830 setup sets, written with our own code and texts. The settings below were
+removed: either XOS does not set them, or a wider setting replaced them (power plan, tasks, app removal, printing).
+Undo entries made before this change still work; `src/retired.ts` keeps their names.
+
+- `perf_search_indexer_off`: Turn off the Windows Search indexer
+- `perf_bcd_platform_tick_on`: Force the platform tick
+- `perf_bcd_hypervisor_off`: Turn off the Hyper-V hypervisor and VBS
+- `cpu_min_state_100`: Set minimum processor state to 100%
+- `cpu_core_parking_off`: Turn off core parking
+- `cpu_epp_performance`: Set processor energy preference to maximum performance
+- `cpu_throttle_states_off`: Turn off processor throttle states (T-states)
+- `game_fso_off`: Turn off fullscreen optimizations
+- `game_mmcss_games_priority`: Raise the MMCSS 'Games' task priority
+- `game_fortnite_priority`: Start Fortnite at high priority
+- `game_valorant_priority`: Start Valorant at high priority
+- `in_mouse_queue_size`: Mouse data queue size
+- `in_keyboard_queue_size`: Keyboard data queue size
+- `in_keyboard_repeat_fast`: Fastest keyboard repeat delay and rate
+- `net_lso_rsc_off`: Turn off packet batching (LSO / RSC)
+- `net_realtek_power_off`: Turn off Realtek adapter power-saving modes
+- `net_irq_affinity`: Pin network adapter interrupts to CPU 2
+- `net_time_wait`: Free closed connection ports faster
+- `net_ipv6_tunnels_off`: Turn off IPv6 tunnels (Teredo, 6to4, ISATAP)
+- `net_ipv6_off`: Turn off IPv6 or prefer IPv4
+- `net_wifi_services_restore`: Repair Wi-Fi services
+- `new_edge_background_off`: Stop Edge from running in the background
+- `perf_startup_delay_off`: Remove the startup apps delay
+- `perf_paging_executive_off`: Keep kernel code in RAM
+- `pow_sata_link_power_off`: Turn off SATA drive link power saving
+- `pow_usb3_link_power_off`: Turn off USB 3 link power management
+- `usb_selective_suspend_off`: Turn off USB selective suspend
+- `prv_telemetry_tasks_off`: Turn off the telemetry scheduled tasks
+- `prv_app_access_off`: Block apps from location, notifications and account info
+- `prv_onedrive_off`: Turn off OneDrive by policy
+- `prv_appx_bing`: Remove the Bing News, Weather, Finance and Sports apps
+- `prv_appx_junk`: Remove unneeded Microsoft apps
+- `prv_appx_promo`: Remove promotional third-party apps
+- `prv_appx_mail_calendar`: Remove the Mail and Calendar app
+- `prv_appx_camera`: Remove the Camera app
+- `prv_appx_media`: Remove the media apps
+- `prv_appx_phone_link`: Remove the Phone Link app
+- `prv_appx_small_apps`: Remove Clock, Sticky Notes, To Do, OneNote and Power Automate
+- `vis_effects_performance`: Set visual effects for performance
+- `vis_menu_delay_off`: Remove the menu open delay
+- `vis_display_scaling_100`: Set display scaling to 100%
+- `new_ultimate_power`: Ultimate Performance power plan
+- `svc_print_spooler_off`: Turn off the print services
+
+Set by XOS and left out on purpose or because it cannot be done safely:
+
+- Window animation values: animations stay on.
+- Defender: stays as it is.
+- Six registry values administrators cannot write, and the split setting of DcomLaunch, SamSs, WdiSystemHost, gpsvc and TrkWks.
+- Memory compression, per-device power flags under `Enum`, Steps Recorder, PC Health Check removal, boot timeout and boot entry name.
+- WebView2: stays when Edge is removed, because this app runs on it.

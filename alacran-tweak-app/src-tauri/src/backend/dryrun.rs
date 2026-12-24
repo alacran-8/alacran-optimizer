@@ -2,7 +2,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use super::{Result, SystemBackend};
-use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData};
+use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData, UninstallApp};
 
 /// Wraps a backend: getters delegate, setters only log `WOULD <OP> <target>=<value>`.
 pub struct DryRunBackend<B: SystemBackend> {
@@ -24,13 +24,15 @@ impl<B: SystemBackend> DryRunBackend<B> {
         self.inner
     }
 
+    /// A log file that cannot be written (made earlier by an elevated run) fails nothing.
     fn record(&mut self, line: String) -> Result<()> {
         if let Some(p) = &self.log_path {
             if let Some(dir) = p.parent() {
                 let _ = std::fs::create_dir_all(dir);
             }
-            let mut f = std::fs::OpenOptions::new().create(true).append(true).open(p)?;
-            writeln!(f, "{line}")?;
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(p) {
+                let _ = writeln!(f, "{line}");
+            }
         }
         self.log.push(line);
         Ok(())
@@ -46,6 +48,9 @@ impl<B: SystemBackend> SystemBackend for DryRunBackend<B> {
     }
     fn reg_key_exists(&self, h: Hive, path: &str) -> Result<bool> {
         self.inner.reg_key_exists(h, path)
+    }
+    fn reg_subkeys(&self, h: Hive, path: &str) -> Result<Vec<String>> {
+        self.inner.reg_subkeys(h, path)
     }
     fn reg_set(&mut self, h: Hive, path: &str, name: &str, data: &RegData) -> Result<()> {
         self.record(format!("WOULD REG_SET {h:?}\\{path}\\{name}={data:?}"))
@@ -87,6 +92,12 @@ impl<B: SystemBackend> SystemBackend for DryRunBackend<B> {
     fn set_active_scheme(&mut self, guid: &str) -> Result<()> {
         self.record(format!("WOULD SET_ACTIVE_SCHEME scheme={guid}"))
     }
+    fn scheme_name(&self, guid: &str) -> Result<Option<String>> {
+        self.inner.scheme_name(guid)
+    }
+    fn delete_scheme(&mut self, guid: &str) -> Result<()> {
+        self.record(format!("WOULD DELETE_SCHEME scheme={guid}"))
+    }
     fn duplicate_scheme(&mut self, source: &str) -> Result<String> {
         let guid = format!("dryrun-duplicate-of-{source}");
         self.record(format!("WOULD DUPLICATE_SCHEME {source}={guid}"))?;
@@ -101,9 +112,24 @@ impl<B: SystemBackend> SystemBackend for DryRunBackend<B> {
     fn bcd_delete(&mut self, name: &str) -> Result<()> {
         self.record(format!("WOULD BCD_DELETE {name}="))
     }
+    fn appx_installed(&self) -> Result<Vec<String>> {
+        self.inner.appx_installed()
+    }
     fn appx_remove(&mut self, pattern: &str) -> Result<u32> {
         self.record(format!("WOULD APPX_REMOVE {pattern}="))?;
         Ok(0)
+    }
+    fn app_installed(&self, app: UninstallApp) -> Result<bool> {
+        self.inner.app_installed(app)
+    }
+    fn app_uninstall(&mut self, app: UninstallApp) -> Result<()> {
+        self.record(format!("WOULD APP_UNINSTALL {app:?}="))
+    }
+    fn feature_get(&self, name: &str) -> Result<Option<bool>> {
+        self.inner.feature_get(name)
+    }
+    fn feature_set(&mut self, name: &str, enabled: bool) -> Result<()> {
+        self.record(format!("WOULD FEATURE_SET {name}={enabled}"))
     }
     fn cleanup(&mut self, t: CleanupTarget) -> Result<u64> {
         self.record(format!("WOULD CLEANUP {t:?}="))?;

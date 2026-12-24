@@ -1,4 +1,4 @@
-// Minimal i18n: nested JSON strings, `{name}` placeholders, TR default.
+// Minimal i18n: nested JSON strings, `{name}` placeholders, `{count|one|many}` plurals, TR default.
 import tr from "./i18n/tr.json";
 import en from "./i18n/en.json";
 import { getSettings, setSettings, type Lang, type Text } from "./api";
@@ -29,9 +29,11 @@ export function t(key: string, vars?: Record<string, string | number>): string {
     return key;
   }
   if (!vars) return raw;
-  return raw.replace(/\{(\w+)\}/g, (m, name: string) =>
-    name in vars ? String(vars[name]) : m,
-  );
+  return raw
+    .replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (m, name: string, one: string, many: string) =>
+      name in vars ? (Number(vars[name]) === 1 ? one : many) : m,
+    )
+    .replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m));
 }
 
 export const getLang = (): Lang => lang;

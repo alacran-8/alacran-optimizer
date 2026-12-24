@@ -35,8 +35,8 @@
       "id": "gpu_msi_mode",
       "category": "gpu",
       "title": {
-        "tr": "Ekran kartında MSI kesme modunu aç",
-        "en": "Turn on MSI interrupt mode for the graphics card"
+        "tr": "Ekran ve ağ kartında MSI kesme modunu aç",
+        "en": "Turn on MSI interrupts for the graphics and network cards"
       },
       "description": {
         "tr": "Takılı her ekran kartının (dahili grafik dahil) eski hat tabanlı kesmeler yerine mesaj tabanlı kesmeleri (MSI) kullanmasını ister (MSISupported = 1). Kesme paylaşımını önler ve bazı sistemlerde DPC gecikmesini düşürür. Güncel NVIDIA, AMD ve Intel sürücüleri çoğu kartta MSI'yı zaten kullanır; o durumda hiçbir şey değişmez. Kart MSI desteklemiyorsa Windows ayarı yok sayar. Yeniden başlattıktan sonra geçerli olur.",
@@ -47,7 +47,7 @@
         "en": "If an old card or driver does not handle MSI well, you can get a black screen or driver errors after the restart; then start in Safe Mode and revert it. A clean driver reinstall (e.g. with DDU) can reset the setting."
       },
       "risk": "caution",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "required",
       "one_way": false,
@@ -56,6 +56,13 @@
         {
           "op": "device_reg",
           "class": "display",
+          "suffix": "Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties",
+          "name": "MSISupported",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "device_reg",
+          "class": "net",
           "suffix": "Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties",
           "name": "MSISupported",
           "data": { "type": "dword", "value": 1 }
@@ -78,7 +85,7 @@
         "en": "On Windows 11 22H2 and later it usually changes nothing. Where it does apply: MPO lets windowed and borderless games present directly to the screen; turning it off can raise latency and GPU usage in those games."
       },
       "risk": "caution",
-      "in_one_click": false,
+      "in_one_click": true,
       "new": false,
       "reboot": "required",
       "one_way": false,

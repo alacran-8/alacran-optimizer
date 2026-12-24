@@ -4,12 +4,15 @@
 //! happens if that save fails), then writes. Revert restores entries newest
 //! first and leaves values alone that changed after the session wrote them.
 
+use std::collections::{BTreeMap, HashMap, HashSet};
+
 use anyhow::{anyhow, bail, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
+use crate::backend::windows::appx::wildcard_match;
 use crate::backend::SystemBackend;
-use crate::catalog::{Catalog, Hive, Op, Reboot, RegData, Tweak};
+use crate::catalog::{Catalog, DeviceClass, Hive, Op, Reboot, RegData, Tweak};
 use crate::store::{now_stamp, BackupStore, SCHEMA};
 use crate::sysinfo::SystemInfo;
 
@@ -37,6 +40,9 @@ pub struct ApplyReport {
     pub skipped: usize,
     /// `(tweak id, error)` per failed op (or unknown tweak/option).
     pub failed: Vec<(String, String)>,
+    /// `(tweak id, target)` per scheduled task Windows does not let us read or change.
+    /// The rest of the tweak is still applied.
+    pub blocked: Vec<(String, String)>,
     /// One-way ops executed (appx removal, cleanup).
     pub one_way: usize,
     pub reboot: Reboot,
@@ -50,6 +56,8 @@ pub struct RevertReport {
     pub skipped_newer: Vec<String>,
     /// `(target, error)`.
     pub failed: Vec<(String, String)>,
+    /// Target -> tweak id for the targets in the two lists above.
+    pub tweaks: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -68,16 +76,21 @@ pub fn is_available(t: &Tweak, info: &SystemInfo) -> bool {
         && t.vendor.is_none_or(|v| info.gpu_vendors.contains(&v))
 }
 
+/// One-click gate only, like `laptop`.
+pub fn enough_ram(t: &Tweak, info: &SystemInfo) -> bool {
+    t.min_ram_gb.is_none_or(|gb| info.ram_gb >= gb)
+}
+
 /// What the one-click button applies: available `in_one_click` tweaks, minus
-/// `laptop: Some(false)` tweaks on laptops.
+/// `laptop: Some(false)` tweaks on laptops and `min_ram_gb` tweaks below that RAM.
 pub fn one_click_selection(c: &Catalog, info: &SystemInfo) -> Vec<Selection> {
     c.tweaks
         .iter()
         .filter(|t| t.in_one_click && is_available(t, info))
-        .filter(|t| !(t.laptop == Some(false) && info.is_laptop))
+        .filter(|t| !(t.laptop == Some(false) && info.is_laptop) && enough_ram(t, info))
         .map(|t| Selection {
             tweak_id: t.id.clone(),
-            option_id: None,
+            option_id: laptop_option(t, info).map(str::to_string),
         })
         .collect()
 }
@@ -103,6 +116,14 @@ fn join_path(parts: &[&str]) -> String {
         .filter(|p| !p.is_empty())
         .collect::<Vec<_>>()
         .join("\\")
+}
+
+const HYPERV_GUEST: [&str; 7] =
+    ["gencounter", "hyperkbd", "HyperVideo", "vmgid", "storflt", "bttflt", "vpci"];
+
+fn is_hyperv_guest(be: &dyn SystemBackend) -> Result<bool> {
+    let model = be.reg_get(Hive::Hklm, "HARDWARE\\DESCRIPTION\\System\\BIOS", "SystemProductName")?;
+    Ok(model == Some(RegData::Sz("Virtual Machine".into())))
 }
 
 /// Expands device/NIC ops per instance and turns a DX setting into the merged
@@ -141,11 +162,84 @@ fn resolve(op: &Op, be: &dyn SystemBackend) -> Result<Vec<Op>> {
             ops
         }
         Op::DxGlobalSetting { key, value } => vec![dx_reg_set(be, key, value)?],
+        // Values already in place are left out: there are hundreds of event channels.
+        Op::RegSetEach { data, .. } => each_targets(be, op)?
+            .into_iter()
+            .filter(|(_, now)| now.as_ref() != Some(data))
+            .map(|(set, _)| set)
+            .collect(),
+        Op::RegSet { hive: Hive::Hklm, path, .. } if !owner_exists(be, path)? => vec![],
+        Op::WindowsFeature { name, .. } if be.feature_get(name)?.is_none() => vec![],
+        Op::PowerValue { subgroup, setting, .. } if !has_power_setting(be, subgroup, setting)? => {
+            vec![]
+        }
         // Services/tasks vary by SKU, build and driver; a missing one is skipped, not a failure.
         Op::ServiceStart { name, .. } if be.service_start_get(name)?.is_none() => vec![],
+        // Windows inside Hyper-V needs these to start and to have a keyboard and screen.
+        Op::ServiceStart { name, .. } if HYPERV_GUEST.contains(&name.as_str()) && is_hyperv_guest(be)? => {
+            vec![]
+        }
         Op::TaskDisable { path } if be.task_enabled_get(path)?.is_none() => vec![],
         other => vec![other.clone()],
     })
+}
+
+/// The `RegSet`s of a `RegSetEach` with the value each target has now.
+fn each_targets(be: &dyn SystemBackend, op: &Op) -> Result<Vec<(Op, Option<RegData>)>> {
+    let Op::RegSetEach { parent, suffix, name, data, create, except_net } = op else {
+        bail!("not a reg_set_each op")
+    };
+    let mut skip = HashSet::new();
+    if *except_net {
+        for id in be.devices(DeviceClass::Net)? {
+            let key = join_path(&[ENUM_ROOT, &id]);
+            if let Some(RegData::Sz(s)) = be.reg_get(Hive::Hklm, &key, "Service")? {
+                skip.insert(s.to_lowercase());
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for sub in be.reg_subkeys(Hive::Hklm, parent)? {
+        if skip.contains(&sub.to_lowercase()) {
+            continue;
+        }
+        let path = join_path(&[parent, &sub, suffix]);
+        // One unreadable subkey must not stop the others.
+        let Ok(now) = be.reg_get(Hive::Hklm, &path, name) else {
+            continue;
+        };
+        if now.is_some() || *create {
+            let (name, data) = (name.clone(), data.clone());
+            out.push((Op::RegSet { hive: Hive::Hklm, path, name, data }, now));
+        }
+    }
+    Ok(out)
+}
+
+/// False for a value of a service or boot logger this PC does not have:
+/// writing it would create a broken entry with that name.
+fn owner_exists(be: &dyn SystemBackend, path: &str) -> Result<bool> {
+    const OWNERS: [&str; 2] = [
+        "system\\currentcontrolset\\services\\",
+        "system\\currentcontrolset\\control\\wmi\\autologger\\",
+    ];
+    let lower = path.trim_matches('\\').to_lowercase();
+    for root in OWNERS {
+        if let Some(rest) = lower.strip_prefix(root) {
+            let name = rest.split('\\').next().unwrap_or_default();
+            return be.reg_key_exists(Hive::Hklm, &format!("{root}{name}"));
+        }
+    }
+    Ok(true)
+}
+
+/// Power settings depend on the hardware and driver.
+fn has_power_setting(be: &dyn SystemBackend, subgroup: &str, setting: &str) -> Result<bool> {
+    match be.power_get(&be.active_scheme()?, subgroup, setting) {
+        Ok(_) => Ok(true),
+        Err(e) if format!("{e:#}").contains("power setting not found") => Ok(false),
+        Err(e) => Err(e),
+    }
 }
 
 fn dx_reg_set(be: &dyn SystemBackend, key: &str, value: &str) -> Result<Op> {
@@ -192,6 +286,54 @@ fn merge_dx(current: Option<RegData>, key: &str, value: &str) -> Result<String> 
         out.push_str(&mine);
     }
     Ok(out)
+}
+
+fn dx_value<'a>(s: &'a str, key: &str) -> Option<&'a str> {
+    dx_entries(s)
+        .find(|e| dx_key(e).eq_ignore_ascii_case(key))
+        .and_then(|e| e.split_once('='))
+        .map(|(_, v)| v)
+}
+
+/// Undo for the DirectX string after Windows or the user changed other settings in it:
+/// whether the keys this entry changed are still as written (or already back), and the
+/// current string with only those keys put back. `None` when a plain restore is right.
+fn dx_undo(e: &BackupEntry, current: &Value) -> Option<(bool, Option<RegData>)> {
+    let (Op::RegSet { path, name, .. }, PriorState::Reg { value: before, .. }) = (&e.op, &e.prior)
+    else {
+        return None;
+    };
+    if path != DX_PATH || name != DX_NAME || current == written(e) {
+        return None;
+    }
+    let text = |v: Option<RegData>| match v {
+        None => Some(String::new()),
+        Some(RegData::Sz(s)) => Some(s),
+        Some(_) => None,
+    };
+    let wrote = text(serde_json::from_value(written(e).clone()).ok()?)?;
+    let now = text(serde_json::from_value(current.clone()).ok()?)?;
+    let old = text(before.clone())?;
+    let mine: Vec<&str> = dx_entries(&wrote)
+        .map(dx_key)
+        .filter(|k| dx_value(&old, k) != dx_value(&wrote, k))
+        .collect();
+    let ours = mine.iter().all(|k| {
+        let v = dx_value(&now, k);
+        v == dx_value(&wrote, k) || v == dx_value(&old, k)
+    });
+    let mut out = now;
+    for k in mine {
+        out = match dx_value(&old, k) {
+            Some(v) => merge_dx(Some(RegData::Sz(out)), k, v).ok()?,
+            None => dx_entries(&out)
+                .filter(|e| !dx_key(e).eq_ignore_ascii_case(k))
+                .map(|e| format!("{e};"))
+                .collect(),
+        };
+    }
+    let gone = out.is_empty() && before.is_none();
+    Some((ours, (!gone).then_some(RegData::Sz(out))))
 }
 
 fn hive_name(h: Hive) -> &'static str {
@@ -256,12 +398,18 @@ pub fn target(op: &Op) -> String {
             ..
         } => format!("device:{class:?}\\{suffix}\\{name}"),
         Op::NicProperty { keyword, .. } => format!("nic:{keyword}"),
+        Op::WindowsFeature { name, .. } => format!("feature:{name}"),
+        Op::AppUninstall { app } => format!("app:{app:?}"),
+        Op::RegSetEach { parent, suffix, name, .. } => format!("each:{parent}\\*\\{suffix}\\{name}"),
         Op::DxGlobalSetting { .. } => format!("reg:HKCU\\{DX_PATH}\\{DX_NAME}"),
     }
 }
 
 fn is_one_way(op: &Op) -> bool {
-    matches!(op, Op::AppxRemove { .. } | Op::Cleanup { .. })
+    matches!(
+        op,
+        Op::AppxRemove { .. } | Op::Cleanup { .. } | Op::AppUninstall { .. }
+    )
 }
 
 /// Fresh read of a resolved op's target, as JSON. One-way ops read as `null`.
@@ -283,8 +431,12 @@ fn read_current(be: &dyn SystemBackend, op: &Op, prior: &PriorState) -> Result<V
         }
         Op::PowerSchemeDuplicateActivate { .. } => json!(be.active_scheme()?),
         Op::BcdSet { name, .. } | Op::BcdDelete { name } => json!(be.bcd_get(name)?),
-        Op::AppxRemove { .. } | Op::Cleanup { .. } => Value::Null,
-        Op::DeviceReg { .. } | Op::NicProperty { .. } | Op::DxGlobalSetting { .. } => {
+        Op::WindowsFeature { name, .. } => json!(be.feature_get(name)?),
+        Op::AppxRemove { .. } | Op::Cleanup { .. } | Op::AppUninstall { .. } => Value::Null,
+        Op::DeviceReg { .. }
+        | Op::NicProperty { .. }
+        | Op::DxGlobalSetting { .. }
+        | Op::RegSetEach { .. } => {
             bail!("unresolved op")
         }
     })
@@ -299,8 +451,20 @@ fn prior_json(p: &PriorState) -> Option<Value> {
         PriorState::Power { ac, dc, .. } => json!([ac, dc]),
         PriorState::Scheme(g) => json!(g),
         PriorState::Bcd(v) => json!(v),
+        PriorState::Feature(v) => json!(v),
         PriorState::OneWay => return None,
     })
+}
+
+/// The value this entry wrote. A deleted value is `null`, which a saved backup reads back as `None`.
+fn written(e: &BackupEntry) -> &Value {
+    e.written.as_ref().unwrap_or(&Value::Null)
+}
+
+/// The target already had this value, so undoing the entry must not write it again:
+/// an older session may have been undone since.
+fn changed_nothing(e: &BackupEntry) -> bool {
+    e.applied && prior_json(&e.prior).as_ref() == Some(written(e))
 }
 
 /// Registry keys on the way to `path` that do not exist yet, deepest first.
@@ -387,8 +551,19 @@ fn capture(be: &dyn SystemBackend, op: &Op) -> Result<(PriorState, Vec<String>, 
             Vec::new(),
             Some(Value::Null),
         ),
-        Op::AppxRemove { .. } | Op::Cleanup { .. } => (PriorState::OneWay, Vec::new(), None),
-        Op::DeviceReg { .. } | Op::NicProperty { .. } | Op::DxGlobalSetting { .. } => {
+        Op::WindowsFeature { name, enabled } => {
+            let v = be
+                .feature_get(name)?
+                .ok_or_else(|| anyhow!("feature not found: {name}"))?;
+            (PriorState::Feature(v), Vec::new(), Some(json!(enabled)))
+        }
+        Op::AppxRemove { .. } | Op::Cleanup { .. } | Op::AppUninstall { .. } => {
+            (PriorState::OneWay, Vec::new(), None)
+        }
+        Op::DeviceReg { .. }
+        | Op::NicProperty { .. }
+        | Op::DxGlobalSetting { .. }
+        | Op::RegSetEach { .. } => {
             bail!("unresolved op")
         }
     })
@@ -416,10 +591,6 @@ fn write(be: &mut dyn SystemBackend, op: &Op, prior: &PriorState) -> Result<u64>
             ac,
             dc,
         } => be.power_set(&power_scheme(&*be, prior)?, subgroup, setting, *ac, *dc)?,
-        Op::PowerSchemeDuplicateActivate { source } => {
-            let guid = be.duplicate_scheme(source)?;
-            be.set_active_scheme(&guid)?;
-        }
         Op::BcdSet { name, value } => be.bcd_set(name, value)?,
         Op::BcdDelete { name } => {
             if matches!(prior, PriorState::Bcd(Some(_))) {
@@ -430,7 +601,14 @@ fn write(be: &mut dyn SystemBackend, op: &Op, prior: &PriorState) -> Result<u64>
             be.appx_remove(pattern)?;
         }
         Op::Cleanup { target } => return be.cleanup(*target),
-        Op::DeviceReg { .. } | Op::NicProperty { .. } | Op::DxGlobalSetting { .. } => {
+        Op::WindowsFeature { name, enabled } => be.feature_set(name, *enabled)?,
+        Op::AppUninstall { app } => be.app_uninstall(*app)?,
+        // Handled by `write_entry`, which records the new plan.
+        Op::PowerSchemeDuplicateActivate { .. }
+        | Op::DeviceReg { .. }
+        | Op::NicProperty { .. }
+        | Op::DxGlobalSetting { .. }
+        | Op::RegSetEach { .. } => {
             bail!("unresolved op")
         }
     }
@@ -453,9 +631,8 @@ fn write_entry(
     if let Some((key, value)) = dx {
         // Merge onto the current string so several DX keys in one session combine.
         e.op = dx_reg_set(&*be, key, value)?;
-        if let Op::RegSet { data, .. } = &e.op {
-            e.written = Some(serde_json::to_value(data)?);
-        }
+        // `created_keys` stays as first captured, before this session wrote anything.
+        (e.prior, _, e.written) = capture(&*be, &e.op)?;
     }
     if let PriorState::Power { scheme, .. } = &e.prior {
         // An earlier op in this session (duplicate-activate) may have switched the
@@ -467,12 +644,33 @@ fn write_entry(
             e.target = entry_target(&e.op, &e.prior);
         }
     }
+    if let Op::PowerSchemeDuplicateActivate { source } = &e.op {
+        let guid = be.duplicate_scheme(source)?;
+        if let Err(err) = be.set_active_scheme(&guid) {
+            let _ = be.delete_scheme(&guid);
+            return Err(err);
+        }
+        e.created_scheme = Some(guid);
+        return Ok(0);
+    }
     write(be, &e.op, &e.prior)
+}
+
+/// Some tasks are open to nobody but Windows itself; that one is left out, not the whole tweak.
+fn is_blocked_task(op: &Op, e: &anyhow::Error) -> bool {
+    matches!(op, Op::TaskDisable { .. })
+        && e.chain().any(|c| {
+            c.downcast_ref::<std::io::Error>()
+                .is_some_and(|e| e.kind() == std::io::ErrorKind::PermissionDenied)
+                || c.downcast_ref::<::windows::core::Error>()
+                    .is_some_and(|e| e.code() == ::windows::Win32::Foundation::E_ACCESSDENIED)
+        })
 }
 
 struct Run<'a> {
     tweak: &'a Tweak,
     failed: bool,
+    blocked: bool,
     wrote: bool,
 }
 
@@ -486,6 +684,26 @@ pub fn apply(
     store: &BackupStore,
     info: &SystemInfo,
 ) -> Result<ApplyReport> {
+    apply_with_progress(c, sel, be, store, info, &mut |_| {})
+}
+
+/// The tweak being written now, and how many changes are behind it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ApplyProgress {
+    pub tweak_id: String,
+    pub done: usize,
+    pub total: usize,
+}
+
+/// `apply` that reports each tweak right before its first change.
+pub fn apply_with_progress(
+    c: &Catalog,
+    sel: &[Selection],
+    be: &mut dyn SystemBackend,
+    store: &BackupStore,
+    info: &SystemInfo,
+    on_progress: &mut dyn FnMut(ApplyProgress),
+) -> Result<ApplyReport> {
     let (base, created) = now_stamp();
     let id = store.allocate_id(&base);
     let mut report = ApplyReport {
@@ -493,6 +711,7 @@ pub fn apply(
         applied: 0,
         skipped: 0,
         failed: Vec::new(),
+        blocked: Vec::new(),
         one_way: 0,
         reboot: Reboot::None,
         bytes_freed: 0,
@@ -525,11 +744,21 @@ pub fn apply(
         runs.push(Run {
             tweak: t,
             failed: false,
+            blocked: false,
             wrote: false,
         });
         for op in ops {
+            // An app that is not installed must not count as an irreversible step.
+            if matches!(op, Op::AppxRemove { .. }) && matches!(op_matches(&*be, op), Ok(Some(true))) {
+                continue;
+            }
             let resolved = match resolve(op, &*be) {
                 Ok(r) => r,
+                Err(e) if is_blocked_task(op, &e) => {
+                    runs[run].blocked = true;
+                    report.blocked.push((t.id.clone(), target(op)));
+                    continue;
+                }
                 Err(e) => {
                     runs[run].failed = true;
                     report
@@ -556,6 +785,7 @@ pub fn apply(
                             applied: false,
                             error: None,
                             created_keys,
+                            created_scheme: None,
                             reverted: false,
                         });
                         meta.push((run, dx.clone()));
@@ -583,7 +813,13 @@ pub fn apply(
         .context("could not save the backup; nothing was changed")?;
 
     // Phase 2: write.
-    for (e, (run, dx)) in session.entries.iter_mut().zip(&meta) {
+    let total = session.entries.len();
+    let mut current = None;
+    for (done, (e, (run, dx))) in session.entries.iter_mut().zip(&meta).enumerate() {
+        if current != Some(*run) {
+            current = Some(*run);
+            on_progress(ApplyProgress { tweak_id: e.tweak_id.clone(), done, total });
+        }
         match write_entry(be, e, dx.as_ref()) {
             Ok(bytes) => {
                 e.applied = true;
@@ -597,9 +833,23 @@ pub fn apply(
                     }
                 }
             }
+            Err(err) if is_blocked_task(&e.op, &err) => {
+                runs[*run].blocked = true;
+                e.error = Some(format!("{err:#}"));
+                report.blocked.push((e.tweak_id.clone(), e.target.clone()));
+            }
             Err(err) => {
                 runs[*run].failed = true;
                 e.error = Some(format!("{err:#}"));
+                // A write can fail halfway (plugged-in value set, battery value refused):
+                // what did change must stay undoable.
+                if let Ok(now) = read_current(&*be, &e.op, &e.prior) {
+                    if prior_json(&e.prior).is_some_and(|p| p != now) {
+                        e.applied = true;
+                        e.written = Some(now);
+                        runs[*run].wrote = true;
+                    }
+                }
                 report
                     .failed
                     .push((e.tweak_id.clone(), format!("{}: {err:#}", e.target)));
@@ -608,7 +858,11 @@ pub fn apply(
     }
 
     for r in &runs {
-        if !r.failed {
+        if r.blocked && !r.wrote && !r.failed {
+            report
+                .failed
+                .push((r.tweak.id.clone(), "access denied".into()));
+        } else if !r.failed {
             report.applied += 1;
         }
         if r.wrote && reboot_rank(r.tweak.reboot) > reboot_rank(report.reboot) {
@@ -625,7 +879,10 @@ pub fn apply(
 /// write failed are excluded; `applied: false` without an error means the
 /// session was interrupted mid-write, so those are included.
 fn pending(e: &BackupEntry) -> bool {
-    !e.reverted && !matches!(e.prior, PriorState::OneWay) && (e.applied || e.error.is_none())
+    !e.reverted
+        && !matches!(e.prior, PriorState::OneWay)
+        && (e.applied || e.error.is_none())
+        && !changed_nothing(e)
 }
 
 fn remove_created_keys(be: &mut dyn SystemBackend, e: &BackupEntry) -> Result<()> {
@@ -678,9 +935,36 @@ fn restore(be: &mut dyn SystemBackend, e: &BackupEntry) -> Result<()> {
             Some(v) => be.bcd_set(name, v)?,
             None => be.bcd_delete(name)?,
         },
+        (Op::WindowsFeature { name, .. }, PriorState::Feature(v)) => be.feature_set(name, *v)?,
         (op, prior) => bail!("cannot restore {op:?} from {prior:?}"),
     }
     Ok(())
+}
+
+/// Counts the changes of one undo and reports when the next tweak starts.
+struct Steps<'a> {
+    done: usize,
+    total: usize,
+    current: String,
+    on_progress: &'a mut dyn FnMut(ApplyProgress),
+}
+
+impl<'a> Steps<'a> {
+    fn new(total: usize, on_progress: &'a mut dyn FnMut(ApplyProgress)) -> Self {
+        Steps { done: 0, total, current: String::new(), on_progress }
+    }
+
+    fn next(&mut self, tweak_id: &str) {
+        if self.current != tweak_id {
+            self.current = tweak_id.to_string();
+            (self.on_progress)(ApplyProgress {
+                tweak_id: self.current.clone(),
+                done: self.done,
+                total: self.total,
+            });
+        }
+        self.done += 1;
+    }
 }
 
 fn revert_session(
@@ -689,6 +973,7 @@ fn revert_session(
     check_newer: bool,
     only: &dyn Fn(&BackupEntry) -> bool,
     rep: &mut RevertReport,
+    steps: &mut Steps,
 ) {
     if s.reverted {
         return;
@@ -696,38 +981,78 @@ fn revert_session(
     let owner = s.interactive_sid.clone();
     let other_user = !owner.eq_ignore_ascii_case(&be.interactive_sid());
     for e in s.entries.iter_mut().rev().filter(|e| pending(e) && only(e)) {
-        if other_user && is_hkcu(&e.op) {
-            // Restoring would write another user's prior values into this user's hive.
-            let msg = format!("kayıt farklı bir kullanıcıya ait: {owner}");
-            rep.failed.push((e.target.clone(), msg));
-            continue;
-        }
-        let current = match read_current(&*be, &e.op, &e.prior) {
-            Ok(v) => v,
-            Err(err) => {
-                rep.failed.push((e.target.clone(), format!("{err:#}")));
-                continue;
-            }
-        };
-        let result = if prior_json(&e.prior).as_ref() == Some(&current) {
-            // Already at the prior value (e.g. an earlier entry on the same target,
-            // or never written): only drop keys this entry created.
-            remove_created_keys(be, e)
-        } else if check_newer && e.written.as_ref() != Some(&current) {
-            rep.skipped_newer.push(e.target.clone());
-            continue;
-        } else {
-            restore(be, e)
-        };
-        match result {
-            Ok(()) => {
-                e.reverted = true;
-                rep.reverted += 1;
-            }
-            Err(err) => rep.failed.push((e.target.clone(), format!("{err:#}"))),
+        steps.next(&e.tweak_id);
+        let problems = rep.failed.len() + rep.skipped_newer.len();
+        revert_entry(e, be, check_newer, other_user, &owner, rep);
+        if rep.failed.len() + rep.skipped_newer.len() > problems {
+            rep.tweaks.insert(e.target.clone(), e.tweak_id.clone());
         }
     }
     s.reverted = !s.entries.iter().any(pending);
+}
+
+fn revert_entry(
+    e: &mut BackupEntry,
+    be: &mut dyn SystemBackend,
+    check_newer: bool,
+    other_user: bool,
+    owner: &str,
+    rep: &mut RevertReport,
+) {
+    if other_user && is_hkcu(&e.op) {
+        // Restoring would write another user's prior values into this user's hive.
+        let msg = format!("kayıt farklı bir kullanıcıya ait: {owner}");
+        rep.failed.push((e.target.clone(), msg));
+        return;
+    }
+    if let PriorState::Power { scheme, .. } = &e.prior {
+        // The plan was deleted since, and this value with it: nothing left to undo.
+        if !scheme.is_empty() && matches!(be.scheme_name(scheme), Ok(None)) {
+            e.reverted = true;
+            rep.reverted += 1;
+            return;
+        }
+    }
+    let current = match read_current(&*be, &e.op, &e.prior) {
+        Ok(v) => v,
+        Err(err) => {
+            rep.failed.push((e.target.clone(), format!("{err:#}")));
+            return;
+        }
+    };
+    let dx = dx_undo(e, &current);
+    let ours = dx.as_ref().map_or(written(e) == &current, |(ours, _)| *ours)
+        // A feature waiting for a restart can read as neither on nor off.
+        || (matches!(e.prior, PriorState::Feature(_)) && current.is_null());
+    let result = if prior_json(&e.prior).as_ref() == Some(&current) {
+        // Already at the prior value (e.g. an earlier entry on the same target,
+        // or never written): only drop keys this entry created.
+        remove_created_keys(be, e)
+    } else if check_newer && !ours {
+        rep.skipped_newer.push(e.target.clone());
+        return;
+    } else if let Some((_, value)) = dx {
+        let prior = PriorState::Reg {
+            value,
+            key_existed: true,
+        };
+        restore(be, &BackupEntry { prior, ..e.clone() })
+    } else {
+        restore(be, e)
+    };
+    match result {
+        Ok(()) => {
+            e.reverted = true;
+            rep.reverted += 1;
+            if let Some(g) = &e.created_scheme {
+                // The setting is undone either way; at worst an unused plan stays listed.
+                if be.active_scheme().is_ok_and(|a| !a.eq_ignore_ascii_case(g)) {
+                    let _ = be.delete_scheme(g);
+                }
+            }
+        }
+        Err(err) => rep.failed.push((e.target.clone(), format!("{err:#}"))),
+    }
 }
 
 fn is_hkcu(op: &Op) -> bool {
@@ -757,15 +1082,93 @@ fn check_mode(s: &Session, store: &BackupStore) -> Result<()> {
 /// Reverts one session. Values changed after it wrote them are left alone and
 /// listed in `skipped_newer`; they stay pending for a later revert.
 pub fn revert(id: &str, be: &mut dyn SystemBackend, store: &BackupStore) -> Result<RevertReport> {
+    revert_with_progress(Undo::Session(id), be, store, &mut |_| {})
+}
+
+/// What to undo.
+pub enum Undo<'a> {
+    Session(&'a str),
+    All,
+    Category(&'a str, &'a Catalog),
+    Tweak(&'a str),
+}
+
+/// `revert`, `revert_all`, `revert_category` or `revert_tweak`, reporting each
+/// tweak right before its first change is undone.
+pub fn revert_with_progress(
+    what: Undo,
+    be: &mut dyn SystemBackend,
+    store: &BackupStore,
+    on_progress: &mut dyn FnMut(ApplyProgress),
+) -> Result<RevertReport> {
+    match what {
+        Undo::Session(id) => revert_one(id, be, store, on_progress),
+        Undo::All => revert_matching(be, store, &|_| true, on_progress),
+        Undo::Category(cat, c) => {
+            let in_cat = |e: &BackupEntry| {
+                c.tweaks
+                    .iter()
+                    .find(|t| t.id == e.tweak_id)
+                    .map_or(e.category == cat, |t| t.category == cat)
+            };
+            revert_matching(be, store, &in_cat, on_progress)
+        }
+        Undo::Tweak(id) => revert_matching(be, store, &|e| e.tweak_id == id, on_progress),
+    }
+}
+
+fn revert_one(
+    id: &str,
+    be: &mut dyn SystemBackend,
+    store: &BackupStore,
+    on_progress: &mut dyn FnMut(ApplyProgress),
+) -> Result<RevertReport> {
     let mut s = store.load(id)?;
     check_mode(&s, store)?;
     let mut rep = RevertReport::default();
     if s.reverted {
         return Ok(rep);
     }
-    revert_session(&mut s, be, true, &|_| true, &mut rep);
+    let mut steps = Steps::new(s.entries.iter().filter(|e| pending(e)).count(), on_progress);
+    revert_session(&mut s, be, true, &|_| true, &mut rep, &mut steps);
     store.save(&s)?;
+    settle_newer(&s, &*be, store);
     Ok(rep)
+}
+
+/// Undoing `s` can also put back what a newer session wrote again on the same target.
+/// Those entries are undone too, or `drifted` would blame Windows for the user's own undo.
+/// Best effort: the values are already restored, only the bookkeeping is at stake.
+fn settle_newer(s: &Session, be: &dyn SystemBackend, store: &BackupStore) {
+    let undone: HashSet<String> = s
+        .entries
+        .iter()
+        .filter(|e| e.reverted)
+        .map(|e| e.target.to_lowercase())
+        .collect();
+    // Newest first, so everything before `s` is newer.
+    let newer = store.list().unwrap_or_default();
+    for summary in newer.iter().take_while(|n| n.id != s.id).filter(|n| !n.reverted) {
+        let Ok(mut n) = store.load(&summary.id) else {
+            continue;
+        };
+        if n.dry_run != s.dry_run || n.interactive_sid != s.interactive_sid {
+            continue;
+        }
+        let mut settled = false;
+        for e in n.entries.iter_mut().filter(|e| pending(e)) {
+            if undone.contains(&e.target.to_lowercase())
+                && read_current(be, &e.op, &e.prior).ok() == prior_json(&e.prior)
+            {
+                e.reverted = true;
+                settled = true;
+            }
+        }
+        if settled {
+            n.reverted = !n.entries.iter().any(pending);
+            let _ = store.save(&n);
+        }
+    }
 }
 
 /// Reverts every session of this store's mode, newest first, restoring each
@@ -773,7 +1176,7 @@ pub fn revert(id: &str, be: &mut dyn SystemBackend, store: &BackupStore) -> Resu
 /// before the oldest session. Unreadable session files are reported in
 /// `failed` as `("session:<file>", error)`.
 pub fn revert_all(be: &mut dyn SystemBackend, store: &BackupStore) -> Result<RevertReport> {
-    revert_matching(be, store, &|_| true)
+    revert_with_progress(Undo::All, be, store, &mut |_| {})
 }
 
 /// Reverts every pending entry of tweaks in category `cat`, across all
@@ -786,30 +1189,51 @@ pub fn revert_category(
     be: &mut dyn SystemBackend,
     store: &BackupStore,
 ) -> Result<RevertReport> {
-    let in_cat = |e: &BackupEntry| {
-        c.tweaks
-            .iter()
-            .find(|t| t.id == e.tweak_id)
-            .map_or(e.category == cat, |t| t.category == cat)
-    };
-    revert_matching(be, store, &in_cat)
+    revert_with_progress(Undo::Category(cat, c), be, store, &mut |_| {})
+}
+
+/// Reverts every pending entry of one tweak, across all sessions of this
+/// store's mode, newest first (same rules as `revert_all`).
+pub fn revert_tweak(
+    id: &str,
+    be: &mut dyn SystemBackend,
+    store: &BackupStore,
+) -> Result<RevertReport> {
+    revert_with_progress(Undo::Tweak(id), be, store, &mut |_| {})
+}
+
+/// Ids of the tweaks `revert_tweak` has something to restore for. Unreadable
+/// session files are skipped: they are reported where sessions are listed.
+pub fn undoable(store: &BackupStore) -> HashSet<String> {
+    let sessions = store.scan().map(|(s, _)| s).unwrap_or_default();
+    sessions
+        .iter()
+        .filter(|s| !s.reverted)
+        .filter_map(|s| store.load(&s.id).ok())
+        .filter(|s| s.dry_run == store.dry_run)
+        .flat_map(|s| s.entries)
+        .filter(pending)
+        .map(|e| e.tweak_id)
+        .collect()
 }
 
 fn revert_matching(
     be: &mut dyn SystemBackend,
     store: &BackupStore,
     only: &dyn Fn(&BackupEntry) -> bool,
+    on_progress: &mut dyn FnMut(ApplyProgress),
 ) -> Result<RevertReport> {
     let mut rep = RevertReport::default();
     let (sessions, broken) = store.scan()?;
     for (file, err) in broken {
         rep.failed.push((format!("session:{file}"), err));
     }
+    let mut todo = Vec::new();
     for summary in sessions {
         if summary.reverted {
             continue;
         }
-        let mut s = match store.load(&summary.id) {
+        let s = match store.load(&summary.id) {
             Ok(s) => s,
             Err(e) => {
                 rep.failed
@@ -824,7 +1248,12 @@ fn revert_matching(
         if s.entries.iter().any(pending) && !s.entries.iter().any(|e| pending(e) && only(e)) {
             continue;
         }
-        revert_session(&mut s, be, false, only, &mut rep);
+        todo.push(s);
+    }
+    let total = todo.iter().flat_map(|s| &s.entries).filter(|e| pending(e) && only(e)).count();
+    let mut steps = Steps::new(total, on_progress);
+    for mut s in todo {
+        revert_session(&mut s, be, false, only, &mut rep, &mut steps);
         if let Err(e) = store.save(&s) {
             rep.failed
                 .push((format!("session:{}", s.id), format!("{e:#}")));
@@ -834,8 +1263,9 @@ fn revert_matching(
 }
 
 /// `Some(matches)` for checkable ops, `None` for ops whose result cannot be read back.
-fn op_matches(be: &dyn SystemBackend, op: &Op) -> Result<Option<bool>> {
+pub(crate) fn op_matches(be: &dyn SystemBackend, op: &Op) -> Result<Option<bool>> {
     Ok(Some(match op {
+        Op::RegSet { hive: Hive::Hklm, path, .. } if !owner_exists(be, path)? => return Ok(None),
         Op::RegSet {
             hive,
             path,
@@ -857,6 +1287,9 @@ fn op_matches(be: &dyn SystemBackend, op: &Op) -> Result<Option<bool>> {
             ac,
             dc,
         } => {
+            if !has_power_setting(be, subgroup, setting)? {
+                return Ok(None);
+            }
             let (a, d) = be.power_get(&be.active_scheme()?, subgroup, setting)?;
             ac.is_none_or(|v| v == a) && dc.is_none_or(|v| v == d)
         }
@@ -882,24 +1315,113 @@ fn op_matches(be: &dyn SystemBackend, op: &Op) -> Result<Option<bool>> {
             }
             all
         }
-        Op::PowerSchemeDuplicateActivate { .. } | Op::AppxRemove { .. } | Op::Cleanup { .. } => {
-            return Ok(None)
+        // A copy has its own GUID but keeps the name of its source.
+        Op::PowerSchemeDuplicateActivate { source } => {
+            let active = be.active_scheme()?;
+            active.eq_ignore_ascii_case(source)
+                || be
+                    .scheme_name(source)?
+                    .is_some_and(|n| be.scheme_name(&active).is_ok_and(|a| a == Some(n)))
         }
+        Op::AppxRemove { pattern } => {
+            !be.appx_installed()?.iter().any(|f| wildcard_match(pattern, f))
+        }
+        Op::WindowsFeature { name, enabled } => match be.feature_get(name)? {
+            Some(v) => v == *enabled,
+            None => return Ok(None),
+        },
+        Op::AppUninstall { app } => !be.app_installed(*app)?,
+        Op::RegSetEach { data, .. } => {
+            let targets = each_targets(be, op)?;
+            if targets.is_empty() {
+                return Ok(None);
+            }
+            targets.iter().all(|(_, now)| now.as_ref() == Some(data))
+        }
+        Op::Cleanup { .. } => return Ok(None),
     }))
 }
 
 /// `(matched, total)` over the checkable ops (ops that cannot be read back,
-/// e.g. appx removal or cleanup, are left out of both); None when a read fails.
+/// e.g. cleanup or a blocked task, are left out of both); None when a read fails.
+/// `(0, 0)` while an app to remove is still installed: removal is a job, not a setting.
 pub fn match_counts(t: &Tweak, opt: Option<&str>, be: &dyn SystemBackend) -> Option<(u32, u32)> {
     let ops = tweak_ops(t, opt).ok()?;
     let (mut matched, mut total) = (0u32, 0u32);
     for op in ops {
-        if let Some(m) = op_matches(be, op).ok()? {
-            total += 1;
-            matched += u32::from(m);
+        match op_matches(be, op) {
+            Ok(Some(false)) if is_one_way(op) => return Some((0, 0)),
+            Ok(Some(m)) => {
+                total += 1;
+                matched += u32::from(m);
+            }
+            Ok(None) => {}
+            Err(e) if is_blocked_task(op, &e) => {}
+            Err(_) => return None,
         }
     }
     Some((matched, total))
+}
+
+/// The option `auto_option: "laptop"` picks on this PC.
+pub fn laptop_option(t: &Tweak, info: &SystemInfo) -> Option<&'static str> {
+    (t.auto_option.as_deref() == Some("laptop"))
+        .then(|| if info.is_laptop { "laptop" } else { "desktop" })
+}
+
+/// The option whose values are all in place now, if any.
+pub fn active_option(t: &Tweak, be: &dyn SystemBackend) -> Option<String> {
+    t.options
+        .iter()
+        .find(|o| state(t, Some(&o.id), be) == TweakState::Applied)
+        .map(|o| o.id.clone())
+}
+
+/// Tweaks this program turned on whose value has changed since, for example after
+/// a Windows update. Reads only. Dry-run backups wrote nothing, so they are skipped.
+pub fn drifted(
+    c: &Catalog,
+    info: &SystemInfo,
+    store: &BackupStore,
+    be: &dyn SystemBackend,
+) -> Result<Vec<Selection>> {
+    // Only the last change of each target counts (`list` is newest first), so a setting
+    // the user undid is not reported because of an older session.
+    let mut last: HashMap<String, BackupEntry> = HashMap::new();
+    for summary in &store.list()? {
+        let s = store.load(&summary.id)?;
+        if s.dry_run || !s.interactive_sid.eq_ignore_ascii_case(&be.interactive_sid()) {
+            continue;
+        }
+        for e in s.entries.into_iter().rev().filter(|e| e.applied && !changed_nothing(e)) {
+            last.entry(e.target.to_lowercase()).or_insert(e);
+        }
+    }
+    let changed = |e: &BackupEntry| {
+        !e.reverted
+            && !is_one_way(&e.op)
+            && read_current(be, &e.op, &e.prior).is_ok_and(|now| written(e) != &now)
+    };
+    let ours: Vec<&BackupEntry> = last.values().filter(|e| changed(e)).collect();
+    Ok(c.tweaks
+        .iter()
+        .filter(|t| is_available(t, info) && ours.iter().any(|e| e.tweak_id == t.id))
+        .filter_map(|t| {
+            let written: Vec<&Op> =
+                last.values().filter(|e| e.tweak_id == t.id).map(|e| &e.op).collect();
+            let option_id = t
+                .options
+                .iter()
+                .find(|o| o.ops.iter().any(|op| written.contains(&op)))
+                .map(|o| o.id.clone());
+            // Shared values can change for other reasons; ask whether the tweak itself still holds.
+            let state = state(t, option_id.as_deref(), be);
+            matches!(state, TweakState::NotApplied | TweakState::Partial).then(|| Selection {
+                tweak_id: t.id.clone(),
+                option_id,
+            })
+        })
+        .collect())
 }
 
 /// Applied when every checkable op matches, NotApplied when none do, Partial in

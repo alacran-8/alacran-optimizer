@@ -34,6 +34,7 @@ pub enum PriorState {
     },
     Scheme(String),
     Bcd(Option<String>),
+    Feature(bool),
     /// Cannot be restored (appx removal, cleanup).
     OneWay,
 }
@@ -56,6 +57,9 @@ pub struct BackupEntry {
     /// exist before and are removed on revert if they are empty.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub created_keys: Vec<String>,
+    /// Power plan this entry added to the user's list; deleted on revert.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_scheme: Option<String>,
     /// Set once this entry has been restored.
     #[serde(default)]
     pub reverted: bool,
@@ -80,10 +84,12 @@ pub struct Session {
 pub struct SessionSummary {
     pub id: String,
     pub created: String,
-    /// Number of changes actually made.
+    /// Number of changes made, or possibly made when the session was cut off.
     pub count: usize,
+    /// Ids of the settings that were changed, in order.
+    pub tweaks: Vec<String>,
     pub reverted: bool,
-    /// Only the restore point frequency setting (the app's own hidden tweak).
+    /// Only the app's own hidden tweaks: the restore point frequency setting, or a power profile.
     pub internal: bool,
 }
 
@@ -186,10 +192,21 @@ impl BackupStore {
                     continue;
                 }
             };
+            let mut tweaks: Vec<String> = Vec::new();
+            // No result and no error: the write was cut off (power loss), so it may have happened.
+            let touched = |e: &&BackupEntry| e.applied || e.error.is_none();
+            for e in s.entries.iter().filter(touched) {
+                if !tweaks.contains(&e.tweak_id) {
+                    tweaks.push(e.tweak_id.clone());
+                }
+            }
             out.push(SessionSummary {
-                count: s.entries.iter().filter(|e| e.applied).count(),
+                tweaks,
+                count: s.entries.iter().filter(touched).count(),
                 internal: !s.entries.is_empty()
-                    && s.entries.iter().all(|e| e.tweak_id == RESTORE_FREQUENCY_ID),
+                    && s.entries.iter().all(|e| {
+                        e.tweak_id == RESTORE_FREQUENCY_ID || e.category == crate::profiles::CATEGORY
+                    }),
                 id: s.id,
                 created: s.created,
                 reverted: s.reverted,

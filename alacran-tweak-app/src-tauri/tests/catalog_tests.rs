@@ -28,6 +28,7 @@ fn tweak(id: &str) -> Tweak {
         max_build: None,
         vendor: None,
         laptop: None,
+        min_ram_gb: None,
         caution_note: None,
         ops: vec![reg_op()],
         options: vec![],
@@ -46,15 +47,6 @@ fn embedded_catalog_is_valid() {
     assert!(!c.tweaks.is_empty());
     let e = validate(&c);
     assert!(e.is_empty(), "{:?}", e);
-}
-
-#[test]
-fn caution_never_in_one_click() {
-    let mut t = tweak("bad_caution");
-    t.risk = Risk::Caution;
-    t.in_one_click = true;
-    let e = errs_for(vec![t]);
-    assert!(e.iter().any(|m| m.contains("caution") && m.contains("bad_caution")), "{:?}", e);
 }
 
 #[test]

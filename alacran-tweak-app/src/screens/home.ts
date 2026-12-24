@@ -1,222 +1,452 @@
-// Home: status pills, OPTİMİZE ET orb (one-click flow), category cards, CTA.
-import { openLink, type SystemInfo, type TweakView } from "../api";
-import { errorText, runApply } from "../apply";
-import { openSheet } from "../components/sheet";
-import { toast } from "../components/toast";
-import { catalogViews, lockWhileBusy, restorePointStatus, systemInfo } from "../data";
-import { button, h, ic, reducedMotion } from "../dom";
-import { t, tx } from "../i18n";
+// Home ("Ana sayfa"): the user's PC with its score, one main action, what slows
+// it down, shortcuts by goal, and the undo line.
 import {
-  HOME_CATEGORIES,
-  oneClickTweaks,
-  OTHER_CATEGORIES,
-  otherSettingsTarget,
-  sparkRoom,
-  toSelection,
+  listSessions,
+  openLink,
+  readCrashes,
+  type SessionList,
+  type SystemInfo,
+  type TweakView,
+} from "../api";
+import { errorText } from "../apply";
+import { pcView } from "../components/pc";
+import { toast } from "../components/toast";
+import {
+  catalogViews,
+  getScanState,
+  lockWhileBusy,
+  onScanChange,
+  startScan,
+  stopScan,
+  systemInfo,
+  type ScanState,
+} from "../data";
+import { button, h, ic } from "../dom";
+import { t } from "../i18n";
+import {
+  categoriesWithTweaks,
+  changedChecks,
+  type CategoryId,
+  isBenchPhase,
+  isGone,
+  latestActiveSession,
+  partitionChecks,
+  previousScanDeltas,
+  SCAN_STEPS,
+  scanStepStates,
+  scoreBand,
+  scoreDelta,
   visibleTweaks,
-  windowsLabel,
 } from "../logic";
 import * as router from "../router";
+import { driftNotice } from "./drift";
+import { withSidebar } from "./layout";
+import {
+  capitalize,
+  checkFinding,
+  fixButton,
+  formatDate,
+  healthPc,
+  POWER_NOISE,
+  powerMeter,
+  progressPc,
+  meter,
+  recommendedButton,
+  scanErrorNotice,
+  scanStaleNotice,
+} from "./shared";
 
 const KICK = "https://kick.com/alacranfps";
 
-/** One spark flying from the orb centre to (x, y) px; removed when done. */
-function spark(stage: HTMLElement, x: number, y: number, ms: number): void {
-  const s = h("span", "orb-spark");
-  s.style.setProperty("--x", `${x}px`);
-  s.style.setProperty("--y", `${y}px`);
-  s.style.animationDuration = `${ms}ms`;
-  stage.appendChild(s);
-  window.setTimeout(() => s.remove(), ms + 100);
-}
-
-const aliveSparks = (stage: HTMLElement) => stage.querySelectorAll(".orb-spark").length;
-
-/** Continuous drift outwards while the page shows and the window is visible. */
-function driftSparks(stage: HTMLElement): void {
-  const timer = window.setInterval(() => {
-    if (!stage.isConnected) return window.clearInterval(timer); // page left
-    if (document.hidden || reducedMotion() || !sparkRoom(aliveSparks(stage), 1)) return;
-    const a = Math.random() * Math.PI * 2;
-    const r = 110 + Math.random() * 40;
-    spark(stage, Math.cos(a) * r, Math.sin(a) * r, 2800);
-  }, 180);
-}
-
-/** Click: a radial ring of sparks (within the shared cap). */
-function burstSparks(stage: HTMLElement): void {
-  if (reducedMotion()) return;
-  const n = sparkRoom(aliveSparks(stage), 24);
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    spark(stage, Math.cos(a) * 170, Math.sin(a) * 170, 1000);
-  }
-}
-
-function pills(info: SystemInfo): HTMLElement {
-  const rp = restorePointStatus();
-  return h(
-    "div",
-    "stat",
-    h(
-      "span",
-      "pill",
-      ic("window"),
-      windowsLabel(info),
-      h("span", "pill-dim", ` · ${t("home.build", { build: info.build })}`),
-    ),
-    h(
-      "span",
-      "pill",
-      ic("shieldCheck"),
-      `${t("home.rpLabel")} `,
-      h("b", `rp-${rp}`, t(`home.rp.${rp}`)),
-    ),
-  );
-}
-
-function card(iconName: string, label: string, count: number | null, go: () => void, extra = "") {
-  const c = button(
-    `card ${extra}`.trim(),
-    [
-      h("span", "card-ic", ic(iconName)),
-      h("span", "card-label", label),
-      count === null ? null : h("span", "card-count", t("home.count", { count })),
-    ],
-    go,
-  );
-  // Cursor-following spotlight (CSS reads --mx / --my).
-  c.addEventListener("mousemove", (e) => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    c.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-  return c;
-}
-
-/** Confirm sheet: count + expandable list (one-way marked), then apply. */
-function confirmOneClick(list: TweakView[], info: SystemInfo): void {
-  const sheet = openSheet();
-  const oneWay = list.filter((v) => v.one_way).length;
-  const ul = h("ul", "oc-list");
-  list.forEach((v) =>
-    ul.append(
-      h(
-        "li",
-        "",
-        h("span", "oc-dot"),
-        h("span", "oc-title", tx(v.title)),
-        h("span", "tag recommended", t("category.tag.recommended")),
-        v.one_way ? h("span", "tag one_way", t("category.tag.one_way")) : null,
-      ),
-    ),
-  );
-  const details = h("details", "oc-details", h("summary", "", t("apply.showList", { count: list.length })), ul);
-  const start = button("btn btn-primary btn-lg", [ic("sparkle"), t("apply.start")], () => {
-    void runApply(
-      sheet,
-      list.map((v) => toSelection(v, info)),
-    );
-  });
-  start.dataset.autofocus = "";
-  sheet.show(
-    h(
-      "div",
-      "stage",
-      h("div", "stage-badge", ic("sparkle")),
-      h("h3", "stage-title", t("apply.confirmTitle")),
-      h("p", "stage-sub", t("apply.confirmBody", { count: list.length })),
-      oneWay ? h("p", "result-note", ic("warn"), t("apply.oneWayNote", { count: oneWay })) : null,
-      details,
-      h(
-        "div",
-        "stage-actions",
-        button("btn btn-ghost", t("common.cancel"), () => sheet.close()),
-        start,
-      ),
-    ),
-  );
-}
-
-export async function renderHome(el: HTMLElement): Promise<void> {
-  const [info, views] = await Promise.all([systemInfo(), catalogViews()]);
-  const count = (c: string) => visibleTweaks(views, c, info).length;
-  const orbSub = t("home.orbSub", { count: oneClickTweaks(views, info).length });
-
-  const stage = h(
-    "div",
-    "orb-stage",
-    h("span", "orb-ring r2"),
-    h("span", "orb-ring r0"),
-    h("span", "orb-ring r1"),
-    h("span", "orb-ring r3"),
-    h("span", "orb-dot"),
-    h("span", "orb-dot d2"),
-    h("span", "orb-ripple"),
-    h("span", "orb-ripple p2"),
-  );
-  const orb = lockWhileBusy(
-    button(
-      "orb",
-      h("span", "orb-tx", h("span", "orb-t", t("home.orbTitle")), h("span", "orb-s", orbSub)),
-      async () => {
-        burstSparks(stage);
-        const list = oneClickTweaks(await catalogViews(), info);
-        if (!list.length) {
-          toast(t("home.nothing"), "err");
-          return;
-        }
-        confirmOneClick(list, info);
-      },
-    ),
-  );
-  orb.setAttribute("aria-label", `${t("home.orbTitle")} – ${orbSub}`);
-  stage.append(orb);
-  stage.querySelectorAll(".orb-ring, .orb-dot, .orb-ripple").forEach((e) =>
-    e.setAttribute("aria-hidden", "true"),
-  );
-  driftSparks(stage);
-
-  const other = otherSettingsTarget(views);
-  const otherCount = views.filter((v) =>
-    (OTHER_CATEGORIES as string[]).includes(v.category),
-  ).length;
-  const cards = h(
-    "div",
-    "cards",
-    ...HOME_CATEGORIES.map((c) =>
-      card(c, t(`cat.${c}`), count(c), () => void router.go(`category/${c}`)),
-    ),
-    card("other", t("home.other"), otherCount, () => void router.go(`category/${other}`)),
-    card("restore", t("nav.restore"), null, () => void router.go("restore"), "card-restore"),
-  );
-
+/** Undo on the left, contact on the right. */
+function bottomLine(undo: HTMLElement | null): HTMLElement {
   const kick = button("link kick", [ic("kick"), t("home.kick")], () => {
     openLink(KICK).catch((e) => toast(errorText(e), "err"));
   });
-  const cta = h(
+  return h(
     "div",
-    "cta",
-    h("span", "cta-ic", ic("sparkle")),
+    "cta-line",
+    undo,
     h("span", "cta-tx", t("home.ctaText")),
     kick,
-    button("btn btn-primary btn-sm", [t("home.ctaGo"), ic("arrow")], () => void router.go("contact")),
+    button("link cta-go", t("home.ctaGo"), () => void router.go("contact")),
   );
+}
 
-  const links = h(
+// ---- (a) The computer: one sentence and one main button ---------------------
+
+type RunningState = Extract<ScanState, { kind: "running" }>;
+
+interface HomeRunningView {
+  el: HTMLElement;
+  update: (state: RunningState) => void;
+}
+
+function stage(pc: HTMLElement, ...text: (HTMLElement | null)[]): HTMLElement {
+  return h("div", "stage-row", pc, h("div", "stage-tx", ...text));
+}
+
+function createHomeRunningView(initial: RunningState, info: SystemInfo): HomeRunningView {
+  const pc = progressPc(info);
+  const title = h("h3", "stage-h", t("scan.runningTitle"));
+  const now = h("p", "stage-p");
+  const stopBtn = button("btn btn-ghost", [ic("stop"), t("scan.stop")], () => void stopScan());
+  const el = stage(pc.el, title, now, h("div", "stage-act", stopBtn));
+
+  const update = (state: RunningState) => {
+    const active = SCAN_STEPS[scanStepStates(state.progress).indexOf("active")];
+    now.textContent = isBenchPhase(state.progress)
+      ? t("home.runningBench")
+      : active
+        ? t(`scan.step.${active.phase}.${active.id}`)
+        : "";
+    stopBtn.disabled = state.cancelling;
+    pc.update(state.progress);
+  };
+
+  update(initial);
+  return { el, update };
+}
+
+function renderStatusIdle(info: SystemInfo, error: string | null): HTMLElement {
+  const pc = pcView(info.is_laptop, null);
+  pc.set(46, "ember");
+  return h(
     "div",
-    "home-links",
-    button("link", [ic("tools"), t("nav.tools")], () => void router.go("tools")),
-    button("link", [ic("about"), t("nav.about")], () => void router.go("about")),
+    "home-status-wrap",
+    error ? scanErrorNotice(error) : null,
+    stage(
+      pc.el,
+      h("h3", "stage-h", t("home.idleTitle")),
+      h("p", "stage-p", t("home.idleSummary")),
+      h("div", "stage-act", scanButton(t("home.scanStart"), "btn btn-primary btn-lg")),
+    ),
+  );
+}
+
+function scanButton(label: string, cls: string): HTMLButtonElement {
+  return lockWhileBusy(button(cls, [ic("scan"), label], () => void startScan()));
+}
+
+const verdict = (health: number | null): string =>
+  t(health === null ? "home.verdict.unmeasured" : `home.verdict.${scoreBand(health)}`);
+
+/** Scan whose rise from the old score was already shown. */
+let risenAt = "";
+
+function renderStatusDone(
+  state: Extract<ScanState, { kind: "done" }>,
+  views: TweakView[],
+  info: SystemInfo,
+): HTMLElement {
+  const { health } = state.report;
+  const applyBtn = recommendedButton(views, info, "btn btn-primary btn-lg");
+  const from = state.at === risenAt ? null : (state.before?.health ?? null);
+  risenAt = state.at;
+
+  return h(
+    "div",
+    "home-status-wrap",
+    state.dirty ? scanStaleNotice() : null,
+    stage(
+      healthPc(info, health, "", from),
+      h("h3", "stage-h", verdict(health)),
+      h("p", "stage-p", compareText(state) ?? t(applyBtn ? "home.applyHint" : "home.applyDone")),
+      h(
+        "div",
+        "stage-act",
+        applyBtn,
+        scanButton(t("home.scanAgain"), applyBtn ? "btn btn-ghost btn-lg" : "btn btn-primary btn-lg"),
+      ),
+      powerMeter(state.report, previousScanDeltas(state.history).power),
+    ),
+  );
+}
+
+/** One line about what moved since the scan before a change; the table is on the scan page. */
+function compareText(state: Extract<ScanState, { kind: "done" }>): string | null {
+  const { before, report } = state;
+  if (!before) return null;
+  if (before.health !== null && scoreDelta(report.health, before.health))
+    return t("compare.line", { before: before.health, after: report.health! });
+  const power = Math.abs(scoreDelta(report.power, before.power) ?? 0);
+  return t(changedChecks(before, report).length || power > POWER_NOISE ? "compare.other" : "compare.same");
+}
+
+// ---- First use: scan, see the result, apply ---------------------------------
+
+const INTRO_KEY = "alacran.introDone";
+const INTRO_STEPS = ["scan", "result", "apply"] as const;
+/** Decided at the first paint: only a PC that was never scanned gets the steps. */
+let intro: boolean | null = null;
+let introResultSeen = false;
+
+function introSteps(state: ScanState, skip: () => void): HTMLElement {
+  const now = state.kind !== "done" ? 0 : introResultSeen ? 2 : 1;
+  const list = h(
+    "ol",
+    "intro-steps",
+    ...INTRO_STEPS.map((id, i) => {
+      const li = h(
+        "li",
+        i < now ? "done" : i === now ? "now" : "",
+        i < now ? ic("check") : h("span", "num", String(i + 1)),
+        t(`home.intro.${id}`),
+      );
+      if (i === now) li.setAttribute("aria-current", "step");
+      return li;
+    }),
+  );
+  list.setAttribute("aria-label", t("home.intro.label"));
+  return h("div", "intro-bar", list, button("link", t("home.intro.skip"), skip));
+}
+
+function introStage(
+  state: Extract<ScanState, { kind: "done" }>,
+  views: TweakView[],
+  info: SystemInfo,
+  next: () => void,
+  finish: () => void,
+): HTMLElement {
+  const { report } = state;
+  const pc = healthPc(info, report.health, "", null);
+  if (!introResultSeen) {
+    const count = partitionChecks(report.checks).issues.length;
+    return stage(
+      pc,
+      h("h3", "stage-h", verdict(report.health)),
+      h("p", "stage-p", count ? t("home.intro.found", { count }) : t("home.intro.clean")),
+      h("div", "stage-act", button("btn btn-primary btn-lg", t("home.intro.next"), next)),
+      powerMeter(report, null),
+    );
+  }
+  const apply = recommendedButton(views, info, "btn btn-primary btn-lg");
+  // Cancelling the list leaves this step on screen; the next visit is the normal page.
+  apply?.addEventListener("click", endIntro);
+  return stage(
+    pc,
+    h("h3", "stage-h", t(apply ? "home.intro.applyTitle" : "home.applyDone")),
+    apply ? h("p", "stage-p", t("home.applyHint")) : null,
+    h(
+      "div",
+      "stage-act",
+      apply,
+      button(
+        apply ? "btn btn-ghost btn-lg" : "btn btn-primary btn-lg",
+        t(apply ? "home.intro.later" : "home.intro.finish"),
+        finish,
+      ),
+    ),
+  );
+}
+
+function endIntro(): void {
+  intro = false;
+  window.localStorage.setItem(INTRO_KEY, "1");
+}
+
+// ---- (b) What slows this PC down -------------------------------------------
+
+const MAX_ISSUES = 2;
+
+/** `blue`: blue screens of the last 30 days. The score does not know about them. */
+function renderIssues(state: ScanState, blue: number): HTMLElement | null {
+  if (state.kind !== "done" || state.report.health === null) return null;
+  const { issues } = partitionChecks(state.report.checks);
+  // The headline already says that nothing was found.
+  if (!issues.length && !blue) return null;
+  const room = blue ? MAX_ISSUES - 1 : MAX_ISSUES;
+  const details = button(
+    "link",
+    issues.length > room
+      ? t("home.allIssues", { count: issues.length })
+      : t("home.seeDetails"),
+    () => void router.go("scan"),
+  );
+  const rows = issues.slice(0, room).map((c) =>
+    h(
+      "li",
+      "todo-row",
+      h(
+        "div",
+        "todo-tx",
+        h("b", "", capitalize(checkFinding(c))),
+        h("span", "", t(`scan.check.${c.id}.why`)),
+      ),
+      fixButton(c),
+    ),
+  );
+  if (blue)
+    rows.unshift(
+      h(
+        "li",
+        "todo-row",
+        h("div", "todo-tx", h("b", "", t("home.blue", { count: blue })), h("span", "", t("home.blueWhy"))),
+        button("btn btn-ghost btn-sm", t("home.blueOpen"), () => void router.go("crashes")),
+      ),
+    );
+  const heading = blue ? "home.checkHeading" : "home.issuesHeading";
+  return h(
+    "section",
+    "home-section",
+    h("div", "section-top", h("h3", "", t(heading)), details),
+    rows.length ? h("ul", "todo-list", ...rows) : null,
+  );
+}
+
+// ---- (c) Shortcuts named after what the user wants -------------------------
+
+const GOALS: CategoryId[] = ["game", "network", "input", "performance", "privacy", "cleanup"];
+
+function renderGoals(views: TweakView[], info: SystemInfo): HTMLElement {
+  const present = categoriesWithTweaks(views);
+  return h(
+    "section",
+    "home-section",
+    h("div", "section-top", h("h3", "", t("home.goalsHeading"))),
+    h(
+      "div",
+      "goal-grid",
+      ...GOALS.filter((cat) => present.includes(cat)).map((cat) => {
+        const list = visibleTweaks(views, cat, info).filter((v) => v.available && !isGone(v));
+        const on = list.filter((v) => v.state === "applied").length;
+        return button(
+          "goal",
+          [
+            ic(cat),
+            h(
+              "span",
+              "goal-tx",
+              h("b", "", t(`home.goal.${cat}`)),
+              h(
+                "span",
+                "num",
+                cat === "cleanup"
+                  ? t("home.cleanupCount", { count: list.length })
+                  : t("home.goalCount", { on, total: list.length }),
+              ),
+              cat === "cleanup" ? null : meter(on, list.length),
+            ),
+          ],
+          () => void router.go(`category/${cat}`),
+        );
+      }),
+    ),
+  );
+}
+
+// ---- (d) Undo line ----------------------------------------------------------
+
+function renderLastChange(
+  sessionsData: SessionList | null,
+  sessionsFailed: boolean,
+): HTMLElement | null {
+  if (sessionsFailed) {
+    return h("div", "notice err", ic("warn"), h("span", "", t("home.lastChangeError")));
+  }
+  const latest = latestActiveSession(sessionsData?.sessions ?? []);
+  if (!latest) return null;
+  return h(
+    "p",
+    "undo-line",
+    h(
+      "span",
+      "num",
+      `${t("home.lastChangeHeading")}: ${formatDate(latest.created)}, ${t("restore.changes", { count: latest.count })}`,
+    ),
+    button("link", t("home.lastChangeOpen"), () => void router.go("restore")),
+  );
+}
+
+// ---- Screen entry ----------------------------------------------------------
+
+export async function renderHome(el: HTMLElement): Promise<void> {
+  const [info, views, sessionResult] = await Promise.all([
+    systemInfo(),
+    catalogViews(),
+    listSessions()
+      .then((data) => ({ data, failed: false }))
+      .catch(() => ({ data: null as SessionList | null, failed: true })),
+  ]);
+
+  const main = withSidebar(el, views, "home");
+
+  const statusHost = h("div", "home-status-host");
+  const issuesHost = h("div", "home-issues-host");
+  const introHost = h("div", "home-intro-host");
+  // What only makes sense after the first steps.
+  const goals = renderGoals(views, info);
+  const bottom = bottomLine(renderLastChange(sessionResult.data, sessionResult.failed));
+  // The notice shows and hides itself, so CSS keeps it out of the first steps.
+  const body = h("div", "home-body", introHost, statusHost, driftNotice(views, info), issuesHost, goals);
+
+  main.append(h("h2", "sr-only", t("home.title")), body, bottom);
+  intro ??= getScanState().kind === "idle" && !window.localStorage.getItem(INTRO_KEY);
+
+  let runningView: HomeRunningView | null = null;
+  let lastKind: ScanState["kind"] | null = null;
+
+  let blue = 0;
+  const paintIssues = (state: ScanState) => {
+    // The first steps already say when nothing was found.
+    const hide = intro && state.kind === "done" && (introResultSeen || !partitionChecks(state.report.checks).issues.length);
+    const issues = hide ? null : renderIssues(state, intro ? 0 : blue);
+    issuesHost.replaceChildren(...(issues ? [issues] : []));
+  };
+  readCrashes().then(
+    ({ stops }) => {
+      blue = stops.filter((s) => s.code).length;
+      if (blue) paintIssues(getScanState());
+    },
+    (e) => console.warn("[home] crashes", e),
   );
 
-  el.classList.add("home");
-  el.append(
-    pills(info),
-    stage,
-    h("p", "hint", t("home.hint")),
-    cards,
-    cta,
-    links,
-  );
+  const finishIntro = () => {
+    endIntro();
+    paintState(getScanState());
+  };
+  const paintState = (state: ScanState) => {
+    introHost.replaceChildren(...(intro ? [introSteps(state, finishIntro)] : []));
+    introHost.hidden = !intro;
+    body.classList.toggle("is-intro", !!intro);
+    goals.hidden = bottom.hidden = !!intro;
+    if (state.kind === "running") {
+      if (runningView) {
+        runningView.update(state);
+      } else {
+        runningView = createHomeRunningView(state, info);
+        statusHost.replaceChildren(runningView.el);
+      }
+    } else {
+      runningView = null;
+      if (state.kind === "idle") {
+        statusHost.replaceChildren(renderStatusIdle(info, state.error));
+      } else {
+        statusHost.replaceChildren(
+          intro
+            ? introStage(state, views, info, () => {
+                introResultSeen = true;
+                paintState(state);
+              }, finishIntro)
+            : renderStatusDone(state, views, info),
+        );
+      }
+    }
+
+    if (lastKind !== state.kind || state.kind === "done") {
+      lastKind = state.kind;
+      paintIssues(state);
+    }
+  };
+
+  paintState(getScanState());
+
+  // Subscribe to live scan updates; auto-clean when user leaves this screen.
+  const unsub = onScanChange((next) => {
+    if (!body.isConnected) {
+      unsub();
+      return;
+    }
+    paintState(next);
+  });
 }

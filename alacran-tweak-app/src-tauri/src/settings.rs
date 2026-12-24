@@ -10,15 +10,13 @@ use serde::{Deserialize, Serialize};
 pub struct Settings {
     /// `"tr"` or `"en"`.
     pub lang: String,
-    pub animated_bg: bool,
+    /// Closing the window keeps the program running next to the clock.
+    pub tray: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self {
-            lang: "tr".into(),
-            animated_bg: true,
-        }
+        Self { lang: "tr".into(), tray: false }
     }
 }
 
@@ -67,8 +65,8 @@ mod tests {
     fn settings_roundtrip() {
         let dir = temp("rt");
         let p = dir.join("sub").join("settings.json");
-        assert_eq!(load(&p), Settings { lang: "tr".into(), animated_bg: true });
-        let s = Settings { lang: "en".into(), animated_bg: false };
+        assert_eq!(load(&p), Settings::default());
+        let s = Settings { lang: "en".into(), tray: true };
         save(&p, &s).unwrap();
         assert_eq!(load(&p), s);
         let _ = std::fs::remove_dir_all(&dir);
@@ -83,9 +81,19 @@ mod tests {
         assert_eq!(load(&p), Settings::default());
         std::fs::write(&p, br#"{"lang":"xx","animated_bg":false}"#).unwrap();
         assert_eq!(load(&p), Settings::default());
-        std::fs::write(&p, br#"{"animated_bg":false}"#).unwrap();
-        assert_eq!(load(&p), Settings { lang: "tr".into(), animated_bg: false });
-        assert!(save(&p, &Settings { lang: "de".into(), animated_bg: true }).is_err());
+        assert!(save(&p, &Settings { lang: "de".into(), tray: false }).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn legacy_settings_with_animated_bg_loads_cleanly() {
+        let dir = temp("legacy");
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("settings.json");
+        std::fs::write(&p, br#"{"lang":"en","animated_bg":false}"#).unwrap();
+        assert_eq!(load(&p), Settings { lang: "en".into(), tray: false });
+        std::fs::write(&p, br#"{"animated_bg":true}"#).unwrap();
+        assert_eq!(load(&p), Settings::default());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

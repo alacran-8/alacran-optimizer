@@ -65,12 +65,11 @@ export async function renderContact(el: HTMLElement): Promise<void> {
   );
 
   main.append(
-    pageHead("contact", t("contact.title"), t("contact.subtitle")),
+    pageHead(t("contact.title"), t("contact.subtitle")),
     h(
       "div",
       "pitch",
-      h("div", "pitch-glow"),
-      h("h3", "gold-text", t("contact.pitch.title")),
+      h("h3", "", t("contact.pitch.title")),
       h("p", "", t("contact.pitch.body")),
       h("ul", "pitch-points", ...points),
     ),

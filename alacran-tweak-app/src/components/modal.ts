@@ -1,4 +1,5 @@
 import { t } from "../i18n";
+import { glass } from "./glass";
 
 export interface ConfirmOptions {
   title: string;
@@ -14,6 +15,7 @@ function confirm(opts: ConfirmOptions): Promise<boolean> {
     overlay.className = "modal-overlay";
     const box = document.createElement("div");
     box.className = "modal";
+    glass(box);
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
 

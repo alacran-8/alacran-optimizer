@@ -5,23 +5,35 @@
     "dryRunHint": "Deneme modu: hiçbir ayar gerçekten uygulanmaz",
     "minimize": "Küçült",
     "close": "Kapat",
-    "language": "Dil"
+    "language": "Dil",
+    "search": "Ara",
+    "theme": "Renk teması",
+    "themes": {
+      "lava": "Lav kırmızısı",
+      "ice": "Buz mavisi",
+      "violet": "Mor",
+      "black": "Sade siyah"
+    }
   },
   "common": {
     "ok": "Tamam",
     "cancel": "İptal",
     "confirm": "Onayla",
     "close": "Kapat",
-    "loading": "Yükleniyor…",
-    "error": "Bir hata oluştu"
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu",
+    "dryNote": "Deneme modu: burada yaptığın seçim bilgisayarda hiçbir şeyi değiştirmez.",
+    "percent": "%{n}"
   },
   "nav": {
     "label": "Bölümler",
-    "home": "Ana Sayfa",
+    "home": "Ana sayfa",
+    "scan": "Bilgisayarım",
     "tools": "Araçlar",
     "restore": "Geri Al",
     "contact": "İletişim",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "profiles": "Profiller"
   },
   "cat": {
     "network": "Ağ",
@@ -29,7 +41,7 @@
     "cpu": "CPU",
     "gpu": "GPU",
     "game": "Oyun",
-    "input": "Mouse/Klavye",
+    "input": "Fare ve Klavye",
     "visual": "Görsel",
     "performance": "Performans",
     "storage": "Depolama",
@@ -39,8 +51,11 @@
     "cleanup": "Temizlik"
   },
   "home": {
-    "title": "Alacran Tweak Tool 2.0",
+    "title": "Ana sayfa",
     "build": "derleme {build}",
+    "ram": "{gb} GB RAM",
+    "deviceLaptop": "Dizüstü",
+    "deviceDesktop": "Masaüstü",
     "rpLabel": "Geri yükleme noktası",
     "rp": {
       "ready": "hazır",
@@ -48,32 +63,259 @@
       "created": "oluşturuldu",
       "failed": "oluşturulamadı"
     },
-    "orbTitle": "OPTİMİZE ET",
-    "orbSub": "{count} önerilen ayar",
-    "hint": "Yalnızca güvenli ayarları uygular. Her değişiklik kaydedilir ve tek tıkla geri alınabilir.",
-    "other": "Diğer ayarlar",
-    "count": "{count} ayar",
+    "idleSummary": "Tarama yaklaşık 10 saniye sürer ve hiçbir ayarını değiştirmez.",
+    "seeDetails": "Ayrıntıları gör",
+    "settingsHeading": "Ayarlar",
+    "lastChangeHeading": "Son değişiklik",
+    "lastChangeOpen": "Geri al",
+    "lastChangeError": "Son değişiklik bilgisi okunamadı.",
+    "scanIntro": "Taramak hiçbir ayarı değiştirmez. Genelde 10 saniye, yavaş disklerde bir dakikaya kadar sürer.",
+    "scanStart": "Bilgisayarı tara",
+    "scanAgain": "Yeniden tara",
+    "applyRecommended": "Önerilen {count} ayarı uygula",
+    "copyCard": "Kartı kopyala",
+    "cardCopied": "Skor kartı panoya kopyalandı",
+    "cardCopyFailed": "Skor kartı panoya kopyalanamadı",
     "ctaText": "Sana özel, ileri seviye optimizasyon ister misin?",
     "ctaGo": "Bana ulaş",
     "kick": "Kick: alacranfps",
-    "nothing": "Şu anda tek tıkla uygulanacak ayar yok."
+    "nothing": "Şu anda tek tıkla uygulanacak ayar yok.",
+    "idleTitle": "Bilgisayarın ne durumda?",
+    "runningBench": "Hız ölçülüyor. Bitene kadar bilgisayarı kullanma.",
+    "verdict": {
+      "high": "Bilgisayarın iyi durumda",
+      "mid": "Bilgisayarın biraz yorulmuş",
+      "low": "Bilgisayarın zorlanıyor",
+      "unmeasured": "Puan hesaplanamadı"
+    },
+    "applyHint": "Önce listeyi görürsün, onaylamadan hiçbir şey değişmez.",
+    "applyDone": "Önerilen ayarların hepsi açık.",
+    "issuesHeading": "Seni yavaşlatanlar",
+    "allIssues": "Hepsini gör ({count})",
+    "goalsHeading": "Ne istiyorsun?",
+    "goalCount": "{on} / {total} ayar açık",
+    "cleanupCount": "{count} temizlik işi",
+    "goal": {
+      "game": "Oyunlar daha akıcı olsun",
+      "network": "İnternet gecikmesi azalsın",
+      "input": "Fare ve klavye hızlansın",
+      "performance": "Windows hafiflesin",
+      "privacy": "Gizliliğim artsın",
+      "cleanup": "Diskte yer açılsın"
+    },
+    "saveCard": "Kartı kaydet",
+    "cardSaved": "Skor kartı Resimler klasörüne kaydedildi",
+    "intro": {
+      "label": "İlk kullanım adımları",
+      "scan": "Tara",
+      "result": "Sonucu gör",
+      "apply": "Önerilenleri uygula",
+      "skip": "Atla",
+      "found": "Seni yavaşlatan {count} şey bulundu, aşağıda.",
+      "clean": "Seni yavaşlatan bir şey bulunmadı.",
+      "next": "Devam et",
+      "applyTitle": "Önerilen ayarları açalım mı?",
+      "later": "Şimdi değil",
+      "finish": "Bitir"
+    },
+    "checkHeading": "Bakman gerekenler",
+    "blue": "Son 30 günde {count} mavi ekran",
+    "blueWhy": "Puan bunu ölçmez; nedeni çoğunlukla bir sürücü ya da donanımdır.",
+    "blueOpen": "Nedenini gör"
+  },
+  "scan": {
+    "title": "Bilgisayarım",
+    "scannedAt": "Tarama tarihi: {date}",
+    "deltaUp": "önceki taramaya göre +{delta}",
+    "deltaDown": "önceki taramaya göre {delta}",
+    "powerBusy": "bilgisayar meşguldü, düşük çıkabilir",
+    "powerBattery": "pilde ölçüldü, düşük çıkabilir",
+    "deltaNear": "önceki taramaya yakın",
+    "deltaSame": "önceki taramayla aynı",
+    "staleNotice": "Taramadan sonra ayar değişti. Güncel puan için yeniden tara.",
+    "errorSimple": "Tarama tamamlanamadı. Yeniden dene.",
+    "errorDetails": "Teknik ayrıntı",
+    "runningTitle": "Bilgisayar taranıyor",
+    "progress": "{done} / {total} adım",
+    "stop": "Durdur",
+    "stopping": "Durduruluyor...",
+    "benchWarning": "Test sırasında bilgisayarı kullanma",
+    "phaseCheck": "Sistem kontrolleri",
+    "phaseBench": "Hız testleri",
+    "stateDone": "Tamamlandı",
+    "stateActive": "Çalışıyor",
+    "statePending": "Bekliyor",
+    "healthLabel": "Sağlık",
+    "powerLabel": "Güç",
+    "unmeasured": "Ölçülemedi",
+    "healthUnmeasuredReason": "12 kontrolden 6'sından azı ölçülebildiği için puan hesaplanamadı.",
+    "powerUnmeasuredReason": "Beş hız testinden biri veya birkaçı tamamlanamadığı için puan hesaplanamadı.",
+    "healthComment": {
+      "high": "Sistemin temiz görünüyor, büyük bir engel yok.",
+      "mid": "Bilgisayarını yoran birkaç ayar ve süreç var.",
+      "low": "Birden fazla sorun sistemi belirgin şekilde yavaşlatıyor."
+    },
+    "powerComment": {
+      "high": "İşlemci, bellek ve disk hızları güçlü seviyede.",
+      "mid": "Günlük kullanım ve oyunlar için dengeli donanım hızı.",
+      "low": "Donanım hız testleri düşük sonuç verdi."
+    },
+    "topIssue": "Seni en çok yavaşlatan: {finding}. Düzeltirsen Sağlık {projected} olur.",
+    "noIssues": "Sorun bulunmadı",
+    "stripAria": "Sağlık puanı 100 üzerinden {health}. {detail}",
+    "stripAriaClean": "Sağlık puanı 100 üzerinden {health}, ceza puanı yok.",
+    "issuesHeading": "Bulunan sorunlar ({count})",
+    "otherChecksSummary": "Sorunsuz ve ölçülemeyen kontroller ({count})",
+    "okBadge": "Sorun yok",
+    "unmeasuredNote": "Ölçülemedi, puan kırmaz",
+    "namelessDevice": "Adı bilinmeyen aygıt (hata kodu {code})",
+    "itemsSummary": "İlgili öğeler ({count})",
+    "benchHeading": "Güç testleri",
+    "gpuExcludedNote": "Ekran kartı bu puana dahil değil",
+    "gpuUnknown": "Bilinmiyor",
+    "batteryWarning": "Test pilde yapıldı, sonuç prizdeki değerden düşük çıkmış olabilir.",
+    "busyWarning": "Test başlarken işlemci yükü %30 üstündeydi, sonuç düşük çıkmış olabilir.",
+    "cardTitle": "Alacran Tweak Tool",
+    "cardCpu": "İşlemci",
+    "cardGpu": "Ekran kartı",
+    "cardRam": "Bellek",
+    "step": {
+      "check": {
+        "disk_free": "Sistem diski boş alanı",
+        "disk_health": "Disk sağlığı",
+        "startup_apps": "Açılış programları",
+        "memory": "Bellek kullanımı",
+        "cpu_background": "Arka plan işlemci yükü",
+        "refresh_rate": "Ekran yenileme hızı",
+        "power_plan": "Güç planı",
+        "pending_reboot": "Bekleyen yeniden başlatma",
+        "uptime": "Çalışma süresi",
+        "device_errors": "Aygıt hataları",
+        "gpu_driver": "Ekran kartı sürücüsü",
+        "memory_speed": "Bellek çalışma hızı"
+      },
+      "bench": {
+        "cpu_single": "İşlemci tek çekirdek",
+        "cpu_multi": "İşlemci çok çekirdek",
+        "memory": "Bellek hızı",
+        "disk_read": "Disk okuma",
+        "disk_write": "Disk yazma"
+      }
+    },
+    "check": {
+      "disk_free": {
+        "finding": "Sistem diskinde {free_gb} GB boş alan kaldı ({total_gb} GB içinde %{free_pct})",
+        "ok": "Sistem diskinde {free_gb} GB boş alan var ({total_gb} GB içinde %{free_pct})",
+        "why": "Disk dolmaya yaklaştıkça geçici dosyalar ve sanal bellek yavaşlar."
+      },
+      "disk_health": {
+        "healthy": "{disk} sağlıklı görünüyor",
+        "warning": "{disk} için sağlık uyarısı var",
+        "unhealthy": "{disk} arıza riski bildiriyor",
+        "why": "Sağlığı düşen disklerde okuma gecikmeleri ve veri kaybı riski artar."
+      },
+      "startup_apps": {
+        "finding": "açılışta {count} program başlıyor",
+        "ok": "Açılışta {count} program başlıyor",
+        "why": "Gereksiz başlangıç programları açılışı uzatır ve arka planda bellek tutar."
+      },
+      "memory": {
+        "finding": "bellek kullanımı %{used_pct} ({total_gb} GB); en çok {top_name} ({top_mb} MB)",
+        "ok": "Bellek kullanımı %{used_pct} ({total_gb} GB)",
+        "why": "Bellek dolduğunda Windows diski kullanmaya başlar ve takılmalar oluşur."
+      },
+      "cpu_background": {
+        "finding": "arka planda işlemci yükü %{load_pct}; en çok {top_name} (%{top_pct})",
+        "ok": "Arka planda işlemci yükü %{load_pct}",
+        "why": "Boşta çalışan yoğun işlemler oyun ve uygulamalara kalan işlemci gücünü azaltır."
+      },
+      "refresh_rate": {
+        "finding": "ekran {current} Hz çalışıyor, {max} Hz destekliyor",
+        "ok": "Ekran {current} Hz çalışıyor",
+        "why": "Monitör desteklediği hızın altında çalışınca görüntü daha az akıcı görünür."
+      },
+      "power_plan": {
+        "power_saver": "güç tasarrufu planı etkin",
+        "balanced": "dengeli güç planı etkin",
+        "high": "yüksek performans güç planı etkin",
+        "other": "özel güç planı etkin",
+        "why": "Kısıtlayıcı güç planları işlemci frekansını erken düşürebilir."
+      },
+      "pending_reboot": {
+        "pending": "bekleyen yeniden başlatma var",
+        "ok": "Bekleyen yeniden başlatma yok",
+        "why": "Tamamlanmamış güncellemeler yeni sürücülerin ve ayarların devreye girmesini bekletir."
+      },
+      "uptime": {
+        "finding": "bilgisayar {days} gündür yeniden başlatılmadı",
+        "ok": "Bilgisayar {days} gündür açık",
+        "why": "Uzun süre açık kalan programlar bellekte yer biriktirebilir. Kapatıp açmak yetmeyebilir, Başlat menüsünden \"Yeniden başlat\"ı seç."
+      },
+      "device_errors": {
+        "finding": "Aygıt Yöneticisinde {count} hatalı aygıt var",
+        "ok": "Hatalı aygıt bulunmadı",
+        "why": "Sürücü hatası veren donanımlar sistemde beklenmedik takılmalara yol açabilir."
+      },
+      "gpu_driver": {
+        "finding": "ekran kartı sürücüsü {months} aylık",
+        "ok": "Ekran kartı sürücüsü {date} tarihli",
+        "why": "Yeni oyunlar yeni sürücüyle daha iyi çalışabilir. Çok eski kartlara yeni sürücü çıkmıyor olabilir."
+      },
+      "memory_speed": {
+        "finding": "bellek {current} MT/s çalışıyor, {max} MT/s destekliyor",
+        "ok": "Bellek {current} MT/s çalışıyor",
+        "why": "BIOS'ta XMP ya da EXPO kapalı olabilir; anakartının kılavuzu nasıl açılacağını yazar. Bazı işlemciler ve dizüstüler daha yükseğine izin vermez."
+      }
+    },
+    "fix": {
+      "startup_apps": "Başlangıç uygulamalarını aç",
+      "display": "Ekran ayarlarını aç",
+      "storage": "Depolama ayarlarını aç",
+      "power": "Güç ayarlarını aç",
+      "windows_update": "Windows Update'i aç",
+      "device_manager": "Aygıt Yöneticisini aç",
+      "task_manager": "Görev Yöneticisini aç",
+      "own_startup": "Programları gör",
+      "own_disk": "Yer kaplayanları gör",
+      "network": "Ağ ayarlarını aç",
+      "driver_nvidia": "NVIDIA sayfasını aç",
+      "driver_amd": "AMD sayfasını aç",
+      "driver_intel": "Intel sayfasını aç"
+    },
+    "powerWhat": "donanımının hızı",
+    "historyHeading": "Puanın taramadan taramaya nasıl değişti?"
   },
   "apply": {
     "confirmTitle": "Önerilen ayarlar uygulansın mı?",
-    "confirmBody": "{count} güvenli ayar uygulanacak. Önce bir sistem geri yükleme noktası oluşturulur ve her değişiklik kaydedilir.",
-    "showList": "Uygulanacak ayarlar ({count})",
-    "oneWayNote": "{count} ayar geri alınamaz; listede işaretli.",
-    "start": "Uygula",
-    "running": "Ayarlar uygulanıyor…",
-    "runningSub": "Lütfen bekle, bu birkaç saniye sürebilir.",
+    "confirmBody": "Önce bir sistem geri yükleme noktası oluşturulur ve her değişiklik kaydedilir. İstemediğinin işaretini kaldır.",
+    "running": "Ayarlar uygulanıyor...",
+    "preparing": "Geri yükleme noktası ve yedek hazırlanıyor",
+    "lastBrowser": "Bilgisayarında başka tarayıcı bulunamadı, bu yüzden işaretli değil.",
+    "runningSub": "Birkaç dakika sürebilir. Bitene kadar bilgisayarı kapatma.",
     "resultTitle": "Tamamlandı",
     "resultTitleErr": "Bazı ayarlar uygulanamadı",
-    "summary": "{applied} ayar uygulandı, {skipped} atlandı, {failed} hata",
+    "summary": "{applied} ayar uygulandı",
+    "skippedCount": "{count} atlandı",
+    "failedCount": "{count} hata",
+    "openRestore": "Geri Al sayfasını aç",
     "rebootRequired": "Değişikliklerin etkili olması için bilgisayarı yeniden başlat.",
     "rebootRecommended": "Yeniden başlatma önerilir.",
     "freed": "{mb} MB yer açıldı.",
     "oneWay": "{count} geri alınamaz işlem yapıldı.",
     "failedList": "Hatalar ({count})",
+    "blockedList": "Windows izin vermediği için atlananlar ({count})",
+    "unknownChange": "Kayıtlı olmayan ayar",
+    "why": {
+      "denied": "Windows bu değişikliğe izin vermedi.",
+      "missing": "Bu bilgisayarda böyle bir ayar yok.",
+      "otherUser": "Bu değişikliği başka bir Windows kullanıcısı yaptı. O hesapla giriş yapıp geri al.",
+      "noUser": "Açık bir Windows oturumu bulunamadı. Oturumu kapatıp yeniden aç ve tekrar dene.",
+      "backup": "Yedek dosyası okunamadı ya da yazılamadı.",
+      "boot": "Windows önyükleme ayarları okunamadı ya da değiştirilemedi.",
+      "inUse": "Başka bir program kullanıyor. O programı kapatıp tekrar dene.",
+      "full": "Diskte yer kalmadı. Yer açıp tekrar dene.",
+      "other": "Beklenmeyen bir hata oldu."
+    },
     "dryRunNote": "Deneme modu: hiçbir ayar gerçekten değiştirilmedi.",
     "protectionOffTitle": "Sistem koruması",
     "protectionOff": "Sistem koruması kapalı. Açılsın mı?",
@@ -82,27 +324,35 @@
     "rpFailed": "Geri yükleme noktası oluşturulamadı. Yine de devam edilsin mi?",
     "continue": "Yine de devam et",
     "errorTitle": "İşlem başarısız",
-    "giveUp": "Geri yükleme noktası hazırlanamadı."
+    "giveUp": "Geri yükleme noktası hazırlanamadı.",
+    "compare": "Yeniden tara, farkı göster",
+    "riskNote": "Listede uygulama kaldıran ve Windows'un güvenliğini azaltan ayarlar var. Uygulamadan önce oku.",
+    "groupOneWay": "Geri alınamaz ({count})",
+    "groupCaution": "Dikkat gerektirir ({count})",
+    "groupSafe": "Güvenli ({count})",
+    "startCount": "{count} ayarı uygula",
+    "onlySafe": "Yalnız güvenlileri seç",
+    "selectAll": "Hepsini seç"
   },
   "revert": {
-    "running": "Geri alınıyor…",
+    "running": "Geri alınıyor...",
     "doneTitle": "Geri alındı",
     "doneTitleErr": "Bazı değişiklikler geri alınamadı",
     "summary": "{reverted} değişiklik geri alındı",
     "nothing": "Geri alınacak değişiklik yoktu.",
     "skippedNewer": "Sonradan değiştirildiği için dokunulmayanlar ({count})",
+    "skippedHint": "Programdan sonra başka bir şey bunları değiştirmiş. “Hepsini geri al” bunları da ilk hâline döndürür.",
     "failed": "Geri alınamayanlar ({count})"
   },
   "category": {
-    "heading": "{name} ayarları",
+    "group": { "todo": "Uygulayabileceklerin", "on": "Zaten açık", "none": "Bu bilgisayarda gerekmiyor" },
     "countOn": "{on} / {total} açık",
     "empty": "Bu kategoride henüz ayar yok. Yeni ayarlar yakında eklenecek.",
     "tag": {
-      "recommended": "ÖNERİLEN",
-      "new": "YENİ",
-      "caution": "DİKKAT",
-      "reboot": "YENİDEN BAŞLATMA",
-      "one_way": "GERİ ALINAMAZ"
+      "optional": "İsteğe bağlı",
+      "caution": "Dikkat",
+      "reboot": "Yeniden başlatma",
+      "one_way": "Geri alınamaz"
     },
     "state": {
       "applied": "Uygulandı",
@@ -113,11 +363,9 @@
     "unavailable": "Bu sistemde kullanılamaz",
     "partialCount": "Kısmen uygulandı ({x}/{y})",
     "partialHint": "Bu ayar {y} ayrı değerden oluşuyor. {x} tanesi zaten istenen değerde (çoğu zaman daha önce başka bir araç ayarlamıştır), {rest} tanesi değil. Uygularsan kalanlar da tamamlanır.",
-    "appliedLocked": "Uygulandı. Geri almak için \"Bu sayfayı geri al\" ya da Geri Al ekranını kullan.",
     "option": "Seçenek",
     "autoRam": "RAM'ine göre seçildi ({gb} GB)",
-    "applySelected": "Seçilenleri uygula",
-    "applyCount": "Seçilenleri uygula ({count})",
+    "applyCount": "{count} ayarı uygula",
     "revertPage": "Bu sayfayı geri al",
     "revertPageTitle": "{name} geri alınsın mı?",
     "revertPageBody": "Bu kategoride uygulanan tüm değişiklikler eski haline döndürülür.",
@@ -132,14 +380,27 @@
       "amd": "AMD",
       "intel": "Intel",
       "general": "Genel"
-    }
+    },
+    "more": "Ayrıntı",
+    "less": "Ayrıntıyı kapat",
+    "notInstalled": "Yüklü değil",
+    "alreadyOn": "Program bu ayarı gördüğünde zaten açıktı, eski halinin kaydı yok. Bu yüzden buradan kapatılamaz.",
+    "undoTitle": "Geri alınsın mı: {title}",
+    "undoBody": "Yalnız bu ayar, bu programla değiştirmeden önceki haline döner. Ötekilere dokunulmaz.",
+    "undoConfirm": "Geri al",
+    "only": "Yalnız önerilenler",
+    "hiddenCount": "{count} ayar daha var; herkese gerekmez, bazılarının yan etkisi olabilir.",
+    "showAll": "Hepsini göster"
   },
   "restore": {
     "title": "Geri Al",
     "subtitle": "Uygulanan her oturum kaydedilir. Bir oturumu ya da hepsini geri alabilirsin.",
     "empty": "Henüz kayıtlı oturum yok.",
     "changes": "{count} değişiklik",
+    "startupItem": "Açılış programı: {name}",
+    "profileChange": "İşlemci profili",
     "internalSession": "Geri yükleme noktası ayarı",
+    "internalGroup": "Geri yükleme noktası ayarları ({count})",
     "reverted": "Geri alındı",
     "revert": "Geri al",
     "revertAll": "Hepsini geri al",
@@ -175,13 +436,9 @@
     "title": "Hakkında",
     "version": "Sürüm {v}",
     "noDownload": "Bu program internetten kod indirmez veya çalıştırmaz.",
-    "bg": "Animasyonlu arka plan",
-    "bgHint": "Kapatırsan sabit bir arka plan kullanılır.",
     "licences": "Açık kaynak lisansları",
     "lic": {
       "tauri": "Uygulama çatısı",
-      "tubes": "Arka plan animasyonu",
-      "three": "3B çizim (threejs-components içinde)",
       "font": "Yazı tipi"
     },
     "github": "GitHub",
@@ -190,21 +447,308 @@
   },
   "tools": {
     "title": "Araçlar",
-    "subtitle": "Windows'un kendi onarım ve ayar araçları.",
+    "subtitle": "Bilgisayarını incele ve onar.",
     "run": "Çalıştır",
     "started": "{name} başlatıldı",
     "console": "Konsol penceresi açılır",
     "oneDriveConfirm": "OneDrive bilgisayardan kaldırılır. Bu işlem bu programdan geri alınamaz; buluttaki dosyaların kalır ama eşitleme durur.",
-    "sfc": { "name": "Sistem dosyası denetimi", "desc": "Bozuk Windows sistem dosyalarını bulur ve onarır (SFC)." },
-    "dism": { "name": "DISM onarımı", "desc": "Windows bileşen deposunu onarır; SFC'nin düzeltemediği hatalar için." },
-    "dns_flush": { "name": "DNS önbelleğini temizle", "desc": "Eski DNS kayıtlarını siler; bazı siteler açılmıyorsa işe yarar." },
-    "winsock_reset": { "name": "Winsock sıfırla", "desc": "Ağ yığınını varsayılana döndürür. Sonra yeniden başlat." },
-    "perf_counters": { "name": "Performans sayaçlarını onar", "desc": "Görev Yöneticisi'nin kullandığı sayaçları yeniden kurar." },
-    "one_drive_uninstall": { "name": "OneDrive'ı kaldır", "desc": "OneDrive uygulamasını bilgisayardan kaldırır." },
-    "defrag_gui": { "name": "Sürücüleri iyileştir", "desc": "Windows'un birleştirme ve TRIM aracını açar." },
-    "perf_options_gui": { "name": "Performans seçenekleri", "desc": "Görsel efekt ayarları penceresini açar." },
-    "mouse_cpl": { "name": "Fare ayarları", "desc": "Windows fare özellikleri penceresini açar." },
-    "keyboard_cpl": { "name": "Klavye ayarları", "desc": "Windows klavye özellikleri penceresini açar." },
-    "system_restore_gui": { "name": "Sistem Geri Yükleme", "desc": "Windows Sistem Geri Yükleme'yi açar (rstrui)." }
+    "sfc": {
+      "name": "Sistem dosyası denetimi",
+      "desc": "Bozuk Windows sistem dosyalarını bulur ve onarır (SFC)."
+    },
+    "dism": {
+      "name": "DISM onarımı",
+      "desc": "Windows bileşen deposunu onarır; SFC'nin düzeltemediği hatalar için."
+    },
+    "dns_flush": {
+      "name": "DNS önbelleğini temizle",
+      "desc": "Eski DNS kayıtlarını siler; bazı siteler açılmıyorsa işe yarar."
+    },
+    "winsock_reset": {
+      "name": "Winsock sıfırla",
+      "desc": "Ağ yığınını varsayılana döndürür. Sonra yeniden başlat."
+    },
+    "perf_counters": {
+      "name": "Performans sayaçlarını onar",
+      "desc": "Görev Yöneticisi'nin kullandığı sayaçları yeniden kurar."
+    },
+    "one_drive_uninstall": {
+      "name": "OneDrive'ı kaldır",
+      "desc": "OneDrive uygulamasını bilgisayardan kaldırır."
+    },
+    "defrag_gui": {
+      "name": "Sürücüleri iyileştir",
+      "desc": "Windows'un birleştirme ve TRIM aracını açar."
+    },
+    "perf_options_gui": {
+      "name": "Performans seçenekleri",
+      "desc": "Görsel efekt ayarları penceresini açar."
+    },
+    "mouse_cpl": {
+      "name": "Fare ayarları",
+      "desc": "Windows fare özellikleri penceresini açar."
+    },
+    "keyboard_cpl": {
+      "name": "Klavye ayarları",
+      "desc": "Windows klavye özellikleri penceresini açar."
+    },
+    "system_restore_gui": {
+      "name": "Sistem Geri Yükleme",
+      "desc": "Windows Sistem Geri Yükleme'yi açar (rstrui)."
+    },
+    "windowsHeading": "Windows araçları",
+    "now": {
+      "startup": "{on} / {total} açık",
+      "disk": "{letter} {free} boş",
+      "crashes": "{count} kayıt",
+      "noCrashes": "Kayıt yok"
+    }
+  },
+  "compare": {
+    "heading": "Önce ve sonra",
+    "before": "Önce",
+    "after": "Şimdi",
+    "powerNoise": "Hız puanı her taramada birkaç puan oynar. Bu kadar fark normal.",
+    "same": "Puan değişmedi. Bazı ayarların etkisi yalnız oyunda ya da yeniden başlatınca görülür.",
+    "line": "Sağlık puanın önceki taramada {before} idi, şimdi {after}.",
+    "other": "Önceki taramadan beri değişenler var, ayrıntılarda görebilirsin."
+  },
+  "startup": {
+    "title": "Açılış programları",
+    "short": "Windows ile birlikte başlayan programları gör ve kapat.",
+    "subtitle": "Kapattığın program silinmez, yalnız kendiliğinden başlamaz.",
+    "count": "{total} programdan {on} tanesi açılışta başlıyor",
+    "empty": "Açılışta başlayan program yok.",
+    "windowsList": "Windows'un listesi",
+    "locked": "Windows güvenliğinin parçası, açık kalmalı.",
+    "turnedOn": "{name} açılışta başlayacak",
+    "turnedOff": "{name} artık açılışta başlamayacak",
+    "note": "Microsoft Store uygulamaları ve zamanlanmış görevler bu listede yok. Mağaza uygulamalarını Windows'un listesinden kapatabilirsin. Buradaki her değişiklik Geri Al sayfasından da geri alınır."
+  },
+  "profiles": {
+    "title": "Profiller",
+    "subtitle": "İşlemcinin nasıl çalışacağını tek tıkla değiştir.",
+    "active": "Açık",
+    "done": "{name} profili açıldı",
+    "unsupported": "Bu bilgisayar işlemci güç ayarlarını değiştirmeye izin vermiyor.",
+    "game": {
+      "name": "Oyun",
+      "desc": "İşlemci hep hızlı çalışır. Fan sesi ve pil tüketimi artar."
+    },
+    "battery": {
+      "name": "Pil",
+      "desc": "İşlemci en çok %80 hızla çalışır, pil daha uzun gider."
+    },
+    "quiet": {
+      "name": "Sessiz",
+      "desc": "Ani hızlanma kapanır, bilgisayar daha az ısınır ve fan yavaşlar."
+    },
+    "normal": {
+      "name": "Normal",
+      "desc": "Profil açmadan önceki ayarların geri gelir."
+    }
+  },
+  "gamemode": {
+    "title": "Oyun modu",
+    "switch": "Oyun açılınca Oyun profiline geç",
+    "off": "Oyun bitince eski profil ve kapatılan programlar geri gelir.",
+    "waiting": "Açık. Oyun başlamasını bekliyor.",
+    "playing": "Oyun algılandı: {game}",
+    "playingClosed": "Oyun algılandı: {game}. Kapatılanlar: {apps}",
+    "close": {
+      "name": "Oyunda kapatılacak programlar",
+      "desc": "Oyun açılınca kapanır, oyun bitince yeniden açılır. Kaydedilmemiş işi olan programı ekleme.",
+      "pick": "Oyunda hangisi kapansın?"
+    },
+    "games": {
+      "name": "Tanınmayan oyunlar",
+      "desc": "Steam ve Epic gibi mağazaların klasöründeki oyunlar kendiliğinden tanınır. Başka yerdeki oyunu buradan ekle.",
+      "pick": "Hangisi oyun?"
+    },
+    "pickHint": "Şu anda çalışan programlar. Listede yoksa önce onu aç.",
+    "pickEmpty": "Eklenebilecek çalışan program yok. Önce programı aç.",
+    "ram": "{mb} MB bellek",
+    "add": "Ekle",
+    "remove": "{name} listeden çıkar",
+    "tray": {
+      "name": "Pencere kapanınca çalışmaya devam et",
+      "desc": "Program saatin yanında bekler, oyun modu çalışmayı sürdürür. Tamamen kapatmak için oradaki simgeye sağ tıkla. Kapalıyken oyun modu yalnız pencere açıkken çalışır."
+    }
+  },
+  "thermal": {
+    "title": "Sıcaklık",
+    "short": "Bilgisayarın ısınınca yavaşlıyor mu, gör.",
+    "subtitle": "Şu anki sıcaklık, iki saniyede bir yenilenir.",
+    "cpu": "İşlemci bölgesi",
+    "cpuNote": "Anakarttaki sensörden okunur, işlemcinin iç sıcaklığından farklı olabilir.",
+    "cpuMissing": "Bu bilgisayar işlemci sıcaklığını Windows'a bildirmiyor.",
+    "unknown": "Bilinmiyor",
+    "speed": "İşlemci hızı",
+    "speedNote": "Temel hıza göre. %100 üstü, işlemcinin hızlandığını gösterir.",
+    "limited": "Windows ya da anakart şu anda hızı kısıyor.",
+    "testTitle": "Isınınca yavaşlıyor mu?",
+    "testIntro": "Test işlemciyi 45 saniye tam yükte çalıştırır ve hızın düşüp düşmediğine bakar. Fan sesi artar, istediğin an durdurabilirsin. Dizüstüyü prize tak.",
+    "testStart": "45 saniyelik testi başlat",
+    "testing": "İşlemci zorlanıyor",
+    "sample": "Hız %{speed}",
+    "heat": "Sıcaklık {from} dereceden {to} dereceye çıktı.",
+    "drop": "Test sonunda hız, başlangıca göre %{drop} düştü.",
+    "result": {
+      "good": "Isınma belirgin bir yavaşlama yapmıyor",
+      "normal": "Isınınca biraz yavaşlıyor",
+      "bad": "Isınınca çok yavaşlıyor"
+    },
+    "advice": {
+      "good": "Bu testte soğutma yeterli kaldı.",
+      "normal": "Dizüstülerde bu normaldir. Arkasını biraz yükseltmek yardımcı olur.",
+      "bad": "Önce havalandırma deliklerindeki tozu temizle. Düzelmezse termal macunun yenilenmesi gerekebilir."
+    },
+    "reading": "Sıcaklık okunuyor",
+    "band": {
+      "normal": "Normal.",
+      "warm": "Sıcak. Oyunda ve ağır işte olağandır, boştayken değildir.",
+      "hot": "Çok sıcak. Havalandırma deliklerini aç, tozunu temizle."
+    }
+  },
+  "internet": {
+    "title": "İnternet testi",
+    "short": "Gecikmeyi ve paket kaybını ölç, en hızlı DNS'i bul.",
+    "subtitle": "Oyundaki takılmanın internetten gelip gelmediğini gösterir.",
+    "start": "Testi başlat",
+    "again": "Yeniden test et",
+    "testing": "Ölçülüyor. Bitene kadar indirme yapma.",
+    "servers": "Test yalnız sen başlatınca çalışır ve yaklaşık 10 saniye sürer. Modemine, şu anki DNS sunucuna ve Cloudflare (1.1.1.1), Google (8.8.8.8), Quad9 (9.9.9.9) sunucularına küçük ölçüm paketleri gönderir. Sana ait bir bilgi göndermez.",
+    "latency": "Gecikme",
+    "jitter": "Dalgalanma",
+    "loss": "Paket kaybı",
+    "line": "İnternet",
+    "routerWifi": "Modem (Wi-Fi)",
+    "routerCable": "Modem (kablo)",
+    "ms": "{n} ms",
+    "noAnswer": "Yanıt yok",
+    "verdict": {
+      "good": "Bağlantın oyun için iyi",
+      "slow": "Gecikmen yüksek",
+      "jitter": "Gecikmen dalgalanıyor",
+      "loss": "Bazı paketler kayboluyor",
+      "router": "Sorun evindeki bağlantıda",
+      "offline": "İnternete ulaşılamadı"
+    },
+    "advice": {
+      "good": "Oyunda yine de takılma varsa nedeni büyük olasılıkla oyunun sunucusu ya da bilgisayarın.",
+      "slow": "Oyunda sana en yakın sunucuyu seç. Değişmezse internet sağlayıcına sor.",
+      "jitter": "Evde başka biri indirme yapıyor olabilir. İndirmeleri durdurup yeniden dene.",
+      "loss": "Modemi yeniden başlat. Kayıp sürerse sonucu internet sağlayıcına göster.",
+      "router": "Modeme yaklaş ya da kablo tak, sonra yeniden test et.",
+      "routerCable": "Kabloyu ve modemdeki yuvayı değiştir, sonra yeniden test et.",
+      "offline": "Bağlantını kontrol et. Bazı ağlar ölçüm paketlerini engeller; sayfalar açılıyorsa sorun bu olabilir."
+    },
+    "dnsHeading": "DNS sunucuları",
+    "dnsWhat": "DNS, sitelerin adresini bulur. Hızlısı sayfaları daha çabuk açar, oyundaki gecikmeyi değiştirmez.",
+    "yourServer": "Şu anki sunucun",
+    "current": "kullanılıyor",
+    "better": "{name} sende daha hızlı. Windows ağ ayarlarında DNS sunucusu olarak {address} yazabilirsin.",
+    "silent": "Şu anki sunucun bu testte yanıt vermedi, {name} yanıt verdi. Sayfalar geç açılıyorsa Windows ağ ayarlarında DNS sunucusu olarak {address} yazabilirsin.",
+    "dnsFine": "Belirgin biçimde daha hızlı bir DNS yok, değiştirmene gerek yok.",
+    "dnsNone": "Hiçbir DNS sunucusu yanıt vermedi, karşılaştırma yapılamadı.",
+    "dnsUnknown": "Şu anki DNS sunucun okunamadı, karşılaştırma yapılamadı.",
+    "copy": "Adresi kopyala",
+    "copied": "{address} kopyalandı",
+    "settings": "Ağ ayarlarını aç"
+  },
+  "disk": {
+    "title": "Disk haritası",
+    "short": "En çok yer kaplayan klasörleri ve oyunları gör.",
+    "subtitle": "Program hiçbir dosyayı silmez, neyin gideceğine sen karar verirsin.",
+    "drive": "{letter} diski",
+    "free": "{total} içinde {free} boş",
+    "scan": "Haritasını çıkar",
+    "scanning": "{letter} diski okunuyor",
+    "found": "{size} okundu",
+    "about": "yaklaşık {size}",
+    "open": "Klasörü aç",
+    "rest": "Geri kalanlar",
+    "mapHint": "Kutu büyüdükçe kapladığı yer artar. İçine girmek için kutuya tıkla.",
+    "games": "En çok yer kaplayan oyunlar",
+    "note": "Boyutlar yaklaşıktır. Oyunları mağazasından, programları Windows ayarlarından kaldır; Windows klasöründen elle dosya silme.",
+    "skipped": "Windows {count} klasörün okunmasına izin vermedi.",
+    "kind": {
+      "game": "Oyun",
+      "app": "Program",
+      "media": "Video, foto, müzik",
+      "windows": "Windows",
+      "other": "Diğer"
+    },
+    "old": "Uzun süredir dokunulmayan büyük dosyalar",
+    "oldNote": "6 aydır açılmamış, 1 GB'tan büyük dosyalar. Açılma tarihini Windows tutar, her zaman kesin değildir. Tanımadığın dosyayı silme.",
+    "oldNoteChanged": "6 aydır değişmemiş, 1 GB'tan büyük dosyalar. Bu bilgisayarda Windows açılma tarihini tutmuyor, bu yüzden arada açtığın dosyalar da burada olabilir. Tanımadığın dosyayı silme.",
+    "noOld": "6 aydır dokunulmamış, 1 GB'tan büyük dosya yok.",
+    "unopened": "{count} aydır açılmadı",
+    "unchanged": "{count} aydır değişmedi"
+  },
+  "search": {
+    "title": "Ayar ara",
+    "placeholder": "Örneğin fare, ping, reklam",
+    "none": "Bununla ilgili bir ayar yok. Başka bir kelime dene.",
+    "page": "Sayfa",
+    "gone": "yüklü değil",
+    "on": "açık"
+  },
+  "drift": {
+    "updated": "Windows güncellendi, bazı ayarların kapandı",
+    "changed": "Açtığın bazı ayarlar artık açık değil",
+    "more": "{names} ve {count} ayar daha",
+    "apply": "Yeniden uygula",
+    "keep": "Böyle kalsın"
+  },
+  "group": {
+    "speed": "Hız",
+    "game": "Oyun",
+    "network": "Ağ",
+    "visual": "Görünüm",
+    "privacy": "Gizlilik ve servisler",
+    "disk": "Disk ve temizlik"
+  },
+  "battery": {
+    "title": "Pil sağlığı",
+    "short": "Pilin ne kadar eskimiş, gör.",
+    "subtitle": "Pilin kendi bildirdiği kapasite.",
+    "none": "Bu bilgisayarda pil yok ya da pil kapasitesini bildirmiyor.",
+    "left": "Kalan kapasite",
+    "detail": "Yeniyken {design}, şimdi tam dolunca {full}",
+    "result": {
+      "good": "Pilin iyi durumda",
+      "normal": "Pilin biraz eskimiş",
+      "bad": "Pilin çok eskimiş"
+    },
+    "advice": {
+      "good": "Bir şey yapman gerekmiyor.",
+      "normal": "Dizüstün prizsiz, yeni hâline göre daha kısa çalışır. Hep prizdeyse üreticinin programında şarjı %80'de durduran bir ayar olabilir, eskimeyi yavaşlatır.",
+      "bad": "Prizsiz süre belirgin kısalmıştır. Yetmiyorsa pili yetkili serviste değiştirt. Pil şiştiyse kullanma."
+    }
+  },
+  "crashes": {
+    "title": "Çökmeler",
+    "short": "Son 30 günün mavi ekranları ve kapanan programları.",
+    "subtitle": "Son 30 gün, Windows'un kendi kayıtlarından.",
+    "stops": "Mavi ekran ve ani kapanmalar",
+    "noStops": "Mavi ekran ya da ani kapanma yok.",
+    "apps": "Çöken ve donan programlar",
+    "noApps": "Çöken program yok.",
+    "blue": "Mavi ekran ({code})",
+    "power": "Bilgisayar düzgün kapatılmadan kapandı",
+    "closed": "{count} kez çöktü",
+    "hung": "{count} kez dondu",
+    "last": "son: {date}",
+    "advice": "Aynı program sık çöküyorsa önce onu güncelle, düzelmezse kaldırıp yeniden kur.",
+    "kind": {
+      "power": "Elektrik kesilmesi, uzun basılan güç düğmesi, donma ya da aşırı ısınma olabilir.",
+      "gpu": "Çoğunlukla ekran kartı ya da sürücüsüyle ilgilidir. Sürücüyü güncelle.",
+      "driver": "Çoğunlukla bir sürücüyle ilgilidir. Son eklediğin aygıtın sürücüsünü güncelle.",
+      "memory": "Bellek ya da bir sürücüyle ilgili olabilir. Tekrarlarsa Windows Bellek Tanılama'yı çalıştır.",
+      "disk": "Diskle ilgili olabilir. Önemli dosyalarını yedekle ve disk sağlığına bak.",
+      "hardware": "Donanım hatası olabilir. Hız aşırtma varsa kapat, sıcaklığa bak.",
+      "other": "Tek nedeni yok. Tekrarlarsa bu kodu internette ara."
+    }
   }
 }

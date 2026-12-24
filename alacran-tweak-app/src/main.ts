@@ -7,16 +7,25 @@ import { getSettings, isDryRun, type Settings } from "./api";
 import { initLang, onLangChange } from "./i18n";
 import { setDryRun, whenIdle } from "./data";
 import { renderHome } from "./screens/home";
+import { renderScan } from "./screens/scan";
 import { renderCategory } from "./screens/category";
 import { renderRestore } from "./screens/restore";
 import { renderContact } from "./screens/contact";
 import { renderAbout } from "./screens/about";
 import { renderTools } from "./screens/tools";
+import { renderProfiles } from "./screens/profiles";
+import { renderStartup } from "./screens/startup";
+import { renderDisk } from "./screens/diskmap";
+import { renderInternet } from "./screens/internet";
+import { renderBattery, renderCrashes } from "./screens/health";
+import { renderThermal } from "./screens/thermal";
 import * as router from "./router";
-import { initBackground } from "./bg/tubes";
+import { mountBackdrop } from "./components/backdrop";
 import { mountTitlebar } from "./components/titlebar";
+import { mountSearch } from "./components/search";
+import { initTheme } from "./theme";
 
-const DEFAULT_SETTINGS: Settings = { lang: "tr", animated_bg: true };
+const DEFAULT_SETTINGS: Settings = { lang: "tr", tray: false };
 
 async function safe<T>(p: () => Promise<T>, fallback: T): Promise<T> {
   try {
@@ -28,13 +37,22 @@ async function safe<T>(p: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 router.register("home", renderHome);
+router.register("scan", renderScan);
 router.register("category", renderCategory);
 router.register("restore", renderRestore);
 router.register("contact", renderContact);
 router.register("about", renderAbout);
 router.register("tools", renderTools);
+router.register("profiles", renderProfiles);
+router.register("startup", renderStartup);
+router.register("disk", renderDisk);
+router.register("internet", renderInternet);
+router.register("thermal", renderThermal);
+router.register("battery", renderBattery);
+router.register("crashes", renderCrashes);
 
 async function main() {
+  initTheme();
   // Browser preview without Tauri (npm run dev): fake backend. Dead code in
   // production builds, so the mock module is never bundled.
   if (import.meta.env.DEV && !("__TAURI_INTERNALS__" in window)) {
@@ -49,11 +67,13 @@ async function main() {
 
   const app = document.querySelector<HTMLDivElement>("#app")!;
   app.innerHTML =
-    '<div id="bg" aria-hidden="true"></div>' +
     '<div id="titlebar-host"></div>' +
     '<main id="view"></main>';
 
-  initBackground(app.querySelector<HTMLElement>("#bg")!, settings.animated_bg);
+  mountBackdrop();
+  mountSearch();
+  // The melt is lively on Home and dark behind the text of every other page.
+  router.onRouteChange((r) => document.documentElement.classList.toggle("calm", r !== "home"));
   const titlebar = mountTitlebar(
     app.querySelector<HTMLElement>("#titlebar-host")!,
     dryRun,

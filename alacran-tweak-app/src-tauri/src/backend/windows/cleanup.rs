@@ -3,6 +3,7 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime};
 
 use ::windows::core::PCWSTR;
 use ::windows::Win32::UI::Shell::{
@@ -15,13 +16,16 @@ use super::{session, system_root};
 use crate::backend::Result;
 use crate::catalog::CleanupTarget;
 
+/// A running installer or an update waiting for a restart keeps unlocked files in Temp.
+const KEEP_RECENT: Duration = Duration::from_secs(24 * 60 * 60);
+
 pub fn run(t: CleanupTarget, sid: &str) -> Result<u64> {
     match t {
         CleanupTarget::UserTemp => {
             let dir = session::profile_dir(sid)?.join(r"AppData\Local\Temp");
-            clear_dir(&dir)
+            clear_temp(&dir)
         }
-        CleanupTarget::WindowsTemp => clear_dir(&system_root().join("Temp")),
+        CleanupTarget::WindowsTemp => clear_temp(&system_root().join("Temp")),
         CleanupTarget::UpdateDownload => {
             clear_dir(&system_root().join(r"SoftwareDistribution\Download"))
         }
@@ -54,6 +58,44 @@ fn clear_dir(dir: &Path) -> Result<u64> {
     Ok(clear_dir_contents(dir))
 }
 
+fn clear_temp(dir: &Path) -> Result<u64> {
+    check_root(dir)?;
+    let cutoff = SystemTime::now()
+        .checked_sub(KEEP_RECENT)
+        .context("the system clock is not usable")?;
+    Ok(clear_untouched(dir, cutoff))
+}
+
+/// Deletes the entries of `dir` in which nothing is newer than `cutoff`. A folder goes or stays
+/// as a whole, so a program never loses half of its files.
+fn clear_untouched(dir: &Path, cutoff: SystemTime) -> u64 {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return 0;
+    };
+    entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| !touched_since(p, cutoff))
+        .map(|p| remove_entry(&p))
+        .sum()
+}
+
+/// True when `p` or anything below it is newer than `cutoff`, or cannot be read.
+fn touched_since(p: &Path, cutoff: SystemTime) -> bool {
+    let Ok(meta) = fs::symlink_metadata(p) else {
+        return true;
+    };
+    // An unpacked file keeps its old change date; its creation date is the real one.
+    let old = |t: std::io::Result<SystemTime>| t.is_ok_and(|t| t <= cutoff);
+    if !old(meta.modified()) || !old(meta.created()) {
+        return true;
+    }
+    meta.is_dir()
+        && fs::read_dir(p).map_or(true, |mut l| {
+            l.any(|e| e.map_or(true, |e| touched_since(&e.path(), cutoff)))
+        })
+}
+
 fn remove_file_forced(p: &Path) -> bool {
     if fs::remove_file(p).is_ok() {
         return true;
@@ -78,26 +120,28 @@ pub fn clear_dir_contents(dir: &Path) -> u64 {
     let Ok(entries) = fs::read_dir(dir) else {
         return 0;
     };
-    let mut freed = 0u64;
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Ok(meta) = fs::symlink_metadata(&path) else {
-            continue;
-        };
-        let ft = meta.file_type();
-        if ft.is_symlink() {
-            // Symlinks and junctions: remove the link only.
-            if fs::remove_file(&path).is_err() {
-                let _ = fs::remove_dir(&path);
-            }
-        } else if ft.is_dir() {
-            freed += clear_dir_contents(&path);
-            let _ = fs::remove_dir(&path);
-        } else if remove_file_forced(&path) {
-            freed += meta.len();
+    entries.flatten().map(|e| remove_entry(&e.path())).sum()
+}
+
+/// Deletes one entry with everything below it and returns the freed bytes.
+fn remove_entry(path: &Path) -> u64 {
+    let Ok(meta) = fs::symlink_metadata(path) else {
+        return 0;
+    };
+    let ft = meta.file_type();
+    if ft.is_symlink() {
+        // Symlinks and junctions: remove the link only.
+        if fs::remove_file(path).is_err() {
+            let _ = fs::remove_dir(path);
         }
+    } else if ft.is_dir() {
+        let freed = clear_dir_contents(path);
+        let _ = fs::remove_dir(path);
+        return freed;
+    } else if remove_file_forced(path) {
+        return meta.len();
     }
-    freed
+    0
 }
 
 /// `thumbcache_*.db` in the Explorer cache directory.
@@ -166,6 +210,30 @@ mod tests {
         assert!(check_root(Path::new(r"C:\Windows")).is_err());
         assert!(check_root(Path::new(r"relative\a\b")).is_err());
         assert!(check_root(Path::new(r"C:\Windows\Temp")).is_ok());
+    }
+
+    /// Works only inside a scratch directory this test creates itself.
+    #[test]
+    fn temp_keeps_whole_folders_with_a_recent_file() {
+        let pause = || std::thread::sleep(Duration::from_millis(60));
+        let root = std::env::temp_dir().join(format!("alacran-temp-test-{}", std::process::id()));
+        fs::create_dir_all(root.join(r"old\in")).unwrap();
+        fs::create_dir_all(root.join(r"busy\in")).unwrap();
+        fs::write(root.join(r"old\in\a.tmp"), [0u8; 10]).unwrap();
+        fs::write(root.join(r"busy\a.tmp"), [0u8; 10]).unwrap();
+        fs::write(root.join(r"busy\in\log.tmp"), [0u8; 10]).unwrap();
+        fs::write(root.join("old.tmp"), [0u8; 5]).unwrap();
+        pause();
+        let cutoff = SystemTime::now();
+        pause();
+        // Only the file changes, not the folders above it.
+        fs::write(root.join(r"busy\in\log.tmp"), [0u8; 20]).unwrap();
+        fs::write(root.join("new.tmp"), [0u8; 5]).unwrap();
+
+        assert_eq!(clear_untouched(&root, cutoff), 15);
+        assert!(!root.join("old").exists() && !root.join("old.tmp").exists());
+        assert!(root.join(r"busy\a.tmp").exists() && root.join("new.tmp").exists());
+        fs::remove_dir_all(&root).unwrap();
     }
 
     /// Works only inside a scratch directory this test creates itself.

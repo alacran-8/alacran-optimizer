@@ -1,6 +1,7 @@
 // Glass overlay panel for multi-step flows (confirm -> progress -> result).
 // Unlike modal.confirm it stays open while its content changes.
 import { h } from "../dom";
+import { glass } from "./glass";
 
 export interface Sheet {
   body: HTMLElement;
@@ -15,7 +16,7 @@ export interface Sheet {
 export function openSheet(wide = false): Sheet {
   const previous = document.activeElement as HTMLElement | null;
   const body = h("div", "sheet-body");
-  const panel = h("div", wide ? "sheet sheet-wide" : "sheet", body);
+  const panel = glass(h("div", wide ? "sheet sheet-wide" : "sheet", body));
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-modal", "true");
   const overlay = h("div", "sheet-overlay", panel);
@@ -24,6 +25,19 @@ export function openSheet(wide = false): Sheet {
   const closed = new Promise<void>((r) => (done = r));
 
   const onKey = (e: KeyboardEvent) => {
+    if (document.querySelector(".modal-overlay")) return; // the dialog on top handles keys
+    if (e.key === "Tab") {
+      // keep focus inside the sheet
+      const items = [
+        ...panel.querySelectorAll<HTMLElement>("button, input, select, summary, a[href], [tabindex]"),
+      ].filter((x) => x.tabIndex >= 0 && !x.matches(":disabled") && x.checkVisibility());
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const edge = e.shiftKey ? i <= 0 : i < 0 || i === items.length - 1;
+      if (edge) {
+        e.preventDefault();
+        items[e.shiftKey ? items.length - 1 : 0]?.focus();
+      }
+    }
     if (e.key === "Escape" && dismissable) {
       e.preventDefault();
       close();

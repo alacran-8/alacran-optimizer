@@ -1,0 +1,1673 @@
+{
+  "tweaks": [
+    {
+      "id": "xos_power_plan",
+      "category": "power",
+      "title": {
+        "tr": "En yüksek performans güç planı",
+        "en": "Maximum performance power plan"
+      },
+      "description": {
+        "tr": "Windows'un Ultimate Performance planının bir kopyasını oluşturur, işlemci, disk, USB ve ekran bekleme değerlerini en yüksek performansa ayarlar ve bu planı seçer. Masaüstünde ekran kendiliğinden kapanmaz ve bilgisayar uykuya geçmez. Dizüstünde prizdeyken aynısı olur, pildeyken ekran 5, uyku 15 dakikada devreye girer; kapağı kapatmak bilgisayarı uyutmaz. Geri alınca eski planın döner, eklenen kopya silinir.",
+        "en": "Makes a copy of Windows' Ultimate Performance plan, sets its processor, disk, USB and display timeouts for maximum performance and selects it. On a desktop the screen no longer turns off by itself and the PC does not go to sleep. On a laptop the same is true when plugged in; on battery the screen turns off after 5 minutes and sleep starts after 15, and closing the lid does not put it to sleep. Undo brings your old plan back and deletes the copy."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": null,
+      "options": [
+        {
+          "id": "desktop",
+          "label": {
+            "tr": "Masaüstü",
+            "en": "Desktop"
+          },
+          "ops": [
+            { "op": "power_scheme_duplicate_activate", "source": "e9a42b02-d5df-448d-aa00-03f14749eb61" },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "6738e2c4-e8a5-4a42-b16a-e040e769756e", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "d3d55efd-c1ff-424e-9dc3-441be7833010", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "d639518a-e56d-4345-8af2-b9f32fb26109", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0d7dbae2-4294-402a-ba8e-26777e8488cd", "setting": "309dce9b-bef4-4119-9921-a851fb12f0f4", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "1a34bdc3-7e6b-442e-a9d0-64b6ef378e84", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "25dfa149-5dd1-4736-b5ab-e8a37b5b8187", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "7bc4a2f9-d8fc-4469-b07b-33eb785aaca0", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "94ac6d29-73ce-41a6-809f-6363ba21b47e", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "a4b195f5-8225-47d8-8012-9d41369786e2", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "abfc2519-3608-4c2a-94ea-171b0ed546ab", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "498c044a-201b-4631-a522-5c744ed4e678", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "d4e98f31-5ffe-4ce1-be31-1b38b384c009", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "2e601130-5351-4d9d-8e04-252966bad054", "setting": "d502f7ee-1dc7-4efd-a55d-f04b6f5c0545", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "48672f38-7a9a-4bb2-8bf8-3d85be19de4e", "setting": "2bfc24f9-5ea2-4801-8213-3dbae01aa39d", "ac": 3, "dc": 0 },
+            { "op": "power_value", "subgroup": "48672f38-7a9a-4bb2-8bf8-3d85be19de4e", "setting": "73cde64d-d720-4bb2-a860-c755afe77ef2", "ac": 10000, "dc": 10000 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "5ca83367-6e45-459f-a27b-476b1d01c936", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "96996bc0-ad50-47ec-923b-6f41874dd9eb", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "a7066653-8d6c-40a8-910e-a1f54b84c7e5", "ac": 2, "dc": 0 },
+            { "op": "power_value", "subgroup": "501a4d13-42af-4429-9fd1-a8218c268e20", "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb", "ac": 1, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "40fbefc7-2e9d-4d25-a185-0cfd8574bac6", "ac": 2, "dc": 2 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "465e1f50-b610-473a-ab58-00d1077dc418", "ac": 2, "dc": 3 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "4b92d758-5a24-4851-a470-815d78aee119", "ac": 100, "dc": 40 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "5d76a2ca-e8c0-402f-a133-2158492d58ad", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "7b224883-b3cc-4d79-819f-8374152cbe7c", "ac": 100, "dc": 60 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "93b8b6dc-0698-4d1c-9ee4-0644e900c85d", "ac": 5, "dc": 5 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "c7be0679-2817-4d69-9d02-519a537ed0c6", "ac": 2, "dc": 0 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "a9ceb8da-cd46-44fb-a98b-02af69de4623", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "aded5e82-b909-4619-9949-f5d71dac0bcb", "ac": 100, "dc": 2 },
+            { "op": "power_value", "subgroup": "de830923-a562-41af-a086-e3a2c6bad2da", "setting": "5c5bb349-ad29-4ee2-9d0b-2b25270f7a81", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "e276e160-7cb0-43c6-b20b-73f5dce39954", "setting": "a1662ab2-9d34-4e53-ba8b-2639b9e20857", "ac": 3, "dc": 0 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "5dbb7c9f-38e9-40d2-9749-4f8a0e9f640f", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "637ea02f-bbcb-4015-8e2c-a1c7b9c0b546", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "bcded951-187b-4d05-bccc-f7e51960c258", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "29f6c1db-86da-48c5-9fdb-f2b67b1f44da", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "9d7815a6-7ee4-497e-8888-515a05f02364", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "0b2d69d7-a2a1-449c-9680-f91c70521c60", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "0cc5b647-c1df-4637-891a-dec35c318583", "ac": 100, "dc": 100 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "ea062031-0e34-4ff1-9b6d-eb1059334028", "ac": 100, "dc": 100 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "943c8cb6-6f93-4227-ad87-e9a3feec08d1", "ac": 100, "dc": 100 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "f7277c87-9043-4248-9e8d-db20e412c751", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "df142941-20f1-4cc0-928d-fde8c3378dce", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "a55612aa-f624-42c6-a443-7397d064c04f", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "2430ab6f-a520-44a2-9601-f7f23b5134b1", "ac": 0, "dc": 0 }
+          ]
+        },
+        {
+          "id": "laptop",
+          "label": {
+            "tr": "Dizüstü",
+            "en": "Laptop"
+          },
+          "ops": [
+            { "op": "power_scheme_duplicate_activate", "source": "e9a42b02-d5df-448d-aa00-03f14749eb61" },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "6738e2c4-e8a5-4a42-b16a-e040e769756e", "ac": 1200, "dc": 600 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "d3d55efd-c1ff-424e-9dc3-441be7833010", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "d639518a-e56d-4345-8af2-b9f32fb26109", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "0d7dbae2-4294-402a-ba8e-26777e8488cd", "setting": "309dce9b-bef4-4119-9921-a851fb12f0f4", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "1a34bdc3-7e6b-442e-a9d0-64b6ef378e84", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "25dfa149-5dd1-4736-b5ab-e8a37b5b8187", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "7bc4a2f9-d8fc-4469-b07b-33eb785aaca0", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "94ac6d29-73ce-41a6-809f-6363ba21b47e", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "a4b195f5-8225-47d8-8012-9d41369786e2", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "abfc2519-3608-4c2a-94ea-171b0ed546ab", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "498c044a-201b-4631-a522-5c744ed4e678", "ac": 1, "dc": 1 },
+            { "op": "power_value", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "d4e98f31-5ffe-4ce1-be31-1b38b384c009", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "2e601130-5351-4d9d-8e04-252966bad054", "setting": "d502f7ee-1dc7-4efd-a55d-f04b6f5c0545", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "48672f38-7a9a-4bb2-8bf8-3d85be19de4e", "setting": "2bfc24f9-5ea2-4801-8213-3dbae01aa39d", "ac": 3, "dc": 0 },
+            { "op": "power_value", "subgroup": "48672f38-7a9a-4bb2-8bf8-3d85be19de4e", "setting": "73cde64d-d720-4bb2-a860-c755afe77ef2", "ac": 10000, "dc": 10000 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "5ca83367-6e45-459f-a27b-476b1d01c936", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "96996bc0-ad50-47ec-923b-6f41874dd9eb", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "4f971e89-eebd-4455-a8de-9e59040e7347", "setting": "a7066653-8d6c-40a8-910e-a1f54b84c7e5", "ac": 2, "dc": 0 },
+            { "op": "power_value", "subgroup": "501a4d13-42af-4429-9fd1-a8218c268e20", "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5", "ac": 1, "dc": 2 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb", "ac": 1, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "40fbefc7-2e9d-4d25-a185-0cfd8574bac6", "ac": 2, "dc": 2 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "465e1f50-b610-473a-ab58-00d1077dc418", "ac": 2, "dc": 3 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "4b92d758-5a24-4851-a470-815d78aee119", "ac": 100, "dc": 40 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "5d76a2ca-e8c0-402f-a133-2158492d58ad", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "7b224883-b3cc-4d79-819f-8374152cbe7c", "ac": 100, "dc": 60 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "93b8b6dc-0698-4d1c-9ee4-0644e900c85d", "ac": 5, "dc": 5 },
+            { "op": "power_value", "subgroup": "54533251-82be-4824-96c1-47b60b740d00", "setting": "c7be0679-2817-4d69-9d02-519a537ed0c6", "ac": 2, "dc": 0 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e", "ac": 0, "dc": 300 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "a9ceb8da-cd46-44fb-a98b-02af69de4623", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "7516b95f-f776-4464-8c53-06167f40cc99", "setting": "aded5e82-b909-4619-9949-f5d71dac0bcb", "ac": 100, "dc": 2 },
+            { "op": "power_value", "subgroup": "de830923-a562-41af-a086-e3a2c6bad2da", "setting": "5c5bb349-ad29-4ee2-9d0b-2b25270f7a81", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "e276e160-7cb0-43c6-b20b-73f5dce39954", "setting": "a1662ab2-9d34-4e53-ba8b-2639b9e20857", "ac": 3, "dc": 0 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "5dbb7c9f-38e9-40d2-9749-4f8a0e9f640f", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "637ea02f-bbcb-4015-8e2c-a1c7b9c0b546", "ac": 0, "dc": 1 },
+            { "op": "power_value", "subgroup": "e73a048d-bf27-4f12-9731-8b2076e8891f", "setting": "bcded951-187b-4d05-bccc-f7e51960c258", "ac": 0, "dc": 0 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "29f6c1db-86da-48c5-9fdb-f2b67b1f44da", "ac": 0, "dc": 900 },
+            { "op": "power_value", "subgroup": "238c9fa8-0aad-41ed-83f4-97be242c8f20", "setting": "9d7815a6-7ee4-497e-8888-515a05f02364", "ac": 0, "dc": 3600 },
+            { "op": "power_value", "subgroup": "0012ee47-9041-4b5d-9b77-535fba8b1442", "setting": "0b2d69d7-a2a1-449c-9680-f91c70521c60", "ac": 2, "dc": 3 }
+          ]
+        }
+      ],
+      "default_option": "desktop",
+      "auto_option": "laptop"
+    },
+    {
+      "id": "xos_power_accounting_off",
+      "category": "power",
+      "title": {
+        "tr": "Güç ölçümünü ve pil sürücülerini kapat",
+        "en": "Turn off power metering and battery drivers"
+      },
+      "description": {
+        "tr": "Windows'un enerji tahminini, arka plan güç takibini (bam, dam, GpuEnergyDrv) ve masaüstünde gereksiz pil ve güç ölçer sürücülerini (CmBatt, acpiex, acpipagr, AcpiPmi, acpitime) kapatır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off Windows' energy estimates, background power tracking (bam, dam, GpuEnergyDrv) and battery and power meter drivers a desktop does not need (CmBatt, acpiex, acpipagr, AcpiPmi, acpitime). Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Yalnız masaüstü için. Dizüstünde pil göstergesi kaybolur ve pil bitince bilgisayar uyarı vermeden kapanır. Kesintisiz güç kaynağının (UPS) USB pil bilgisi de görünmez.",
+        "en": "For desktops only. On a laptop the battery indicator disappears and the PC turns off without warning when the battery runs out. USB battery information from a UPS disappears too."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        { "op": "service_start", "name": "CmBatt", "start": 4 },
+        { "op": "service_start", "name": "acpiex", "start": 4 },
+        { "op": "service_start", "name": "acpipagr", "start": 4 },
+        { "op": "service_start", "name": "AcpiPmi", "start": 4 },
+        { "op": "service_start", "name": "acpitime", "start": 4 },
+        { "op": "service_start", "name": "bam", "start": 4 },
+        { "op": "service_start", "name": "dam", "start": 4 },
+        { "op": "service_start", "name": "GpuEnergyDrv", "start": 4 },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power",
+          "name": "EnergyEstimationEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\MobilityCenter",
+          "name": "NoMobilityCenter",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_usb_deep_power_off",
+      "category": "usb",
+      "title": {
+        "tr": "USB ve PCI derin uykusunu kapat",
+        "en": "Turn off USB and PCI deep sleep"
+      },
+      "description": {
+        "tr": "USB 3 hub, birleşik USB aygıt ve PCI sürücülerinin en derin güç durumuna (D3cold) geçmesini ve USB bağlantı güç yönetimini (LPM) kapatır. Biraz daha fazla güç harcar. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Stops the USB 3 hub, composite USB device and PCI drivers from entering the deepest power state (D3cold) and turns off USB link power management (LPM). Uses slightly more power. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBHUB3\\Parameters",
+          "name": "DisableLPM",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBHUB3\\Parameters",
+          "name": "D3ColdSupported",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBHUB3\\Parameters",
+          "name": "Ceip",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\USBHUB3\\Parameters",
+          "name": "DisableSelectiveSuspendUI",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\usbccgp\\Parameters",
+          "name": "D3ColdSupported",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\pci\\Parameters",
+          "name": "D3ColdSupported",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\pci\\Parameters",
+          "name": "D3ColdSupport",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_audio_power_off",
+      "category": "usb",
+      "title": {
+        "tr": "Ses kartının uykuya geçmesini kapat",
+        "en": "Stop the sound card from sleeping"
+      },
+      "description": {
+        "tr": "Ses kartı sürücüsünde boşta bekleme süreleri varsa sıfırlar. Ses ilk çalarken gelen kısa kesilmeyi ya da tıkırtıyı giderebilir. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Clears the idle timers of the sound card driver where they exist. It can remove the short gap or click when sound starts. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        {
+          "op": "reg_set_each",
+          "parent": "SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}",
+          "suffix": "PowerSettings",
+          "name": "IdlePowerState",
+          "data": { "type": "binary", "value": "00000000" }
+        },
+        {
+          "op": "reg_set_each",
+          "parent": "SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}",
+          "suffix": "PowerSettings",
+          "name": "PerformanceIdleTime",
+          "data": { "type": "binary", "value": "00000000" }
+        },
+        {
+          "op": "reg_set_each",
+          "parent": "SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}",
+          "suffix": "PowerSettings",
+          "name": "ConservationIdleTime",
+          "data": { "type": "binary", "value": "00000000" }
+        }
+      ]
+    },
+    {
+      "id": "xos_storage_power_off",
+      "category": "storage",
+      "title": {
+        "tr": "Disk derin uykusunu kapat",
+        "en": "Turn off disk deep sleep"
+      },
+      "description": {
+        "tr": "Diskin boştayken derin uykuya geçmesini kapatır; ilk erişimdeki kısa beklemeyi azaltabilir. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Stops the disk from entering deep sleep when idle, which can shorten the wait on first access. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Storage",
+          "name": "StorageD3InModernStandby",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\stornvme\\Parameters\\Device",
+          "name": "IdlePowerMode",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_trim_on",
+      "category": "storage",
+      "title": {
+        "tr": "SSD bakımını (TRIM) açık tut",
+        "en": "Keep SSD maintenance (TRIM) on"
+      },
+      "description": {
+        "tr": "Silinen verinin SSD'ye bildirilmesini (TRIM) açık tutar ve disk belleği dosyasının şifrelenmesini kapalı tutar. İkisi de Windows'un normal ayarıdır; başka bir araç değiştirdiyse düzelir. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Keeps TRIM on, which tells the SSD about deleted data, and keeps page file encryption off. Both are Windows' normal settings; this fixes them if another tool changed them. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "DisableDeleteNotification",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "NtfsEncryptPagingFile",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_reserved_storage_off",
+      "category": "storage",
+      "title": {
+        "tr": "Güncelleme için ayrılan alanı boşalt",
+        "en": "Free the space reserved for updates"
+      },
+      "description": {
+        "tr": "Windows'un güncellemeler için ayırdığı yaklaşık 7 GB alanı serbest bırakır. Geri alınca yeniden ayrılır.",
+        "en": "Releases the roughly 7 GB Windows sets aside for updates. Undo reserves it again."
+      },
+      "caution_note": {
+        "tr": "Disk doluysa büyük Windows güncellemeleri yer bulamayıp kurulamayabilir. Bekleyen bir güncelleme varsa Windows bu işlemi reddeder.",
+        "en": "If the disk is full, large Windows updates may fail for lack of space. Windows refuses this change while an update is pending."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "windows_feature", "name": "ReservedStorage", "enabled": false }
+      ]
+    },
+    {
+      "id": "xos_tcp_no_delay",
+      "category": "network",
+      "title": {
+        "tr": "Küçük ağ paketlerini bekletme",
+        "en": "Send small network packets at once"
+      },
+      "description": {
+        "tr": "Bütün ağ bağlantılarında TcpAckFrequency ve TCPNoDelay değerlerini 1 yapar. Yalnız TCP kullanan oyun ve programlarda gecikmeyi azaltabilir; çoğu oyun UDP kullanır ve etkilenmez. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Sets TcpAckFrequency and TCPNoDelay to 1 on every network connection. It can lower latency only in games and programs that use TCP; most games use UDP and do not change. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        { "op": "reg_set_each", "parent": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces", "suffix": "", "name": "TcpAckFrequency", "data": { "type": "dword", "value": 1 }, "create": true },
+        { "op": "reg_set_each", "parent": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces", "suffix": "", "name": "TCPNoDelay", "data": { "type": "dword", "value": 1 }, "create": true }
+      ]
+    },
+    {
+      "id": "xos_nic_buffering_off",
+      "category": "network",
+      "title": {
+        "tr": "Ağ kartı bekletmelerini kapat",
+        "en": "Turn off network card buffering"
+      },
+      "description": {
+        "tr": "Ağ kartının paketleri toplu işlemesini (kesme birleştirme, DMA birleştirme) ve akış denetimini kapatır. Gecikme biraz düşebilir. Sürücünde olmayan seçeneklere dokunulmaz. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off batching on the network card (interrupt moderation, DMA coalescing) and flow control. Latency can drop slightly. Options your driver does not have are left alone. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Yüksek hızda indirirken işlemci kullanımı artar; zayıf işlemcide indirme hızı düşebilir.",
+        "en": "CPU use rises during fast downloads; on a weak processor download speed can drop."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        { "op": "nic_property", "keyword": "*InterruptModeration", "value": "0" },
+        { "op": "nic_property", "keyword": "ITR", "value": "0" },
+        { "op": "nic_property", "keyword": "*FlowControl", "value": "0" },
+        { "op": "nic_property", "keyword": "DMACoalescing", "value": "0" }
+      ]
+    },
+    {
+      "id": "xos_network_power_policy",
+      "category": "network",
+      "title": {
+        "tr": "Ağ servislerinin güç tasarrufunu kapat",
+        "en": "Turn off power saving in network services"
+      },
+      "description": {
+        "tr": "Windows bağlantı yöneticisinin güç tasarrufunu, DNS sorgularının birleştirilmesini ve Teredo'nun düşük güç modunu kapatır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off power saving in the Windows connection manager, DNS query coalescing and Teredo's low power mode. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "laptop": false,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WcmSvc\\Local",
+          "name": "fDisablePowerManagement",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WcmSvc\\GroupPolicy",
+          "name": "fDisablePowerManagement",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache\\Parameters",
+          "name": "DisableCoalescing",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\iphlpsvc\\Teredo",
+          "name": "AllowLowPowerMode",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_time_sync",
+      "category": "services",
+      "title": {
+        "tr": "Saati üç sunucudan eşitle",
+        "en": "Sync the clock from three servers"
+      },
+      "description": {
+        "tr": "Windows saatini time.windows.com, pool.ntp.org ve time.nist.gov adreslerinden eşitler; servis yalnız gerekince çalışır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Syncs the Windows clock from time.windows.com, pool.ntp.org and time.nist.gov; the service runs only when needed. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "service_start", "name": "W32Time", "start": 3 },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters",
+          "name": "NtpServer",
+          "data": { "type": "sz", "value": "time.windows.com,0x9 pool.ntp.org,0x9 time.nist.gov,0x9" }
+        }
+      ]
+    },
+    {
+      "id": "xos_fso_default",
+      "category": "game",
+      "title": {
+        "tr": "Tam ekran oyun ayarını sıfırla",
+        "en": "Reset the fullscreen game setting"
+      },
+      "description": {
+        "tr": "Tam ekran iyileştirmelerini kapatmak için eklenen beş GameDVR değerini siler; Windows'un normal davranışı geri gelir. Başka bir araç bunları eklemediyse bir şey değişmez.",
+        "en": "Deletes the five GameDVR values used to turn off fullscreen optimizations, so the normal Windows behaviour returns. Nothing changes if no tool added them."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "reg_delete_value", "hive": "hkcu", "path": "System\\GameConfigStore", "name": "GameDVR_FSEBehaviorMode" },
+        { "op": "reg_delete_value", "hive": "hkcu", "path": "System\\GameConfigStore", "name": "GameDVR_FSEBehavior" },
+        { "op": "reg_delete_value", "hive": "hkcu", "path": "System\\GameConfigStore", "name": "GameDVR_HonorUserFSEBehaviorMode" },
+        { "op": "reg_delete_value", "hive": "hkcu", "path": "System\\GameConfigStore", "name": "GameDVR_DXGIHonorFSEWindowsCompatible" },
+        { "op": "reg_delete_value", "hive": "hkcu", "path": "System\\GameConfigStore", "name": "GameDVR_EFSEFeatureFlags" }
+      ]
+    },
+    {
+      "id": "xos_directplay_on",
+      "category": "game",
+      "title": {
+        "tr": "Eski oyunlar için DirectPlay'i aç",
+        "en": "Turn on DirectPlay for old games"
+      },
+      "description": {
+        "tr": "2000'li yılların bazı oyunlarının istediği DirectPlay özelliğini kurar. Yeni oyunlara etkisi yoktur.",
+        "en": "Installs DirectPlay, which some games from the 2000s need. New games are not affected."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "windows_feature", "name": "DirectPlay", "enabled": true }
+      ]
+    },
+    {
+      "id": "xos_svchost_group",
+      "category": "performance",
+      "title": {
+        "tr": "Temel servisleri aynı işlemde topla",
+        "en": "Group core services in shared processes"
+      },
+      "description": {
+        "tr": "22 temel Windows servisinin ayrı svchost işlemleri yerine ortak işlemlerde çalışmasını sağlar. İşlem sayısı ve bellek kullanımı biraz düşer. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Makes 22 core Windows services share svchost processes instead of each using its own. The process count and memory use drop slightly. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Ortak işlemdeki servislerden biri çökerse yanındakiler de birlikte kapanır; ses ya da ağ kısa süre kesilebilir.",
+        "en": "If one service in a shared process crashes, the others close with it; sound or network can drop for a moment."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BFE",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\mpssvc",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\PlugPlay",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Power",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\EventSystem",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\CryptSvc",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Dhcp",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Dnscache",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\DisplayEnhancementService",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\PcaSvc",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\AudioEndpointBuilder",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Appinfo",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BITS",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SENS",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\ShellHWDetection",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Winmgmt",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\EventLog",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\FontCache",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Schedule",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\SessionEnv",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Themes",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\W32Time",
+          "name": "SvcHostSplitDisable",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_boot_menu_legacy",
+      "category": "performance",
+      "title": {
+        "tr": "Eski önyükleme menüsünü aç (F8)",
+        "en": "Turn on the classic boot menu (F8)"
+      },
+      "description": {
+        "tr": "Açılışta F8 ile Güvenli Mod menüsüne girmeyi geri getirir. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Brings back F8 at startup for the Safe Mode menu. Takes effect after a restart."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "bcd_set", "name": "bootmenupolicy", "value": "Legacy" }
+      ]
+    },
+    {
+      "id": "xos_maintenance_tasks_off",
+      "category": "performance",
+      "title": {
+        "tr": "Arka plan bakım görevlerini kapat",
+        "en": "Turn off background maintenance tasks"
+      },
+      "description": {
+        "tr": "Bellek denetimi, disk veri denetimi, sorun giderme, bulut yedeği, harita, aile güvenliği, uzaktan yardım ve performans ölçümü gibi 22 zamanlanmış görevi kapatır. Bilgisayarında olmayanlar atlanır.",
+        "en": "Turns off 22 scheduled tasks such as memory checks, disk data checks, troubleshooting, cloud backup, maps, family safety, remote assistance and performance rating. Tasks your PC does not have are skipped."
+      },
+      "caution_note": {
+        "tr": "Windows disk ve bellek sorunlarını kendiliğinden denetlemez, Dosya Geçmişi bakımı ve ayarların bulut yedeği durur. Çocuk hesabı kullanıyorsan aile güvenliği kuralları güncellenmez.",
+        "en": "Windows no longer checks for disk and memory problems by itself, and File History maintenance and cloud backup of settings stop. If you use a child account, family safety rules are not refreshed."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\CloudRestore\\Backup" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\CloudRestore\\Restore" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Check And Scan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Scan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Scan for Crash Recovery" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Diagnosis\\RecommendedTroubleshootingScanner" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Diagnosis\\Scheduled" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Diagnosis\\UnexpectedCodepath" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\FileHistory\\File History (maintenance mode)" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Maintenance\\WinSAT" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Maps\\MapsToastTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\MemoryDiagnostic\\AutomaticOfflineMemoryDiagnostic" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\MemoryDiagnostic\\ProcessMemoryDiagnosticEvents" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\MemoryDiagnostic\\RunFullMemoryDiagnostic" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Registry\\RegIdleBackup" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\RemoteAssistance\\RemoteAssistanceTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\SettingSync\\BackgroundUploadTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\SettingSync\\NetworkStateChangeTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Shell\\FamilySafetyMonitor" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Shell\\FamilySafetyRefreshTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WDI\\ResolutionHost" }
+      ]
+    },
+    {
+      "id": "xos_autologgers_off",
+      "category": "performance",
+      "title": {
+        "tr": "Açılıştaki kayıt oturumlarını kapat",
+        "en": "Turn off startup logging sessions"
+      },
+      "description": {
+        "tr": "Windows açılırken kendiliğinden başlayan 14 kayıt oturumunu kapatır. Bilgisayarında olmayanlar atlanır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off 14 logging sessions that start with Windows. Sessions your PC does not have are skipped. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Bir arıza olduğunda sebebini bulmaya yarayan kayıtlar tutulmaz. Sabit diskte (HDD) ReadyBoot kapandığı için açılış yavaşlayabilir.",
+        "en": "Records that help find the cause of a fault are not kept. On a hard disk (HDD) startup can become slower because ReadyBoot is off."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Circular Kernel Context Logger",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\CloudExperienceHostOOBE",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Diaglog",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Diagtrack-Listener",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\FaceTel",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\FilterMgr-Logger",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\NtfsLog",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\ReadyBoot",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\SetupPlatform",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\SetupPlatformTel",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\SQMLogger",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\TCPIPLOGGER",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\WdiContextLog",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\WMI_Traces",
+          "name": "Start",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_event_channels_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Olay günlüğü kanallarını kapat",
+        "en": "Turn off the event log channels"
+      },
+      "description": {
+        "tr": "Olay Görüntüleyicisi'nde \"Uygulama ve Hizmet Günlükleri\" altındaki bütün açık kanalları kapatır. Sistem, Uygulama ve Güvenlik günlükleri çalışmaya devam eder. Geri alınca yalnız eskiden açık olanlar açılır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off every enabled channel under \"Applications and Services Logs\" in Event Viewer. The System, Application and Security logs keep working. Undo turns back on only the ones that were on. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Bir sorun ya da saldırı olduğunda neyin yaşandığını gösteren kayıtlar tutulmaz. Güvenlik yazılımları ve destek ekipleri bu günlükleri kullanır.",
+        "en": "Records that show what happened during a fault or an attack are not kept. Security software and support teams use these logs."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "reg_set_each", "parent": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WINEVT\\Channels", "suffix": "", "name": "Enabled", "data": { "type": "dword", "value": 0 } }
+      ]
+    },
+    {
+      "id": "xos_telemetry_tasks_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Veri toplama görevlerini kapat",
+        "en": "Turn off data collection tasks"
+      },
+      "description": {
+        "tr": "Program uyumluluk taraması, müşteri deneyimi, geri bildirim, hata raporu ve kullanım ölçümü gibi 27 Windows görevini ve iki Office veri görevini kapatır. Bilgisayarında olmayanlar atlanır.",
+        "en": "Turns off 27 Windows tasks such as compatibility scans, customer experience, feedback, error reports and usage metering, plus two Office data tasks. Tasks your PC does not have are skipped."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\AccountHealth\\RecoverabilityToastTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Application Experience\\MareBackup" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\AppxDeploymentClient\\UCPD velocity" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Autochk\\Proxy" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\BthSQM" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\KernelCeipTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Server\\ServerCeipAssistant" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Server\\ServerRoleCollector" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Server\\ServerRoleUsageCollector" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Uploader" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticResolver" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\DiskFootprint\\Diagnostics" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\PerformanceTrace\\RequestTrace" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\PerformanceTrace\\WhesvcToast" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\RetailDemo\\CleanupOfflineContent" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Sustainability\\PowerGridForecastTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Sustainability\\SustainabilityTelemetry" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UsageAndQualityInsights\\UsageAndQualityInsights-MaintenanceTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting" },
+        { "op": "task_disable", "path": "\\Microsoft\\Office\\OfficeTelemetryAgentFallBack2016" },
+        { "op": "task_disable", "path": "\\Microsoft\\Office\\OfficeTelemetryAgentLogOn2016" }
+      ]
+    },
+    {
+      "id": "xos_cli_telemetry_off",
+      "category": "privacy",
+      "title": {
+        "tr": "PowerShell ve .NET verisini kapat",
+        "en": "Turn off PowerShell and .NET telemetry"
+      },
+      "description": {
+        "tr": "PowerShell 7 ve .NET komut satırının kullanım verisi göndermesini kapatan iki sistem değişkeni ekler. Yeni oturumdan sonra geçerli olur.",
+        "en": "Adds two system variables that stop PowerShell 7 and the .NET command line from sending usage data. Takes effect after signing in again."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment",
+          "name": "DOTNET_CLI_TELEMETRY_OPTOUT",
+          "data": { "type": "sz", "value": "1" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment",
+          "name": "POWERSHELL_TELEMETRY_OPTOUT",
+          "data": { "type": "sz", "value": "1" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\input\\Settings",
+          "name": "InsightsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_update_tasks_off",
+      "category": "services",
+      "title": {
+        "tr": "Güncelleme görevlerini kapat",
+        "en": "Turn off the update tasks"
+      },
+      "description": {
+        "tr": "Windows Update'in tarama, indirme, kurma, yeniden başlatma ve kendini onarma görevlerinden 55 tanesini kapatır. Bilgisayarında olmayanlar atlanır. Bazı görevleri Windows korur; onlar değişmez ve sonuçta yazılır.",
+        "en": "Turns off 55 Windows Update tasks for scanning, downloading, installing, restarting and self-repair. Tasks your PC does not have are skipped. Windows protects some of them; those stay unchanged and are listed in the result."
+      },
+      "caution_note": {
+        "tr": "Güvenlik güncellemeleri kendiliğinden gelmez. Bilgisayarın yeni açıklara karşı korunması için güncellemeyi elle, düzenli denetlemelisin.",
+        "en": "Security updates no longer arrive by themselves. To stay protected against new flaws, check for updates by hand regularly."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Hotpatch\\Monitoring" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\RestoreDevice" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\ScanForUpdates" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\ScanForUpdatesAsUser" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\SmartRetry" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\WakeUpAndContinueUpdates" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\InstallService\\WakeUpAndScanForUpdates" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\AC Power Download" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\AC Power Install" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Backup Scan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Battery Saver Deferred Install" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Driver Install" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Maintenance Install" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\MusUx_LogonUpdateResults" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\MusUx_UpdateInterval" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Policy Install" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Reboot" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Reboot_AC" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Reboot_Battery" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Refresh Settings" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Report policies" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Resume On Boot" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Maintenance Work" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Retry Scan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Scan Static Task" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Wake To Work" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Schedule Work" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Start Oobe Expedite Work" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScanAfterUpdate" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_LicenseAccepted" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\StartOobeAppsScan_OobeAppReady" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UIEOrchestrator" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_Broker_Display" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker_Display" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\USO_UxBroker_ReadyToReboot" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UUS Failover Task" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Universal Orchestrator Idle Start" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\Universal Orchestrator Start" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UpdateAssistant" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UpdateAssistantAllUsersRun" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UpdateAssistantCalendarRun" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UpdateAssistantWakeupRun" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\UpdateOrchestrator\\UpdateModelTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WaaSMedic\\PerformRemediation" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\AUScheduledInstall" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\AUSessionConnect" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\Automatic App Update" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\RUXIM\\PLUGScheduler" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\Scheduled Start With Network" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\sih" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\sihboot" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\WindowsUpdate\\sihpostreboot" }
+      ]
+    },
+    {
+      "id": "xos_unused_services_off",
+      "category": "services",
+      "title": {
+        "tr": "Kullanılmayan servisleri kapat",
+        "en": "Turn off unused services"
+      },
+      "description": {
+        "tr": "Mağaza tanıtım modu, indirilmiş haritalar, Insider, çevrimdışı dosyalar, veri paylaşımı, yapay zekâ altyapısı ve varsayılan uygulama koruması (UCPD) servislerini kapatır; MSDTC yalnız gerekince çalışır. Bilgisayarında olmayanlar atlanır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the services for store demo mode, downloaded maps, Insider, offline files, data sharing, the AI fabric and default app protection (UCPD); MSDTC runs only when needed. Services your PC does not have are skipped. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "MIDI klavye ve denetleyiciler çalışmayabilir (midisrv). İş yerindeki çevrimdışı dosyalar açılmaz. UCPD kapanınca programlar varsayılan tarayıcını izinsiz değiştirebilir.",
+        "en": "MIDI keyboards and controllers may stop working (midisrv). Offline files at work do not open. With UCPD off, programs can change your default browser without asking."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "service_start", "name": "RetailDemo", "start": 4 },
+        { "op": "service_start", "name": "MapsBroker", "start": 4 },
+        { "op": "service_start", "name": "CSC", "start": 4 },
+        { "op": "service_start", "name": "CscService", "start": 4 },
+        { "op": "service_start", "name": "Telemetry", "start": 4 },
+        { "op": "service_start", "name": "DsSvc", "start": 4 },
+        { "op": "service_start", "name": "wisvc", "start": 4 },
+        { "op": "service_start", "name": "WSAIFabricSvc", "start": 4 },
+        { "op": "service_start", "name": "McpManagementService", "start": 4 },
+        { "op": "service_start", "name": "UCPD", "start": 4 },
+        { "op": "service_start", "name": "midisrv", "start": 4 },
+        { "op": "service_start", "name": "amdfendr", "start": 4 },
+        { "op": "service_start", "name": "amdfendrmgr", "start": 4 },
+        { "op": "service_start", "name": "MSDTC", "start": 3 }
+      ]
+    },
+    {
+      "id": "xos_remote_desktop_off",
+      "category": "services",
+      "title": {
+        "tr": "Uzak Masaüstü servislerini kapat",
+        "en": "Turn off Remote Desktop services"
+      },
+      "description": {
+        "tr": "Bu bilgisayara Uzak Masaüstü ile bağlanılmasını sağlayan üç servisi kapatır (TermService, UmRdpService, SessionEnv). Dışarıya açık bir kapı azalır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the three services that let others connect to this PC with Remote Desktop (TermService, UmRdpService, SessionEnv). One less way in from outside. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Bu bilgisayara Uzak Masaüstü ile bağlanamazsın. Hızlı kullanıcı değiştirme ve bazı uzak destek programları da etkilenebilir.",
+        "en": "You cannot connect to this PC with Remote Desktop. Fast user switching and some remote support programs can be affected too."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "service_start", "name": "TermService", "start": 4 },
+        { "op": "service_start", "name": "UmRdpService", "start": 4 },
+        { "op": "service_start", "name": "SessionEnv", "start": 4 }
+      ]
+    },
+    {
+      "id": "xos_printing_off",
+      "category": "services",
+      "title": {
+        "tr": "Yazdırmayı tümüyle kapat",
+        "en": "Turn off printing completely"
+      },
+      "description": {
+        "tr": "Yazdırma ve tarayıcı servislerini, üç yazdırma görevini ve PDF'ye Yazdır, XPS ve internet yazıcısı özelliklerini kapatır. Biriktirici her zaman çalışır ve geçmişte saldırılarda kullanıldı; yazıcı kullanmıyorsan bu yol kapanır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the printing and scanner services, three print tasks and the Print to PDF, XPS and internet printing features. The spooler always runs and has been used in attacks; if you do not print, that way in is closed. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Yazıcı, tarayıcı ve 'Microsoft Print to PDF' çalışmaz; programlardaki yazdırma menüsü hata verebilir. Yazdırman gerekince geri al.",
+        "en": "Printers, scanners and 'Microsoft Print to PDF' stop working, and print menus in programs can show errors. Undo it when you need to print."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "service_start", "name": "Spooler", "start": 4 },
+        { "op": "service_start", "name": "PrintWorkflowUserSvc", "start": 4 },
+        { "op": "service_start", "name": "StiSvc", "start": 4 },
+        { "op": "service_start", "name": "PrintNotify", "start": 4 },
+        { "op": "service_start", "name": "usbprint", "start": 4 },
+        { "op": "service_start", "name": "PrintScanBrokerService", "start": 4 },
+        { "op": "service_start", "name": "PrintDeviceConfigurationService", "start": 4 },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Printing\\EduPrintProv" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Printing\\PrintJobCleanupTask" },
+        { "op": "task_disable", "path": "\\Microsoft\\Windows\\Printing\\PrinterCleanupTask" },
+        { "op": "windows_feature", "name": "Printing-Foundation-Features", "enabled": false },
+        { "op": "windows_feature", "name": "Printing-Foundation-InternetPrinting-Client", "enabled": false },
+        { "op": "windows_feature", "name": "Printing-PrintToPDFServices-Features", "enabled": false },
+        { "op": "windows_feature", "name": "Printing-XPSServices-Features", "enabled": false }
+      ]
+    },
+    {
+      "id": "xos_hyperv_off",
+      "category": "services",
+      "title": {
+        "tr": "Hyper-V sanal makinelerini kapat",
+        "en": "Turn off Hyper-V virtual machines"
+      },
+      "description": {
+        "tr": "Hyper-V özelliğini ve sanal makine sürücülerini kapatır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the Hyper-V feature and the virtual machine drivers. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Hyper-V sanal makineleri, Windows Korumalı Alanı ve bazı Android öykünücüleri çalışmaz.",
+        "en": "Hyper-V virtual machines, Windows Sandbox and some Android emulators stop working."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-All", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-Tools-All", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-Management-PowerShell", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-Hypervisor", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-Services", "enabled": false },
+        { "op": "windows_feature", "name": "Microsoft-Hyper-V-Management-Clients", "enabled": false },
+        { "op": "service_start", "name": "gencounter", "start": 4 },
+        { "op": "service_start", "name": "hyperkbd", "start": 4 },
+        { "op": "service_start", "name": "HyperVideo", "start": 4 },
+        { "op": "service_start", "name": "vmgid", "start": 4 },
+        { "op": "service_start", "name": "Vid", "start": 4 },
+        { "op": "service_start", "name": "storflt", "start": 4 },
+        { "op": "service_start", "name": "bttflt", "start": 4 },
+        { "op": "service_start", "name": "vpci", "start": 4 },
+        { "op": "service_start", "name": "spaceparser", "start": 4 }
+      ]
+    },
+    {
+      "id": "xos_wsl_off",
+      "category": "services",
+      "title": {
+        "tr": "Linux alt sistemini (WSL) kapat",
+        "en": "Turn off the Linux subsystem (WSL)"
+      },
+      "description": {
+        "tr": "WSL servisini ve WSL, Sanal Makine Platformu ile Hipervizör Platformu özelliklerini kapatır. Linux dosyaların silinmez; geri alıp yeniden başlatınca yine açılır. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off the WSL service and the WSL, Virtual Machine Platform and Hypervisor Platform features. Your Linux files are not deleted; they open again after undo and a restart. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Ubuntu ve Debian gibi Linux ortamların, Docker Desktop ve bazı Android öykünücüleri açılmaz.",
+        "en": "Linux environments such as Ubuntu and Debian, Docker Desktop and some Android emulators stop opening."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "service_start", "name": "WslService", "start": 4 },
+        { "op": "windows_feature", "name": "Microsoft-Windows-Subsystem-Linux", "enabled": false },
+        { "op": "windows_feature", "name": "VirtualMachinePlatform", "enabled": false },
+        { "op": "windows_feature", "name": "HypervisorPlatform", "enabled": false }
+      ]
+    },
+    {
+      "id": "xos_unused_features_off",
+      "category": "services",
+      "title": {
+        "tr": "Kullanılmayan Windows özelliklerini kapat",
+        "en": "Turn off unused Windows features"
+      },
+      "description": {
+        "tr": "SMB Direct, Uzak Fark Sıkıştırma, Çalışma Klasörleri ve WCF bağlantı noktası paylaşımı özelliklerini kapatır. Çoğu ev bilgisayarında işe yaramazlar. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Turns off SMB Direct, Remote Differential Compression, Work Folders and WCF port sharing. Most home PCs never use them. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Şirket ağına bağlı bilgisayarda Çalışma Klasörleri ve bazı iş programları çalışmayabilir.",
+        "en": "On a company network, Work Folders and some business programs may stop working."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        { "op": "windows_feature", "name": "SMBDirect", "enabled": false },
+        { "op": "windows_feature", "name": "MSRDC-Infrastructure", "enabled": false },
+        { "op": "windows_feature", "name": "WorkFolders-Client", "enabled": false },
+        { "op": "windows_feature", "name": "WCF-Services45", "enabled": false },
+        { "op": "windows_feature", "name": "WCF-TCP-PortSharing45", "enabled": false }
+      ]
+    },
+    {
+      "id": "xos_dma_guard_off",
+      "category": "services",
+      "title": {
+        "tr": "Thunderbolt DMA korumasını kapat",
+        "en": "Turn off Thunderbolt DMA protection"
+      },
+      "description": {
+        "tr": "Dışarıdan takılan Thunderbolt ve PCI aygıtlarının belleğe erişim denetimini gevşetir ve sürücülerdeki DMA yeniden eşleme desteğini kapatır (ağ kartları hariç). Çok küçük bir gecikme kazancı olabilir. Yeniden başlattıktan sonra geçerli olur.",
+        "en": "Loosens the memory access check for external Thunderbolt and PCI devices and turns off DMA remapping support in drivers (network adapters excluded). The latency gain can be very small. Takes effect after a restart."
+      },
+      "caution_note": {
+        "tr": "Bilgisayarına fiziksel olarak ulaşan biri, Thunderbolt bağlantısına taktığı bir aygıtla belleği okuyabilir. Dizüstünü yanında taşıyorsan uygulama. Bazı hile önleme sistemleri bu korumayı ister.",
+        "en": "Someone with physical access could read memory with a device plugged into a Thunderbolt port. Do not apply it on a laptop you carry around. Some anti-cheat systems require this protection."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PolicyManager\\default\\DmaGuard\\DeviceEnumerationPolicy",
+          "name": "value",
+          "data": { "type": "dword", "value": 2 }
+        },
+        { "op": "reg_set_each", "parent": "SYSTEM\\CurrentControlSet\\Services", "suffix": "Parameters", "name": "DmaRemappingCompatible", "data": { "type": "dword", "value": 0 }, "except_net": true }
+      ]
+    },
+    {
+      "id": "xos_taskbar_left",
+      "category": "visual",
+      "title": {
+        "tr": "Başlat düğmesini sola al",
+        "en": "Move the Start button to the left"
+      },
+      "description": {
+        "tr": "Görev çubuğundaki Başlat düğmesini ve simgeleri ortadan sola taşır.",
+        "en": "Moves the Start button and icons on the taskbar from the centre to the left."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 22000,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_taskbar_end_task",
+      "category": "visual",
+      "title": {
+        "tr": "Görev çubuğuna \"Görevi sonlandır\" ekle",
+        "en": "Add \"End task\" to the taskbar"
+      },
+      "description": {
+        "tr": "Görev çubuğundaki bir programa sağ tıklayınca \"Görevi sonlandır\" seçeneği çıkar; donan programı Görev Yöneticisi açmadan kapatırsın.",
+        "en": "Right-clicking a program on the taskbar shows \"End task\", so you can close a frozen program without Task Manager."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 22631,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_classic_context_menu",
+      "category": "visual",
+      "title": {
+        "tr": "Eski sağ tık menüsünü getir",
+        "en": "Bring back the classic right-click menu"
+      },
+      "description": {
+        "tr": "Windows 11'in kısaltılmış sağ tık menüsü yerine bütün seçenekleri gösteren eski menüyü açar. Dosya Gezgini yeniden başlayınca geçerli olur.",
+        "en": "Opens the old menu with every option instead of Windows 11's shortened right-click menu. Takes effect when File Explorer restarts."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 22000,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}",
+          "name": "",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}",
+          "name": "",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1}\\InprocServer32",
+          "name": "",
+          "data": { "type": "sz", "value": "" }
+        }
+      ]
+    },
+    {
+      "id": "xos_apps_junk",
+      "category": "privacy",
+      "title": {
+        "tr": "Hazır gelen gereksiz uygulamaları kaldır",
+        "en": "Remove preinstalled apps"
+      },
+      "description": {
+        "tr": "Haberler, Hava Durumu, Bing uygulamaları, Haritalar, Solitaire, Kişiler, Skype, Clipchamp, 3D uygulamaları, Cortana, Geri Bildirim Merkezi, Yardım Al, İpuçları, Power Automate, Dev Home, Hızlı Yardım, Aile ve Pencere Öğeleri kaldırılır.",
+        "en": "Removes News, Weather, the Bing apps, Maps, Solitaire, People, Skype, Clipchamp, the 3D apps, Cortana, Feedback Hub, Get Help, Tips, Power Automate, Dev Home, Quick Assist, Family and Widgets."
+      },
+      "caution_note": {
+        "tr": "Uygulama bütün kullanıcılardan kaldırılır ve buradan geri alınamaz; istersen Microsoft Store'dan yeniden kurarsın.",
+        "en": "The app is removed for every user and cannot be undone here; you can install it again from the Microsoft Store."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "appx_remove", "pattern": "*Clipchamp*" },
+        { "op": "appx_remove", "pattern": "*FlipGridPWA*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.ApplicationCompatibilityEnhancements*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.3DBuilder*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Microsoft3DViewer*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.549981C3F5F10*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.BingFinance*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.BingNews*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.BingSearch*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.BingSports*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.BingWeather*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.GetHelp*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Getstarted*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftSolitaireCollection*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.People*" },
+        { "op": "appx_remove", "pattern": "*PowerAutomateDesktop*" },
+        { "op": "appx_remove", "pattern": "*StartExperiencesApp*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Wallet*" },
+        { "op": "appx_remove", "pattern": "*WidgetsPlatformRuntime*" },
+        { "op": "appx_remove", "pattern": "*Windows.DevHome*" },
+        { "op": "appx_remove", "pattern": "*WindowsFeedbackHub*" },
+        { "op": "appx_remove", "pattern": "*WindowsMaps*" },
+        { "op": "appx_remove", "pattern": "*6365217CE6EB4*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftCorporationII.MicrosoftFamily*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftCorporationII.QuickAssist*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftWindows.Client.WebExperience*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.SkypeApp*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.MixedReality*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.OneConnect*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Print3D*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Messaging*" }
+      ]
+    },
+    {
+      "id": "xos_apps_productivity",
+      "category": "privacy",
+      "title": {
+        "tr": "Posta ve ofis uygulamalarını kaldır",
+        "en": "Remove mail and office apps"
+      },
+      "description": {
+        "tr": "Yeni Outlook, Posta ve Takvim, OneNote, To Do ve Microsoft 365 merkezi kaldırılır. Masaüstü Office programlarına dokunulmaz.",
+        "en": "Removes the new Outlook, Mail and Calendar, OneNote, To Do and the Microsoft 365 hub. Desktop Office programs are left alone."
+      },
+      "caution_note": {
+        "tr": "Uygulama bütün kullanıcılardan kaldırılır ve buradan geri alınamaz; istersen Microsoft Store'dan yeniden kurarsın. Hesabınla eşitlenmemiş notlar ve postalar silinir.",
+        "en": "The app is removed for every user and cannot be undone here; you can install it again from the Microsoft Store. Notes and mail not synced to your account are deleted."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "appx_remove", "pattern": "*microsoft.windowscommunicationsapps*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.MicrosoftOfficeHub*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Todos*" },
+        { "op": "appx_remove", "pattern": "*OutlookPWA*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Office.OneNote*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.OutlookForWindows*" }
+      ]
+    },
+    {
+      "id": "xos_apps_phone_link",
+      "category": "privacy",
+      "title": {
+        "tr": "Telefon Bağlantısı'nı kaldır",
+        "en": "Remove Phone Link"
+      },
+      "description": {
+        "tr": "Telefon Bağlantısı ve aygıtlar arası deneyim uygulamalarını kaldırır.",
+        "en": "Removes Phone Link and the cross-device experience apps."
+      },
+      "caution_note": {
+        "tr": "Uygulama bütün kullanıcılardan kaldırılır ve buradan geri alınamaz; istersen Microsoft Store'dan yeniden kurarsın. Telefon bildirimleri ve aramaları bilgisayarda görünmez.",
+        "en": "The app is removed for every user and cannot be undone here; you can install it again from the Microsoft Store. Phone notifications and calls no longer appear on the PC."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "appx_remove", "pattern": "*Microsoft.YourPhone*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftWindows.CrossDevice*" },
+        { "op": "appx_remove", "pattern": "*CrossDeviceResume*" }
+      ]
+    },
+    {
+      "id": "xos_apps_teams",
+      "category": "privacy",
+      "title": {
+        "tr": "Teams'i kaldır",
+        "en": "Remove Teams"
+      },
+      "description": {
+        "tr": "Hem kişisel hem iş hesabı kullanan Microsoft Teams uygulamasını kaldırır.",
+        "en": "Removes the Microsoft Teams app used by both personal and work accounts."
+      },
+      "caution_note": {
+        "tr": "Uygulama bütün kullanıcılardan kaldırılır ve buradan geri alınamaz; istersen Microsoft Store'dan yeniden kurarsın.",
+        "en": "The app is removed for every user and cannot be undone here; you can install it again from the Microsoft Store."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "appx_remove", "pattern": "*MSTeams*" },
+        { "op": "appx_remove", "pattern": "*MicrosoftTeams*" }
+      ]
+    },
+    {
+      "id": "xos_apps_copilot",
+      "category": "privacy",
+      "title": {
+        "tr": "Copilot uygulamasını kaldır",
+        "en": "Remove the Copilot app"
+      },
+      "description": {
+        "tr": "Copilot uygulamasını kaldırır. Recall ve Windows'taki öbür yapay zekâ özellikleri Gizlilik bölümündeki ayarlarla kapanır.",
+        "en": "Removes the Copilot app. Recall and the other AI features in Windows are turned off with the settings under Privacy."
+      },
+      "caution_note": {
+        "tr": "Uygulama bütün kullanıcılardan kaldırılır ve buradan geri alınamaz; istersen Microsoft Store'dan yeniden kurarsın.",
+        "en": "The app is removed for every user and cannot be undone here; you can install it again from the Microsoft Store."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "appx_remove", "pattern": "*CopilotPWA*" },
+        { "op": "appx_remove", "pattern": "*Microsoft.Copilot*" }
+      ]
+    },
+    {
+      "id": "xos_onedrive_remove",
+      "category": "privacy",
+      "title": {
+        "tr": "OneDrive'ı kaldır",
+        "en": "Remove OneDrive"
+      },
+      "description": {
+        "tr": "OneDrive'ı kendi kaldırıcısıyla siler. Bilgisayardaki ve buluttaki dosyalarına dokunmaz.",
+        "en": "Removes OneDrive with its own uninstaller. Your files on the PC and in the cloud are left alone."
+      },
+      "caution_note": {
+        "tr": "Dosyaların artık yedeklenmez ve eşitlenmez. Yalnız bulutta duran dosyalar (bulut simgeli) bilgisayardan açılmaz; onlara onedrive.com'dan ulaşırsın. Buradan geri alınamaz, OneDrive'ı Microsoft'un sitesinden yeniden kurarsın.",
+        "en": "Your files are no longer backed up or synced. Files that exist only in the cloud (cloud icon) do not open from the PC; reach them at onedrive.com. It cannot be undone here; install OneDrive again from the Microsoft site."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "app_uninstall", "app": "one_drive" }
+      ]
+    },
+    {
+      "id": "xos_edge_remove",
+      "category": "privacy",
+      "title": {
+        "tr": "Microsoft Edge'i kaldır",
+        "en": "Remove Microsoft Edge"
+      },
+      "description": {
+        "tr": "Edge tarayıcısını kendi kaldırıcısıyla siler. WebView2 parçası kalır: bu program ve başka birçok uygulama onunla çalışır.",
+        "en": "Removes the Edge browser with its own uninstaller. The WebView2 component stays: this program and many other apps run on it."
+      },
+      "caution_note": {
+        "tr": "Önce başka bir tarayıcı kur, yoksa internete giremezsin. Edge'de kayıtlı şifre ve yer imlerini dışa aktar. Buradan geri alınamaz, Edge'i Microsoft'un sitesinden yeniden kurarsın; Windows güncellemesi de geri getirebilir.",
+        "en": "Install another browser first, or you cannot go online. Export passwords and bookmarks saved in Edge. It cannot be undone here; install Edge again from the Microsoft site. A Windows update can also bring it back."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": true,
+      "min_build": 19044,
+      "ops": [
+        { "op": "app_uninstall", "app": "edge" }
+      ]
+    }
+  ]
+}

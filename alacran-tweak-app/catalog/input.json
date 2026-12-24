@@ -42,168 +42,6 @@
       ]
     },
     {
-      "id": "in_mouse_queue_size",
-      "category": "input",
-      "title": {
-        "tr": "Fare veri kuyruğu boyutu",
-        "en": "Mouse data queue size"
-      },
-      "description": {
-        "tr": "Fare sınıf sürücüsünün arabelleğe alabileceği fare paketi sayısını ayarlar (MouseDataQueueSize; Windows varsayılanı 100). Eski toplu dosya küçük değerlerin gecikmeyi düşürdüğünü söylüyordu; düşürmez: kuyruk yalnızca bir arabellektir ve Windows her paketi, boyut ne olursa olsun, gelir gelmez okur. Değer yalnızca sistem geride kaldığında kaç paketin sığacağını belirler. Yeniden başlatma gerekir.",
-        "en": "Sets how many mouse input packets the mouse class driver can buffer (MouseDataQueueSize; Windows default 100). The old batch file claimed smaller values lower input delay; they do not: the queue is only a buffer, and Windows reads every packet as soon as it arrives, whatever the size. The value only decides how many packets fit when the system falls behind. Restart required."
-      },
-      "risk": "caution",
-      "in_one_click": false,
-      "new": false,
-      "reboot": "required",
-      "one_way": false,
-      "min_build": 19044,
-      "caution_note": {
-        "tr": "Çok küçük bir kuyruk, bilgisayar meşgulken fare hareketlerini veya tıklamaları kaybettirebilir; özellikle 4000–8000 Hz farelerde. 30'un altındaki değerler önerilmez; fare atlıyorsa geri al.",
-        "en": "Too small a queue can drop mouse movement or clicks while the PC is busy, especially with 4000–8000 Hz mice. Values below about 30 are not recommended; if the mouse skips, revert."
-      },
-      "options": [
-        {
-          "id": "32",
-          "label": { "tr": "32 (eski menüde 20)", "en": "32 (old menu: 20)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
-              "name": "MouseDataQueueSize",
-              "data": { "type": "dword", "value": 32 }
-            }
-          ]
-        },
-        {
-          "id": "37",
-          "label": { "tr": "37 (eski menüde 25)", "en": "37 (old menu: 25)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
-              "name": "MouseDataQueueSize",
-              "data": { "type": "dword", "value": 37 }
-            }
-          ]
-        },
-        {
-          "id": "48",
-          "label": { "tr": "48 (eski menüde 30)", "en": "48 (old menu: 30)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
-              "name": "MouseDataQueueSize",
-              "data": { "type": "dword", "value": 48 }
-            }
-          ]
-        }
-      ],
-      "default_option": "48"
-    },
-    {
-      "id": "in_keyboard_queue_size",
-      "category": "input",
-      "title": {
-        "tr": "Klavye veri kuyruğu boyutu",
-        "en": "Keyboard data queue size"
-      },
-      "description": {
-        "tr": "Klavye sınıf sürücüsünün arabelleğe alabileceği tuş paketi sayısını ayarlar (KeyboardDataQueueSize; Windows varsayılanı 100). Fare kuyruğunda olduğu gibi küçük değerler gecikmeyi düşürmez; Windows her tuşu gelir gelmez okur. Değer yalnızca sistem geride kaldığında kaç tuş olayının sığacağını belirler. Yeniden başlatma gerekir.",
-        "en": "Sets how many key packets the keyboard class driver can buffer (KeyboardDataQueueSize; Windows default 100). As with the mouse queue, smaller values do not lower input delay; Windows reads every key as soon as it arrives. The value only decides how many key events fit when the system falls behind. Restart required."
-      },
-      "risk": "caution",
-      "in_one_click": false,
-      "new": false,
-      "reboot": "required",
-      "one_way": false,
-      "min_build": 19044,
-      "caution_note": {
-        "tr": "Çok küçük bir kuyruk, bilgisayar meşgulken hızlı yazımda veya makrolarda tuş basışlarını kaybettirebilir. Tuşlar kaçıyorsa geri al.",
-        "en": "Too small a queue can drop key presses during fast typing or macros while the PC is busy. If keys are missed, revert."
-      },
-      "options": [
-        {
-          "id": "32",
-          "label": { "tr": "32 (eski menüde 20)", "en": "32 (old menu: 20)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
-              "name": "KeyboardDataQueueSize",
-              "data": { "type": "dword", "value": 32 }
-            }
-          ]
-        },
-        {
-          "id": "37",
-          "label": { "tr": "37 (eski menüde 25)", "en": "37 (old menu: 25)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
-              "name": "KeyboardDataQueueSize",
-              "data": { "type": "dword", "value": 37 }
-            }
-          ]
-        },
-        {
-          "id": "48",
-          "label": { "tr": "48 (eski menüde 30)", "en": "48 (old menu: 30)" },
-          "ops": [
-            {
-              "op": "reg_set",
-              "hive": "hklm",
-              "path": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
-              "name": "KeyboardDataQueueSize",
-              "data": { "type": "dword", "value": 48 }
-            }
-          ]
-        }
-      ],
-      "default_option": "32"
-    },
-    {
-      "id": "in_keyboard_repeat_fast",
-      "category": "input",
-      "title": {
-        "tr": "Klavye tekrar gecikmesini ve hızını en hızlıya ayarla",
-        "en": "Fastest keyboard repeat delay and rate"
-      },
-      "description": {
-        "tr": "Denetim Masası > Klavye'deki 'Tekrar gecikmesi'ni en kısaya (KeyboardDelay = 0, yaklaşık 250 ms) ve 'Tekrar hızı'nı en hızlıya (KeyboardSpeed = 31, saniyede yaklaşık 30 karakter) ayarlar. Basılı tutulan tuş daha erken ve daha hızlı tekrarlar. Tek bir tuş basışının oyuna ulaşma süresini değiştirmez. Oturumu kapatıp açtıktan sonra geçerli olur.",
-        "en": "Sets Control Panel > Keyboard 'Repeat delay' to the shortest (KeyboardDelay = 0, about 250 ms) and 'Repeat rate' to the fastest (KeyboardSpeed = 31, about 30 characters per second). A held key starts repeating sooner and repeats faster. It does not change how fast a single key press reaches a game. Takes effect after you sign out and back in."
-      },
-      "risk": "safe",
-      "in_one_click": false,
-      "new": false,
-      "reboot": "recommended",
-      "one_way": false,
-      "min_build": 19044,
-      "ops": [
-        {
-          "op": "reg_set",
-          "hive": "hkcu",
-          "path": "Control Panel\\Keyboard",
-          "name": "KeyboardDelay",
-          "data": { "type": "sz", "value": "0" }
-        },
-        {
-          "op": "reg_set",
-          "hive": "hkcu",
-          "path": "Control Panel\\Keyboard",
-          "name": "KeyboardSpeed",
-          "data": { "type": "sz", "value": "31" }
-        }
-      ]
-    },
-    {
       "id": "in_accessibility_shortcuts_off",
       "category": "input",
       "title": {
@@ -233,21 +71,21 @@
           "hive": "hkcu",
           "path": "Control Panel\\Accessibility\\Keyboard Response",
           "name": "Flags",
-          "data": { "type": "sz", "value": "122" }
+          "data": { "type": "sz", "value": "2" }
         },
         {
           "op": "reg_set",
           "hive": "hkcu",
           "path": "Control Panel\\Accessibility\\ToggleKeys",
           "name": "Flags",
-          "data": { "type": "sz", "value": "58" }
+          "data": { "type": "sz", "value": "34" }
         },
         {
           "op": "reg_set",
           "hive": "hkcu",
           "path": "Control Panel\\Accessibility\\MouseKeys",
           "name": "Flags",
-          "data": { "type": "sz", "value": "58" }
+          "data": { "type": "sz", "value": "130" }
         }
       ]
     }

@@ -5,23 +5,35 @@
     "dryRunHint": "Dry-run mode: no setting is actually applied",
     "minimize": "Minimize",
     "close": "Close",
-    "language": "Language"
+    "language": "Language",
+    "search": "Search",
+    "theme": "Color theme",
+    "themes": {
+      "lava": "Lava red",
+      "ice": "Ice blue",
+      "violet": "Violet",
+      "black": "Plain black"
+    }
   },
   "common": {
     "ok": "OK",
     "cancel": "Cancel",
     "confirm": "Confirm",
     "close": "Close",
-    "loading": "Loading…",
-    "error": "Something went wrong"
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "dryNote": "Trial mode: what you choose here changes nothing on the PC.",
+    "percent": "{n}%"
   },
   "nav": {
     "label": "Sections",
     "home": "Home",
+    "scan": "My PC",
     "tools": "Tools",
     "restore": "Restore",
     "contact": "Contact",
-    "about": "About"
+    "about": "About",
+    "profiles": "Profiles"
   },
   "cat": {
     "network": "Network",
@@ -29,7 +41,7 @@
     "cpu": "CPU",
     "gpu": "GPU",
     "game": "Gaming",
-    "input": "Mouse/Keyboard",
+    "input": "Mouse and Keyboard",
     "visual": "Visual",
     "performance": "Performance",
     "storage": "Storage",
@@ -39,8 +51,11 @@
     "cleanup": "Cleanup"
   },
   "home": {
-    "title": "Alacran Tweak Tool 2.0",
+    "title": "Home",
     "build": "build {build}",
+    "ram": "{gb} GB RAM",
+    "deviceLaptop": "Laptop",
+    "deviceDesktop": "Desktop",
     "rpLabel": "Restore point",
     "rp": {
       "ready": "ready",
@@ -48,32 +63,259 @@
       "created": "created",
       "failed": "could not be created"
     },
-    "orbTitle": "OPTIMIZE",
-    "orbSub": "{count} recommended settings",
-    "hint": "Applies safe settings only. Every change is recorded and can be undone with one click.",
-    "other": "Other settings",
-    "count": "{count} settings",
+    "idleSummary": "The scan takes about 10 seconds and changes no settings.",
+    "seeDetails": "See details",
+    "settingsHeading": "Settings",
+    "lastChangeHeading": "Last change",
+    "lastChangeOpen": "Undo",
+    "lastChangeError": "Could not read recent changes.",
+    "scanIntro": "Scanning changes no settings. It usually takes 10 seconds, up to a minute on slow disks.",
+    "scanStart": "Scan PC",
+    "scanAgain": "Scan again",
+    "applyRecommended": "Apply {count} recommended {count|setting|settings}",
+    "copyCard": "Copy card",
+    "cardCopied": "Score card copied to clipboard",
+    "cardCopyFailed": "Could not copy score card to clipboard",
     "ctaText": "Want an advanced optimization tailored to you?",
     "ctaGo": "Contact me",
     "kick": "Kick: alacranfps",
-    "nothing": "There are no one-click settings to apply right now."
+    "nothing": "There are no one-click settings to apply right now.",
+    "idleTitle": "How is your PC doing?",
+    "runningBench": "Measuring speed. Leave the PC alone until it is done.",
+    "verdict": {
+      "high": "Your PC is in good shape",
+      "mid": "Your PC is a bit worn out",
+      "low": "Your PC is struggling",
+      "unmeasured": "No score this time"
+    },
+    "applyHint": "You see the list first. Nothing changes until you confirm.",
+    "applyDone": "All recommended settings are on.",
+    "issuesHeading": "What slows you down",
+    "allIssues": "See all ({count})",
+    "goalsHeading": "What do you want?",
+    "goalCount": "{on} / {total} settings on",
+    "cleanupCount": "{count} cleanup {count|task|tasks}",
+    "goal": {
+      "game": "Smoother games",
+      "network": "Lower internet delay",
+      "input": "Faster mouse and keys",
+      "performance": "A lighter Windows",
+      "privacy": "More privacy",
+      "cleanup": "More free disk space"
+    },
+    "saveCard": "Save card",
+    "cardSaved": "Score card saved to the Pictures folder",
+    "intro": {
+      "label": "First steps",
+      "scan": "Scan",
+      "result": "See the result",
+      "apply": "Apply recommended",
+      "skip": "Skip",
+      "found": "{count} {count|thing slows|things slow} you down, listed below.",
+      "clean": "Nothing is slowing you down.",
+      "next": "Continue",
+      "applyTitle": "Turn on the recommended settings?",
+      "later": "Not now",
+      "finish": "Finish"
+    },
+    "checkHeading": "Worth a look",
+    "blue": "{count} blue {count|screen|screens} in the last 30 days",
+    "blueWhy": "The score does not measure this; the cause is usually a driver or hardware.",
+    "blueOpen": "See why"
+  },
+  "scan": {
+    "title": "My PC",
+    "scannedAt": "Scanned: {date}",
+    "deltaUp": "+{delta} since last scan",
+    "deltaDown": "{delta} since last scan",
+    "powerBusy": "PC was busy, may read low",
+    "powerBattery": "ran on battery, may read low",
+    "deltaNear": "close to the previous scan",
+    "deltaSame": "same as last scan",
+    "staleNotice": "Settings changed after this scan. Scan again for an updated score.",
+    "errorSimple": "Scan could not be completed. Try again.",
+    "errorDetails": "Technical details",
+    "runningTitle": "Scanning PC",
+    "progress": "{done} / {total} steps",
+    "stop": "Stop",
+    "stopping": "Stopping...",
+    "benchWarning": "Do not use the computer during the benchmark",
+    "phaseCheck": "System checks",
+    "phaseBench": "Speed tests",
+    "stateDone": "Done",
+    "stateActive": "Running",
+    "statePending": "Waiting",
+    "healthLabel": "Health",
+    "powerLabel": "Power",
+    "unmeasured": "Unmeasured",
+    "healthUnmeasuredReason": "Fewer than 6 of 12 checks could be measured, so the score could not be calculated.",
+    "powerUnmeasuredReason": "One or more of the five speed tests could not complete, so the score could not be calculated.",
+    "healthComment": {
+      "high": "Your system looks clean with no major bottlenecks.",
+      "mid": "A few settings and background items are holding the system back.",
+      "low": "Multiple issues are noticeably slowing the system down."
+    },
+    "powerComment": {
+      "high": "Processor, memory and disk speeds are strong.",
+      "mid": "Balanced hardware speed for daily use and games.",
+      "low": "Hardware speed tests returned low results."
+    },
+    "topIssue": "Biggest slowdown: {finding}. Fixing it brings Health to {projected}.",
+    "noIssues": "No issues found",
+    "stripAria": "Health score {health} out of 100. {detail}",
+    "stripAriaClean": "Health score {health} out of 100 with no penalties.",
+    "issuesHeading": "Issues found ({count})",
+    "otherChecksSummary": "Healthy and unmeasured checks ({count})",
+    "okBadge": "OK",
+    "unmeasuredNote": "Unmeasured, no penalty",
+    "namelessDevice": "Unknown device (error code {code})",
+    "itemsSummary": "Related items ({count})",
+    "benchHeading": "Speed tests",
+    "gpuExcludedNote": "Graphics card is not included in this score",
+    "gpuUnknown": "Unknown",
+    "batteryWarning": "The test ran on battery power, so results may be lower than plugged in.",
+    "busyWarning": "CPU load was above 30% when the test started, so results may be lower.",
+    "cardTitle": "Alacran Tweak Tool",
+    "cardCpu": "Processor",
+    "cardGpu": "Graphics",
+    "cardRam": "Memory",
+    "step": {
+      "check": {
+        "disk_free": "System drive free space",
+        "disk_health": "Drive health",
+        "startup_apps": "Startup apps",
+        "memory": "Memory usage",
+        "cpu_background": "Background CPU load",
+        "refresh_rate": "Display refresh rate",
+        "power_plan": "Power plan",
+        "pending_reboot": "Pending restart",
+        "uptime": "System uptime",
+        "device_errors": "Device errors",
+        "gpu_driver": "Graphics driver",
+        "memory_speed": "Memory clock speed"
+      },
+      "bench": {
+        "cpu_single": "CPU single-core",
+        "cpu_multi": "CPU multi-core",
+        "memory": "Memory speed",
+        "disk_read": "Disk read",
+        "disk_write": "Disk write"
+      }
+    },
+    "check": {
+      "disk_free": {
+        "finding": "{free_gb} GB free on the system drive ({free_pct}% of {total_gb} GB)",
+        "ok": "{free_gb} GB free on the system drive ({free_pct}% of {total_gb} GB)",
+        "why": "A nearly full drive slows down temporary files and virtual memory."
+      },
+      "disk_health": {
+        "healthy": "{disk} reports healthy status",
+        "warning": "{disk} reports a health warning",
+        "unhealthy": "{disk} reports a failure risk",
+        "why": "A degrading drive increases read delays and the risk of data loss."
+      },
+      "startup_apps": {
+        "finding": "{count} {count|app launches|apps launch} at startup",
+        "ok": "{count} {count|app launches|apps launch} at startup",
+        "why": "Extra startup apps lengthen boot time and stay in memory."
+      },
+      "memory": {
+        "finding": "memory usage is {used_pct}% ({total_gb} GB); top is {top_name} ({top_mb} MB)",
+        "ok": "Memory usage is {used_pct}% ({total_gb} GB)",
+        "why": "When memory fills up, Windows swaps to disk and causes stutters."
+      },
+      "cpu_background": {
+        "finding": "background CPU load is {load_pct}%; top is {top_name} ({top_pct}%)",
+        "ok": "Background CPU load is {load_pct}%",
+        "why": "Heavy background processes leave less processor time for games and apps."
+      },
+      "refresh_rate": {
+        "finding": "display runs at {current} Hz out of {max} Hz",
+        "ok": "Display runs at {current} Hz",
+        "why": "Running below the panel's rated refresh rate makes motion look less smooth."
+      },
+      "power_plan": {
+        "power_saver": "power saver plan is active",
+        "balanced": "balanced power plan is active",
+        "high": "high performance power plan is active",
+        "other": "custom power plan is active",
+        "why": "Restrictive power plans can lower processor clocks early."
+      },
+      "pending_reboot": {
+        "pending": "a restart is pending",
+        "ok": "No restart is pending",
+        "why": "Unfinished updates hold back new drivers and settings until a restart."
+      },
+      "uptime": {
+        "finding": "the PC has not restarted for {days} days",
+        "ok": "Uptime is {days} days",
+        "why": "Programs left open for long can build up memory use. Shutting down may not be enough; choose \"Restart\" in the Start menu."
+      },
+      "device_errors": {
+        "finding": "{count} {count|device reports|devices report} errors in Device Manager",
+        "ok": "No device errors found",
+        "why": "Hardware with driver errors can trigger unexpected stutters."
+      },
+      "gpu_driver": {
+        "finding": "the graphics driver is {months} months old",
+        "ok": "The graphics driver is dated {date}",
+        "why": "New games may run better with a newer driver. Very old cards may no longer get one."
+      },
+      "memory_speed": {
+        "finding": "memory runs at {current} MT/s but supports {max} MT/s",
+        "ok": "Memory runs at {current} MT/s",
+        "why": "XMP or EXPO may be off in the BIOS; the motherboard manual shows how to turn it on. Some processors and laptops do not allow more."
+      }
+    },
+    "fix": {
+      "startup_apps": "Open startup apps",
+      "display": "Open display settings",
+      "storage": "Open storage settings",
+      "power": "Open power settings",
+      "windows_update": "Open Windows Update",
+      "device_manager": "Open Device Manager",
+      "task_manager": "Open Task Manager",
+      "own_startup": "See programs",
+      "own_disk": "See what takes space",
+      "network": "Open network settings",
+      "driver_nvidia": "Open NVIDIA page",
+      "driver_amd": "Open AMD page",
+      "driver_intel": "Open Intel page"
+    },
+    "powerWhat": "speed of your hardware",
+    "historyHeading": "How did your score change from scan to scan?"
   },
   "apply": {
     "confirmTitle": "Apply the recommended settings?",
-    "confirmBody": "{count} safe settings will be applied. A system restore point is created first and every change is recorded.",
-    "showList": "Settings to apply ({count})",
-    "oneWayNote": "{count} settings cannot be undone; they are marked in the list.",
-    "start": "Apply",
-    "running": "Applying settings…",
-    "runningSub": "Please wait, this can take a few seconds.",
+    "confirmBody": "A system restore point is created first and every change is recorded. Untick what you do not want.",
+    "running": "Applying settings...",
+    "preparing": "Preparing the restore point and the backup",
+    "lastBrowser": "No other browser was found on this PC, so this is not ticked.",
+    "runningSub": "This can take a few minutes. Do not turn the PC off until it is done.",
     "resultTitle": "Done",
     "resultTitleErr": "Some settings could not be applied",
-    "summary": "{applied} settings applied, {skipped} skipped, {failed} errors",
+    "summary": "{applied} {applied|setting|settings} applied",
+    "skippedCount": "{count} skipped",
+    "failedCount": "{count} failed",
+    "openRestore": "Open the Restore page",
     "rebootRequired": "Restart the computer for the changes to take effect.",
     "rebootRecommended": "A restart is recommended.",
     "freed": "{mb} MB freed.",
-    "oneWay": "{count} one-way actions were performed.",
+    "oneWay": "{count} one-way {count|action was|actions were} performed.",
     "failedList": "Errors ({count})",
+    "blockedList": "Skipped because Windows does not allow it ({count})",
+    "unknownChange": "Unknown setting",
+    "why": {
+      "denied": "Windows did not allow this change.",
+      "missing": "This PC does not have this setting.",
+      "otherUser": "Another Windows user made this change. Sign in with that account to undo it.",
+      "noUser": "No signed-in Windows user was found. Sign out, sign in again and retry.",
+      "backup": "The backup file could not be read or written.",
+      "boot": "The Windows boot settings could not be read or changed.",
+      "inUse": "Another program is using it. Close that program and try again.",
+      "full": "The disk is full. Free some space and try again.",
+      "other": "Something unexpected went wrong."
+    },
     "dryRunNote": "Dry run: no setting was actually changed.",
     "protectionOffTitle": "System Protection",
     "protectionOff": "System Protection is off. Turn it on?",
@@ -82,27 +324,35 @@
     "rpFailed": "The restore point could not be created. Continue anyway?",
     "continue": "Continue anyway",
     "errorTitle": "Operation failed",
-    "giveUp": "The restore point could not be prepared."
+    "giveUp": "The restore point could not be prepared.",
+    "compare": "Scan again and show the difference",
+    "riskNote": "The list has settings that remove apps and settings that lower Windows security. Read it before you apply.",
+    "groupOneWay": "Cannot be undone ({count})",
+    "groupCaution": "Needs care ({count})",
+    "groupSafe": "Safe ({count})",
+    "startCount": "Apply {count} {count|setting|settings}",
+    "onlySafe": "Select only the safe ones",
+    "selectAll": "Select all"
   },
   "revert": {
-    "running": "Reverting…",
+    "running": "Reverting...",
     "doneTitle": "Reverted",
     "doneTitleErr": "Some changes could not be reverted",
-    "summary": "{reverted} changes reverted",
+    "summary": "{reverted} {reverted|change|changes} reverted",
     "nothing": "There were no changes to revert.",
     "skippedNewer": "Left alone because they changed later ({count})",
+    "skippedHint": "Something else changed these after the app did. “Revert all” puts these back too.",
     "failed": "Could not be reverted ({count})"
   },
   "category": {
-    "heading": "{name} settings",
+    "group": { "todo": "You can turn on", "on": "Already on", "none": "Not needed on this PC" },
     "countOn": "{on} / {total} on",
     "empty": "No settings in this category yet. New settings are coming soon.",
     "tag": {
-      "recommended": "RECOMMENDED",
-      "new": "NEW",
-      "caution": "CAUTION",
-      "reboot": "RESTART",
-      "one_way": "CANNOT UNDO"
+      "optional": "Optional",
+      "caution": "Caution",
+      "reboot": "Restart",
+      "one_way": "Cannot undo"
     },
     "state": {
       "applied": "Applied",
@@ -113,11 +363,9 @@
     "unavailable": "Not available on this system",
     "partialCount": "Partly applied ({x} of {y})",
     "partialHint": "This tweak is made of {y} separate values. {x} already match (often set earlier by another tool), {rest} do not. Applying completes the rest.",
-    "appliedLocked": "Applied. To undo it, use \"Revert this page\" or the Restore screen.",
     "option": "Option",
     "autoRam": "Chosen for your RAM ({gb} GB)",
-    "applySelected": "Apply selected",
-    "applyCount": "Apply selected ({count})",
+    "applyCount": "Apply {count} selected",
     "revertPage": "Revert this page",
     "revertPageTitle": "Revert {name}?",
     "revertPageBody": "Every change applied in this category is restored to its previous value.",
@@ -132,21 +380,34 @@
       "amd": "AMD",
       "intel": "Intel",
       "general": "General"
-    }
+    },
+    "more": "Details",
+    "less": "Hide details",
+    "notInstalled": "Not installed",
+    "alreadyOn": "This was already on when the program first saw it, so there is no record of how it was before. That is why it cannot be turned off here.",
+    "undoTitle": "Undo: {title}?",
+    "undoBody": "Only this setting returns to what it was before this program changed it. The others stay as they are.",
+    "undoConfirm": "Undo",
+    "only": "Recommended only",
+    "hiddenCount": "{count} more {count|setting|settings}; not everyone needs {count|it, and it|them, and some} may have side effects.",
+    "showAll": "Show all"
   },
   "restore": {
     "title": "Restore",
     "subtitle": "Every apply session is recorded. You can revert one session or all of them.",
     "empty": "No recorded sessions yet.",
-    "changes": "{count} changes",
+    "changes": "{count} {count|change|changes}",
+    "startupItem": "Startup program: {name}",
+    "profileChange": "Processor profile",
     "internalSession": "Restore point setting",
+    "internalGroup": "Restore point settings ({count})",
     "reverted": "Reverted",
     "revert": "Revert",
     "revertAll": "Revert all",
     "revertAllTitle": "Revert every change?",
     "revertAllBody": "All recorded sessions are reverted, newest first.",
     "sessionTitle": "Revert this session?",
-    "sessionBody": "The {count} changes of the session from {date} are reverted.",
+    "sessionBody": "{count} {count|change|changes} from {date} will be reverted.",
     "openRstrui": "Open Windows System Restore",
     "broken": "Unreadable backup files",
     "brokenHint": "These files are damaged, so the changes they hold cannot be reverted."
@@ -175,13 +436,9 @@
     "title": "About",
     "version": "Version {v}",
     "noDownload": "This program does not download or run code from the internet.",
-    "bg": "Animated background",
-    "bgHint": "When off, a static background is used.",
     "licences": "Open-source licences",
     "lic": {
       "tauri": "Application framework",
-      "tubes": "Background animation",
-      "three": "3D rendering (inside threejs-components)",
       "font": "Typeface"
     },
     "github": "GitHub",
@@ -190,21 +447,308 @@
   },
   "tools": {
     "title": "Tools",
-    "subtitle": "Windows' own repair and settings tools.",
+    "subtitle": "Inspect and repair your PC.",
     "run": "Run",
     "started": "{name} started",
     "console": "Opens a console window",
     "oneDriveConfirm": "OneDrive is removed from this computer. This cannot be undone from this program; your cloud files stay but syncing stops.",
-    "sfc": { "name": "System file check", "desc": "Finds and repairs damaged Windows system files (SFC)." },
-    "dism": { "name": "DISM repair", "desc": "Repairs the Windows component store, for errors SFC cannot fix." },
-    "dns_flush": { "name": "Flush DNS cache", "desc": "Clears stale DNS entries; helps when some sites do not open." },
-    "winsock_reset": { "name": "Reset Winsock", "desc": "Resets the network stack to defaults. Restart afterwards." },
-    "perf_counters": { "name": "Repair performance counters", "desc": "Rebuilds the counters Task Manager relies on." },
-    "one_drive_uninstall": { "name": "Uninstall OneDrive", "desc": "Removes the OneDrive app from this computer." },
-    "defrag_gui": { "name": "Optimize drives", "desc": "Opens the Windows defragment and TRIM tool." },
-    "perf_options_gui": { "name": "Performance options", "desc": "Opens the visual effects settings window." },
-    "mouse_cpl": { "name": "Mouse settings", "desc": "Opens the Windows mouse properties window." },
-    "keyboard_cpl": { "name": "Keyboard settings", "desc": "Opens the Windows keyboard properties window." },
-    "system_restore_gui": { "name": "System Restore", "desc": "Opens Windows System Restore (rstrui)." }
+    "sfc": {
+      "name": "System file check",
+      "desc": "Finds and repairs damaged Windows system files (SFC)."
+    },
+    "dism": {
+      "name": "DISM repair",
+      "desc": "Repairs the Windows component store, for errors SFC cannot fix."
+    },
+    "dns_flush": {
+      "name": "Flush DNS cache",
+      "desc": "Clears stale DNS entries; helps when some sites do not open."
+    },
+    "winsock_reset": {
+      "name": "Reset Winsock",
+      "desc": "Resets the network stack to defaults. Restart afterwards."
+    },
+    "perf_counters": {
+      "name": "Repair performance counters",
+      "desc": "Rebuilds the counters Task Manager relies on."
+    },
+    "one_drive_uninstall": {
+      "name": "Uninstall OneDrive",
+      "desc": "Removes the OneDrive app from this computer."
+    },
+    "defrag_gui": {
+      "name": "Optimize drives",
+      "desc": "Opens the Windows defragment and TRIM tool."
+    },
+    "perf_options_gui": {
+      "name": "Performance options",
+      "desc": "Opens the visual effects settings window."
+    },
+    "mouse_cpl": {
+      "name": "Mouse settings",
+      "desc": "Opens the Windows mouse properties window."
+    },
+    "keyboard_cpl": {
+      "name": "Keyboard settings",
+      "desc": "Opens the Windows keyboard properties window."
+    },
+    "system_restore_gui": {
+      "name": "System Restore",
+      "desc": "Opens Windows System Restore (rstrui)."
+    },
+    "windowsHeading": "Windows tools",
+    "now": {
+      "startup": "{on} of {total} on",
+      "disk": "{letter} {free} free",
+      "crashes": "{count} {count|record|records}",
+      "noCrashes": "No records"
+    }
+  },
+  "compare": {
+    "heading": "Before and after",
+    "before": "Before",
+    "after": "Now",
+    "powerNoise": "The speed score moves by a few points on every scan. A difference this small is normal.",
+    "same": "No score change. Some settings only show in games or after a restart.",
+    "line": "Your Health score was {before} in the previous scan and is {after} now.",
+    "other": "Some things changed since the previous scan; see the details."
+  },
+  "startup": {
+    "title": "Startup programs",
+    "short": "See and turn off the programs that start with Windows.",
+    "subtitle": "A program you turn off is not removed, it just stops starting by itself.",
+    "count": "{on} of {total} programs start with Windows",
+    "empty": "No programs start with Windows.",
+    "windowsList": "Windows' own list",
+    "locked": "Part of Windows security, stays on.",
+    "turnedOn": "{name} will start with Windows",
+    "turnedOff": "{name} will no longer start with Windows",
+    "note": "Microsoft Store apps and scheduled tasks are not listed here. You can turn Store apps off in Windows' own list. Every change made here can also be undone on the Undo page."
+  },
+  "profiles": {
+    "title": "Profiles",
+    "subtitle": "Change how the processor runs with one click.",
+    "active": "On",
+    "done": "{name} profile is on",
+    "unsupported": "This PC does not allow changing the processor power settings.",
+    "game": {
+      "name": "Game",
+      "desc": "The processor always runs fast. More fan noise and battery use."
+    },
+    "battery": {
+      "name": "Battery",
+      "desc": "The processor runs at up to 80% speed, so the battery lasts longer."
+    },
+    "quiet": {
+      "name": "Quiet",
+      "desc": "Speed boost is off, so the PC stays cooler and the fan slows down."
+    },
+    "normal": {
+      "name": "Normal",
+      "desc": "Brings back the settings you had before any profile."
+    }
+  },
+  "gamemode": {
+    "title": "Game mode",
+    "switch": "Switch to the Game profile when a game opens",
+    "off": "When the game ends, the old profile and the closed programs come back.",
+    "waiting": "On. Waiting for a game to start.",
+    "playing": "Game detected: {game}",
+    "playingClosed": "Game detected: {game}. Closed: {apps}",
+    "close": {
+      "name": "Programs to close while playing",
+      "desc": "They close when a game opens and open again when it ends. Do not add programs that may hold unsaved work.",
+      "pick": "Which one should close while playing?"
+    },
+    "games": {
+      "name": "Games that are not recognised",
+      "desc": "Games in the folders of stores such as Steam and Epic are recognised by themselves. Add a game from elsewhere here.",
+      "pick": "Which one is the game?"
+    },
+    "pickHint": "Programs running right now. If yours is missing, open it first.",
+    "pickEmpty": "There is no running program to add. Open it first.",
+    "ram": "{mb} MB memory",
+    "add": "Add",
+    "remove": "Remove {name}",
+    "tray": {
+      "name": "Keep running when the window is closed",
+      "desc": "The program waits next to the clock and game mode keeps working. To quit, right-click the icon there. When this is off, game mode only works while the window is open."
+    }
+  },
+  "thermal": {
+    "title": "Temperature",
+    "short": "See whether heat slows your PC down.",
+    "subtitle": "Current temperature, updated every two seconds.",
+    "cpu": "Processor area",
+    "cpuNote": "Read from the motherboard sensor, so it can differ from the temperature inside the processor.",
+    "cpuMissing": "This PC does not report the processor temperature to Windows.",
+    "unknown": "Unknown",
+    "speed": "Processor speed",
+    "speedNote": "Compared with the base speed. Above 100% means the processor is boosting.",
+    "limited": "Windows or the motherboard is limiting the speed right now.",
+    "testTitle": "Does heat slow it down?",
+    "testIntro": "The test runs the processor at full load for 45 seconds and checks whether its speed drops. The fan gets louder and you can stop at any time. Plug a laptop in first.",
+    "testStart": "Start the 45 second test",
+    "testing": "Loading the processor",
+    "sample": "Speed {speed}%",
+    "heat": "The temperature went from {from} to {to} degrees.",
+    "drop": "By the end of the test the speed was {drop}% lower than at the start.",
+    "result": {
+      "good": "Heat does not slow it down noticeably",
+      "normal": "It slows down a little when hot",
+      "bad": "It slows down a lot when hot"
+    },
+    "advice": {
+      "good": "The cooling was sufficient in this test.",
+      "normal": "This is normal for laptops. Raising the back a little helps.",
+      "bad": "First clean the dust from the air vents. If that does not help, the thermal paste may need replacing."
+    },
+    "reading": "Reading the temperature",
+    "band": {
+      "normal": "Normal.",
+      "warm": "Warm. Usual in games and heavy work, not when idle.",
+      "hot": "Very hot. Keep the vents clear and clean out the dust."
+    }
+  },
+  "internet": {
+    "title": "Internet test",
+    "short": "Measure latency and packet loss, find the fastest DNS.",
+    "subtitle": "Shows whether lag in games comes from your internet.",
+    "start": "Start the test",
+    "again": "Test again",
+    "testing": "Measuring. Do not download anything until it ends.",
+    "servers": "The test only runs when you start it and takes about 10 seconds. It sends small measuring packets to your router, your current DNS server and the servers of Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9). It sends no information about you.",
+    "latency": "Latency",
+    "jitter": "Jitter",
+    "loss": "Packet loss",
+    "line": "Internet",
+    "routerWifi": "Router (Wi-Fi)",
+    "routerCable": "Router (cable)",
+    "ms": "{n} ms",
+    "noAnswer": "No answer",
+    "verdict": {
+      "good": "Your connection is good for gaming",
+      "slow": "Your latency is high",
+      "jitter": "Your latency keeps changing",
+      "loss": "Some packets get lost",
+      "router": "The problem is inside your home",
+      "offline": "The internet could not be reached"
+    },
+    "advice": {
+      "good": "If games still lag, the cause is most likely the game server or the PC.",
+      "slow": "Choose the game server closest to you. If nothing changes, ask your internet provider.",
+      "jitter": "Someone at home may be downloading. Stop downloads and test again.",
+      "loss": "Restart the router. If the loss stays, show the result to your internet provider.",
+      "router": "Move closer to the router or use a cable, then test again.",
+      "routerCable": "Try another cable and another port on the router, then test again.",
+      "offline": "Check your connection. Some networks block measuring packets; if web pages open, that may be the reason."
+    },
+    "dnsHeading": "DNS servers",
+    "dnsWhat": "DNS finds the address of web sites. A faster one opens pages sooner, it does not change latency in games.",
+    "yourServer": "Your current server",
+    "current": "in use",
+    "better": "{name} is faster for you. You can enter {address} as the DNS server in Windows network settings.",
+    "silent": "Your current server did not answer in this test, {name} did. If pages open slowly, you can enter {address} as the DNS server in Windows network settings.",
+    "dnsFine": "No DNS is clearly faster, there is no need to change it.",
+    "dnsNone": "No DNS server answered, so there is nothing to compare.",
+    "dnsUnknown": "Your current DNS server could not be read, so there is nothing to compare.",
+    "copy": "Copy address",
+    "copied": "{address} copied",
+    "settings": "Open network settings"
+  },
+  "disk": {
+    "title": "Disk map",
+    "short": "See the folders and games that take the most space.",
+    "subtitle": "The program deletes nothing, you decide what goes.",
+    "drive": "Drive {letter}",
+    "free": "{free} free of {total}",
+    "scan": "Map it",
+    "scanning": "Reading drive {letter}",
+    "found": "{size} read",
+    "about": "about {size}",
+    "open": "Open folder",
+    "rest": "Everything else",
+    "mapHint": "The bigger the box, the more space it takes. Click a box to look inside.",
+    "games": "Games that take the most space",
+    "note": "Sizes are approximate. Remove games in their store and programs in Windows settings; do not delete files from the Windows folder by hand.",
+    "skipped": "Windows did not allow reading {count} {count|folder|folders}.",
+    "kind": {
+      "game": "Games",
+      "app": "Programs",
+      "media": "Video, photos, music",
+      "windows": "Windows",
+      "other": "Other"
+    },
+    "old": "Big files left untouched for long",
+    "oldNote": "Files over 1 GB not opened for 6 months. Windows keeps that date and it is not always exact. Do not delete a file you do not recognise.",
+    "oldNoteChanged": "Files over 1 GB not changed for 6 months. Windows does not record when files are opened on this PC, so files you open now and then can be here too. Do not delete a file you do not recognise.",
+    "noOld": "No file over 1 GB has been left untouched for 6 months.",
+    "unopened": "Not opened for {count} {count|month|months}",
+    "unchanged": "Not changed for {count} {count|month|months}"
+  },
+  "search": {
+    "title": "Search settings",
+    "placeholder": "For example mouse, ping, ads",
+    "none": "No setting matches. Try another word.",
+    "page": "Page",
+    "gone": "not installed",
+    "on": "on"
+  },
+  "drift": {
+    "updated": "Windows was updated and turned off some of your settings",
+    "changed": "Some settings you turned on are no longer on",
+    "more": "{names} and {count} more",
+    "apply": "Apply again",
+    "keep": "Leave it"
+  },
+  "group": {
+    "speed": "Speed",
+    "game": "Gaming",
+    "network": "Network",
+    "visual": "Appearance",
+    "privacy": "Privacy and services",
+    "disk": "Disk and cleanup"
+  },
+  "battery": {
+    "title": "Battery health",
+    "short": "See how worn your battery is.",
+    "subtitle": "Capacity reported by the battery itself.",
+    "none": "This PC has no battery, or the battery does not report its capacity.",
+    "left": "Capacity left",
+    "detail": "{design} when new, {full} at full charge now",
+    "result": {
+      "good": "Your battery is in good shape",
+      "normal": "Your battery is a little worn",
+      "bad": "Your battery is very worn"
+    },
+    "advice": {
+      "good": "Nothing to do.",
+      "normal": "Your laptop runs for less time unplugged than when it was new. If it is always plugged in, the maker's app may have a setting that stops charging at 80%, which slows wear.",
+      "bad": "Time unplugged is clearly shorter. If that is a problem, have an authorised service replace the battery. Do not use a swollen battery."
+    }
+  },
+  "crashes": {
+    "title": "Crashes",
+    "short": "Blue screens and crashed programs of the last 30 days.",
+    "subtitle": "The last 30 days, from Windows' own records.",
+    "stops": "Blue screens and sudden shutdowns",
+    "noStops": "No blue screens or sudden shutdowns.",
+    "apps": "Programs that crashed or froze",
+    "noApps": "No program crashed.",
+    "blue": "Blue screen ({code})",
+    "power": "The PC turned off without shutting down",
+    "closed": "crashed {count} {count|time|times}",
+    "hung": "froze {count} {count|time|times}",
+    "last": "last: {date}",
+    "advice": "If the same program keeps crashing, update it first; if that does not help, reinstall it.",
+    "kind": {
+      "power": "This can be a power cut, a long press of the power button, a freeze or overheating.",
+      "gpu": "Usually the graphics card or its driver. Update the driver.",
+      "driver": "Usually a driver. Update the driver of the device you added last.",
+      "memory": "This can be memory or a driver. If it repeats, run Windows Memory Diagnostic.",
+      "disk": "This can be the disk. Back up important files and check disk health.",
+      "hardware": "This can be a hardware fault. Turn off overclocking and check the temperature.",
+      "other": "There is no single cause. If it repeats, search the web for this code."
+    }
   }
 }

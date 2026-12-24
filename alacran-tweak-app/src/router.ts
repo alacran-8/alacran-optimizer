@@ -4,11 +4,19 @@ import { t } from "./i18n";
 
 export type Route =
   | "home"
+  | "scan"
   | `category/${string}`
   | "restore"
   | "contact"
   | "about"
-  | "tools";
+  | "tools"
+  | "profiles"
+  | "startup"
+  | "disk"
+  | "internet"
+  | "thermal"
+  | "battery"
+  | "crashes";
 
 export type Render = (el: HTMLElement, param?: string) => void | Promise<void>;
 

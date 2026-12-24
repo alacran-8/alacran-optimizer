@@ -1,0 +1,3825 @@
+{
+  "tweaks": [
+    {
+      "id": "xos_taskbar_simple",
+      "category": "visual",
+      "title": {
+        "tr": "Görev çubuğunu sadeleştir",
+        "en": "Simplify the taskbar"
+      },
+      "description": {
+        "tr": "Dosya Gezgini'ndeki önerilenler bölümü de gizlenir. Değişen değerler: ShowTaskViewButton, TaskbarMn, SearchboxTaskbarMode, ShowRecommendations, ShowCopilotButton, ShowCortanaButton.",
+        "en": "The recommended section in File Explorer is hidden too. Values changed: ShowTaskViewButton, TaskbarMn, SearchboxTaskbarMode, ShowRecommendations, ShowCopilotButton, ShowCortanaButton."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarMn",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "name": "ShowRecommendations",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowCopilotButton",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowCortanaButton",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_hidden_files_show",
+      "category": "visual",
+      "title": {
+        "tr": "Gizli dosyaları göster",
+        "en": "Show hidden files"
+      },
+      "description": {
+        "tr": "AppData gibi klasörlere kolay ulaşırsın. Değişen değerler: Hidden.",
+        "en": "Makes folders such as AppData easy to reach. Values changed: Hidden."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_dark_theme",
+      "category": "visual",
+      "title": {
+        "tr": "Koyu temayı aç",
+        "en": "Turn on dark theme"
+      },
+      "description": {
+        "tr": "Görev çubuğunun koyulaşması için oturumu kapatıp açman gerekebilir. Değişen değerler: SystemUsesLightTheme, AppsUseLightTheme.",
+        "en": "You may need to sign out and in for the taskbar to turn dark. Values changed: SystemUsesLightTheme, AppsUseLightTheme."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_context_menu_clean",
+      "category": "visual",
+      "title": {
+        "tr": "Sağ tık menüsünden iki öğeyi kaldır",
+        "en": "Remove two right-click items"
+      },
+      "description": {
+        "tr": "Dosyalar ve yedekler etkilenmez. Değişen değerler: {e2bf9676-5f8f-435c-97eb-11607a5bedf7}, {596AB062-B4D2-4215-9F74-E9109B0A8153}.",
+        "en": "Files and backups are not affected. Values changed: {e2bf9676-5f8f-435c-97eb-11607a5bedf7}, {596AB062-B4D2-4215-9F74-E9109B0A8153}."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+          "name": "{e2bf9676-5f8f-435c-97eb-11607a5bedf7}",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+          "name": "{e2bf9676-5f8f-435c-97eb-11607a5bedf7}",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+          "name": "{596AB062-B4D2-4215-9F74-E9109B0A8153}",
+          "data": { "type": "sz", "value": "" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+          "name": "{596AB062-B4D2-4215-9F74-E9109B0A8153}",
+          "data": { "type": "sz", "value": "" }
+        }
+      ]
+    },
+    {
+      "id": "xos_onedrive_sidebar_hide",
+      "category": "visual",
+      "title": {
+        "tr": "OneDrive'ı Dosya Gezgini'nden gizle",
+        "en": "Hide OneDrive in File Explorer"
+      },
+      "description": {
+        "tr": "OneDrive silinmez, dosyaların yerinde kalır. Değişen değerler: System.IsPinnedToNameSpaceTree.",
+        "en": "OneDrive is not removed and your files stay in place. Values changed: System.IsPinnedToNameSpaceTree."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Classes\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Classes\\WOW6432Node\\CLSID\\{018D5C66-4533-4307-9B53-224DE2ED1FE6}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_taskbar_previews",
+      "category": "visual",
+      "title": {
+        "tr": "Görev çubuğu önizlemelerini ayarla",
+        "en": "Adjust taskbar previews"
+      },
+      "description": {
+        "tr": "Animasyonlara dokunmaz. Değişen değerler: DesktopLivePreviewHoverTime, ThumbnailLivePreviewHoverTime, DisablePreviewDesktop, DisablePreviewWindow.",
+        "en": "Animations are not touched. Values changed: DesktopLivePreviewHoverTime, ThumbnailLivePreviewHoverTime, DisablePreviewDesktop, DisablePreviewWindow."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "DesktopLivePreviewHoverTime",
+          "data": { "type": "dword", "value": 250 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ThumbnailLivePreviewHoverTime",
+          "data": { "type": "dword", "value": 250 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "DisablePreviewDesktop",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "DisablePreviewWindow",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_visual_extras",
+      "category": "visual",
+      "title": {
+        "tr": "Küçük görsel ayrıntıları kapat",
+        "en": "Turn off small visual extras"
+      },
+      "description": {
+        "tr": "Masaüstüne bakma (Aero Peek), simge gölgeleri, kalem ve dokunmatik klavye düğmeleri, Kişiler ve Şimdi Toplantı simgeleri, giriş ekranı arka plan resmi ve duvar kâğıdından otomatik renk seçimi kapanır. Pencere animasyonlarına dokunmaz.",
+        "en": "Turns off desktop peek (Aero Peek), icon label shadows, the pen and touch keyboard buttons, the People and Meet Now icons, the sign-in background picture and picking colours from the wallpaper. Window animations are left alone."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "DisableProjectedShadows",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "DisableLogonBackgroundImage",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Control Panel\\Cursors",
+          "name": "PenVisualization",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Control Panel\\Desktop",
+          "name": "AutoColorization",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BamThrottling",
+          "name": "DisableWindowHinting",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\DWM",
+          "name": "AlwaysHibernateThumbnails",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\DWM",
+          "name": "EnableAeroPeek",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PenWorkspace",
+          "name": "PenWorkspaceButtonDesiredVisibility",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewAlphaSelect",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewShadow",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\TabletTip\\1.7",
+          "name": "TipbandDesiredVisibility",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People",
+          "name": "PeopleBand",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "HideSCAMeetNow",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "HideSCAMeetNow",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_shell_leftovers",
+      "category": "visual",
+      "title": {
+        "tr": "Eski menü kalıntılarını gizle",
+        "en": "Hide old menu leftovers"
+      },
+      "description": {
+        "tr": "Windows 11'de etkisi çok azdır. Değişen değerler: ViewHiddenTasks, NoSMHelp, DisableCharms, DisableRecentApps.",
+        "en": "Has very little effect on Windows 11. Values changed: ViewHiddenTasks, NoSMHelp, DisableCharms, DisableRecentApps."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\SchedulingAgent",
+          "name": "ViewHiddenTasks",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoSMHelp",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\EdgeUI",
+          "name": "DisableCharms",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\EdgeUI",
+          "name": "DisableRecentApps",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_smartscreen_off",
+      "category": "services",
+      "title": {
+        "tr": "SmartScreen'i kapat",
+        "en": "Turn off SmartScreen"
+      },
+      "description": {
+        "tr": "Windows'un kimlik avı koruması da kapanır ve smartscreen.exe açılamaz. Değişen değerler: ServiceEnabled, CaptureThreatWindow, NotifyMalicious, NotifyPasswordReuse, NotifyUnsafeApp, SmartScreenEnabled, EnableSmartScreen, ShellSmartScreenLevel, Enabled, PreventOverride ve 5 değer daha.",
+        "en": "Windows phishing protection is turned off too and smartscreen.exe cannot start. Values changed: ServiceEnabled, CaptureThreatWindow, NotifyMalicious, NotifyPasswordReuse, NotifyUnsafeApp, SmartScreenEnabled, EnableSmartScreen, ShellSmartScreenLevel, Enabled, PreventOverride and 5 more."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "SmartScreen zararlı programları açılmadan önce yakalar. Kapatınca sahte bir oyun ya da crack dosyası seni uyarmadan çalışır.",
+        "en": "SmartScreen catches harmful programs before they open. With it off, a fake game or crack file runs without any warning."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WTDS\\Components",
+          "name": "ServiceEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WTDS\\Components",
+          "name": "CaptureThreatWindow",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WTDS\\Components",
+          "name": "NotifyMalicious",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WTDS\\Components",
+          "name": "NotifyPasswordReuse",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WTDS\\Components",
+          "name": "NotifyUnsafeApp",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "name": "SmartScreenEnabled",
+          "data": { "type": "sz", "value": "Off" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "name": "SmartScreenEnabled",
+          "data": { "type": "sz", "value": "Off" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "ShellSmartScreenLevel",
+          "data": { "type": "sz", "value": "Warn" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppHost",
+          "name": "Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppHost",
+          "name": "PreventOverride",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\AppHost",
+          "name": "EnableWebContentEvaluation",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "name": "AicEnabled",
+          "data": { "type": "sz", "value": "Anywhere" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\smartscreen.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SYSTEMROOT%\\System32\\taskkill.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows Defender\\SmartScreen",
+          "name": "ConfigureAppInstallControlEnabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows Defender\\SmartScreen",
+          "name": "ConfigureAppInstallControl",
+          "data": { "type": "sz", "value": "Anywhere" }
+        }
+      ]
+    },
+    {
+      "id": "xos_security_ui_hide",
+      "category": "services",
+      "title": {
+        "tr": "Windows Güvenliği ekranını gizle",
+        "en": "Hide the Windows Security screen"
+      },
+      "description": {
+        "tr": "Korumanın kendisi kapanmaz. Değişen değerler: SettingsPageVisibility, HideSystray.",
+        "en": "Protection itself is not turned off. Values changed: SettingsPageVisibility, HideSystray."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Virüs korumasının açık olup olmadığını ve uyarılarını artık kolayca göremezsin.",
+        "en": "You can no longer easily see whether virus protection is on, or its warnings."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "SettingsPageVisibility",
+          "data": { "type": "sz", "value": "hide:windowsdefender" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender Security Center\\Systray",
+          "name": "HideSystray",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_system_guard_off",
+      "category": "services",
+      "title": {
+        "tr": "System Guard'ı kapat",
+        "en": "Turn off System Guard"
+      },
+      "description": {
+        "tr": "Yalnız destekleyen bilgisayarlarda etkisi vardır; FPS artışı beklenmez. Değişen değerler: ConfigureSystemGuardLaunch, Enabled.",
+        "en": "Only affects PCs that support it; do not expect more FPS. Values changed: ConfigureSystemGuardLaunch, Enabled."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Bilgisayar açılırken yüklenen zararlı yazılımlara karşı bir koruma katmanı kalkar.",
+        "en": "Removes one layer of protection against malware that loads at startup."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard",
+          "name": "ConfigureSystemGuardLaunch",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\SystemGuard",
+          "name": "Enabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_uac_standard",
+      "category": "services",
+      "title": {
+        "tr": "Yönetici onayını standart düzeyde tut",
+        "en": "Keep admin prompts at the standard level"
+      },
+      "description": {
+        "tr": "Windows'un varsayılan ve güvenli düzeyidir; önceden kapatıldıysa yeniden açar. Değişen değerler: EnableLUA, PromptOnSecureDesktop, ConsentPromptBehaviorAdmin, ValidateAdminCodeSignatures.",
+        "en": "This is the safe Windows default; it turns prompts back on if they were off. Values changed: EnableLUA, PromptOnSecureDesktop, ConsentPromptBehaviorAdmin, ValidateAdminCodeSignatures."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "EnableLUA",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "PromptOnSecureDesktop",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "ConsentPromptBehaviorAdmin",
+          "data": { "type": "dword", "value": 5 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "ValidateAdminCodeSignatures",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_show_last_user",
+      "category": "services",
+      "title": {
+        "tr": "Giriş ekranında kullanıcı adını göster",
+        "en": "Show the user name at sign-in"
+      },
+      "description": {
+        "tr": "Windows'un varsayılanıdır. Değişen değerler: dontdisplaylastusername.",
+        "en": "This is the Windows default. Values changed: dontdisplaylastusername."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "dontdisplaylastusername",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "dontdisplaylastusername",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_linked_drives",
+      "category": "services",
+      "title": {
+        "tr": "Ağ sürücülerini yönetici programlarına göster",
+        "en": "Show network drives to admin programs"
+      },
+      "description": {
+        "tr": "Ağ sürücüsü kullanmıyorsan etkisi yoktur. Değişen değerler: EnableLinkedConnections.",
+        "en": "No effect if you do not use network drives. Values changed: EnableLinkedConnections."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "EnableLinkedConnections",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_msi_safe_mode",
+      "category": "services",
+      "title": {
+        "tr": "Güvenli modda program kaldırmaya izin ver",
+        "en": "Allow uninstalling in Safe Mode"
+      },
+      "description": {
+        "tr": "Normal açılışta bir şey değişmez. Değişen değerler: (Default).",
+        "en": "Nothing changes in a normal start. Values changed: (Default)."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Minimal\\MSIServer",
+          "name": "",
+          "data": { "type": "sz", "value": "Service" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Network\\MSIServer",
+          "name": "",
+          "data": { "type": "sz", "value": "Service" }
+        }
+      ]
+    },
+    {
+      "id": "xos_powershell_unrestricted",
+      "category": "services",
+      "title": {
+        "tr": "PowerShell betiklerine izin ver",
+        "en": "Allow PowerShell scripts"
+      },
+      "description": {
+        "tr": "İnternetten inen betiklerde Windows yine de sorabilir. Değişen değerler: ExecutionPolicy.",
+        "en": "Windows may still ask for scripts from the internet. Values changed: ExecutionPolicy."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Zararlı bir betik daha kolay çalışır. Yalnız betik yazıyor ya da kullanıyorsan aç.",
+        "en": "A harmful script can run more easily. Turn this on only if you write or use scripts."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PowerShell\\1\\ShellIds\\Microsoft.PowerShell",
+          "name": "ExecutionPolicy",
+          "data": { "type": "sz", "value": "Unrestricted" }
+        }
+      ]
+    },
+    {
+      "id": "xos_update_control",
+      "category": "services",
+      "title": {
+        "tr": "Güncellemenin kapanışa karışmasını engelle",
+        "en": "Keep updates out of shutdown"
+      },
+      "description": {
+        "tr": "Sürüm yükseltme bildirimi de gizlenir. Güncellemeleri tümüyle kapatmaz. Değişen değerler: DisableDualScan, NoAUShutdownOption, NoAUAsDefaultShutdownOption, AlwaysAutoRebootAtScheduledTime, AutoInstallMinorUpdates, UseWUServer, UpgradeAvailable, HideMCTLink.",
+        "en": "The version upgrade notice is hidden too. It does not turn updates off completely. Values changed: DisableDualScan, NoAUShutdownOption, NoAUAsDefaultShutdownOption, AlwaysAutoRebootAtScheduledTime, AutoInstallMinorUpdates, UseWUServer, UpgradeAvailable, HideMCTLink."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DisableDualScan",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAUShutdownOption",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAUShutdownOption",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAUAsDefaultShutdownOption",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AlwaysAutoRebootAtScheduledTime",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AutoInstallMinorUpdates",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "UseWUServer",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\Setup\\UpgradeNotification",
+          "name": "UpgradeAvailable",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "HideMCTLink",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_driver_search_off",
+      "category": "services",
+      "title": {
+        "tr": "Sürücü aramasını internetten kes",
+        "en": "Stop searching drivers online"
+      },
+      "description": {
+        "tr": "Yeni aygıtların sürücüsünü üreticinin sitesinden kurman gerekebilir. Değişen değerler: DontSearchWindowsUpdate, SearchOrderConfig, DontPromptForWindowsUpdate, DriverUpdateWizardWuSearchEnabled, PreventDeviceMetadataFromNetwork.",
+        "en": "You may need to install drivers for new devices from the maker's site. Values changed: DontSearchWindowsUpdate, SearchOrderConfig, DontPromptForWindowsUpdate, DriverUpdateWizardWuSearchEnabled, PreventDeviceMetadataFromNetwork."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+          "name": "DontSearchWindowsUpdate",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "SearchOrderConfig",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontPromptForWindowsUpdate",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontSearchWindowsUpdate",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DriverUpdateWizardWuSearchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontPromptForWindowsUpdate",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_store_updates_off",
+      "category": "services",
+      "title": {
+        "tr": "Mağaza uygulamalarının güncellenmesini kapat",
+        "en": "Turn off Store app updates"
+      },
+      "description": {
+        "tr": "Windows Media Player güncellemesi de kapanır. Değişen değerler: AutoDownload, DisableOSUpgrade, DisableAutoUpdate.",
+        "en": "Windows Media Player updates are turned off too. Values changed: AutoDownload, DisableOSUpgrade, DisableAutoUpdate."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Uygulamalardaki güvenlik açıkları sen elle güncelleyene kadar açık kalır.",
+        "en": "Security holes in apps stay open until you update them yourself."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsStore\\WindowsUpdate",
+          "name": "AutoDownload",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+          "name": "AutoDownload",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\WindowsStore",
+          "name": "DisableOSUpgrade",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\WindowsMediaPlayer",
+          "name": "DisableAutoUpdate",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_insider_off",
+      "category": "services",
+      "title": {
+        "tr": "Deneme sürümlerini kapat",
+        "en": "Turn off preview builds"
+      },
+      "description": {
+        "tr": "Ayarlar'daki Insider sayfası gizlenir. Değişen değerler: EnableExperimentation, EnableConfigFlighting, AllowBuildPreview, HideInsiderPage, value.",
+        "en": "The Insider page in Settings is hidden. Values changed: EnableExperimentation, EnableConfigFlighting, AllowBuildPreview, HideInsiderPage, value."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\PreviewBuilds",
+          "name": "EnableExperimentation",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\PreviewBuilds",
+          "name": "EnableConfigFlighting",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\PreviewBuilds",
+          "name": "AllowBuildPreview",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\WindowsSelfHost\\UI\\Visibility",
+          "name": "HideInsiderPage",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PolicyManager\\default\\System\\AllowExperimentation",
+          "name": "value",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_priority_separation",
+      "category": "cpu",
+      "title": {
+        "tr": "Öndeki programa işlemci önceliği ver",
+        "en": "Give the front program CPU priority"
+      },
+      "description": {
+        "tr": "Win32PrioritySeparation 38 olur; Windows'un masaüstü varsayılanı 2 ile çok benzer çalışır. Değişen değerler: Win32PrioritySeparation.",
+        "en": "Sets Win32PrioritySeparation to 38, which behaves much like the desktop default of 2. Values changed: Win32PrioritySeparation."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+          "name": "Win32PrioritySeparation",
+          "data": { "type": "dword", "value": 38 }
+        }
+      ]
+    },
+    {
+      "id": "xos_timer_coalescing_off",
+      "category": "cpu",
+      "title": {
+        "tr": "Zamanlayıcı birleştirmeyi kapat",
+        "en": "Turn off timer coalescing"
+      },
+      "description": {
+        "tr": "Microsoft bu değerlerin çoğunu belgelemez. Değişen değerler: DesktopHeapLogging, TimerCoalescing, NoLazyMode, TimerResolution, CoalescingTimerInterval, DefaultTriggerCoalescingTime, DisableTriggerCoalescing.",
+        "en": "Microsoft does not document most of these values. Values changed: DesktopHeapLogging, TimerCoalescing, NoLazyMode, TimerResolution, CoalescingTimerInterval, DefaultTriggerCoalescingTime, DisableTriggerCoalescing."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "DesktopHeapLogging",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "TimerCoalescing",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+          "name": "NoLazyMode",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Psched",
+          "name": "TimerResolution",
+          "data": { "type": "dword", "value": 10 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "CoalescingTimerInterval",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BrokerInfrastructure\\Parameters",
+          "name": "DefaultTriggerCoalescingTime",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\BrokerInfrastructure\\Parameters",
+          "name": "DisableTriggerCoalescing",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_kernel_memory",
+      "category": "performance",
+      "title": {
+        "tr": "Bellek yönetimi ayarlarını değiştir",
+        "en": "Change memory management settings"
+      },
+      "description": {
+        "tr": "Bütün programlar yeni bellek ayırıcıyı (Segment Heap) kullanır. Değişen değerler: DisablePageCombining, Segment Heap, EnableCpuQuota, EnableSvchostMitigationPolicy.",
+        "en": "All programs use the newer memory allocator (Segment Heap). Values changed: DisablePageCombining, Segment Heap, EnableCpuQuota, EnableSvchostMitigationPolicy."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Eski programlar yeni bellek ayırıcıyla çökebilir. Sorun çıkarsa bu ayarı geri al.",
+        "en": "Older programs may crash with the newer allocator. Undo this setting if that happens."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+          "name": "DisablePageCombining",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "Segment Heap",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Quota System",
+          "name": "EnableCpuQuota",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\SCMConfig",
+          "name": "EnableSvchostMitigationPolicy",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_fast_shutdown",
+      "category": "performance",
+      "title": {
+        "tr": "Kapanışı ve oturum açmayı hızlandır",
+        "en": "Speed up shutdown and sign-in"
+      },
+      "description": {
+        "tr": "Oturum açma betikleri de beklenmez. Değişen değerler: WaitToKillServiceTimeout, TaskhostTimeout, ComServerShutdownDelayMs, DelayedDesktopSwitchTimeout, RunLogonScriptSync, RunStartupScriptSync.",
+        "en": "Sign-in scripts are not waited for either. Values changed: WaitToKillServiceTimeout, TaskhostTimeout, ComServerShutdownDelayMs, DelayedDesktopSwitchTimeout, RunLogonScriptSync, RunStartupScriptSync."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Kapanırken veri yazan bir servis yarıda kesilebilir ve son değişiklikleri kaybolabilir.",
+        "en": "A service that is still saving at shutdown can be cut off and lose its latest changes."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control",
+          "name": "WaitToKillServiceTimeout",
+          "data": { "type": "sz", "value": "2000" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "TaskhostTimeout",
+          "data": { "type": "dword", "value": 2000 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager",
+          "name": "ComServerShutdownDelayMs",
+          "data": { "type": "dword", "value": 1000 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "DelayedDesktopSwitchTimeout",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "RunLogonScriptSync",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "RunStartupScriptSync",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_system_misc",
+      "category": "performance",
+      "title": {
+        "tr": "Küçük sistem ayarlarını uygula",
+        "en": "Apply small system settings"
+      },
+      "description": {
+        "tr": "Microsoft bu değerleri belgelemez, kazancı ölçülmedi. Değişen değerler: BackgroundLoadKnownDlls, BootExecuteNoPnpSync, ParallelFiringTimeoutEnabled, AudioHealthMonitorLimit, CopyFileBufferedSynchronousIo, TokenLeakDetectDelaySecs.",
+        "en": "Microsoft does not document these values and the gain was not measured. Values changed: BackgroundLoadKnownDlls, BootExecuteNoPnpSync, ParallelFiringTimeoutEnabled, AudioHealthMonitorLimit, CopyFileBufferedSynchronousIo, TokenLeakDetectDelaySecs."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "BackgroundLoadKnownDlls",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "BootExecuteNoPnpSync",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\EventSystem",
+          "name": "ParallelFiringTimeoutEnabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+          "name": "AudioHealthMonitorLimit",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "CopyFileBufferedSynchronousIo",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+          "name": "TokenLeakDetectDelaySecs",
+          "data": { "type": "dword", "value": 30 }
+        }
+      ]
+    },
+    {
+      "id": "xos_maintenance_off",
+      "category": "performance",
+      "title": {
+        "tr": "Otomatik bakımı kapat",
+        "en": "Turn off automatic maintenance"
+      },
+      "description": {
+        "tr": "Disk iyileştirme (TRIM) ve sistem denetimleri de bu bakımın parçasıdır. Değişen değerler: MaintenanceDisabled, WakeUp.",
+        "en": "Drive optimization (TRIM) and system checks are part of this maintenance. Values changed: MaintenanceDisabled, WakeUp."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "SSD'nin TRIM işlemi kendiliğinden yapılmayabilir. Arada bir 'Sürücüleri iyileştir' aracını elle çalıştır.",
+        "en": "TRIM for your SSD may not run on its own. Run 'Optimize Drives' by hand from time to time."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance",
+          "name": "MaintenanceDisabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+          "name": "WakeUp",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_dns_failed_cache",
+      "category": "network",
+      "title": {
+        "tr": "Başarısız site aramasını çabuk unut",
+        "en": "Forget failed site lookups sooner"
+      },
+      "description": {
+        "tr": "Oyun gecikmesini değiştirmez. Değişen değerler: MaxNegativeCacheTtl.",
+        "en": "Does not change game latency. Values changed: MaxNegativeCacheTtl."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+          "name": "MaxNegativeCacheTtl",
+          "data": { "type": "dword", "value": 5 }
+        }
+      ]
+    },
+    {
+      "id": "xos_explorer_network_off",
+      "category": "network",
+      "title": {
+        "tr": "Gezgin'in ağı taramasını kapat",
+        "en": "Stop Explorer from scanning the network"
+      },
+      "description": {
+        "tr": "Ağ klasöründeki değişiklikler kendiliğinden görünmeyebilir; F5 ile yenile. Değişen değerler: NoNetCrawling, NoRemoteChangeNotify, NoRemoteRecursiveEvents, DisableThumbsDBOnNetworkFolders, SkipNetworkShieldCheck.",
+        "en": "Changes in network folders may not show up on their own; press F5. Values changed: NoNetCrawling, NoRemoteChangeNotify, NoRemoteRecursiveEvents, DisableThumbsDBOnNetworkFolders, SkipNetworkShieldCheck."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoNetCrawling",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoRemoteChangeNotify",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoRemoteRecursiveEvents",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableThumbsDBOnNetworkFolders",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "NoNetCrawling",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoNetCrawling",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoRemoteChangeNotify",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoRemoteRecursiveEvents",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableThumbsDBOnNetworkFolders",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "SkipNetworkShieldCheck",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_delivery_optimization_extra",
+      "category": "network",
+      "title": {
+        "tr": "Güncelleme paylaşımını Ayarlar'da da kapat",
+        "en": "Turn off update sharing in Settings too"
+      },
+      "description": {
+        "tr": "Politikayla kapatan ayrı ayarı tamamlar. Değişen değerler: DODownloadMode, SystemSettingsDownloadMode.",
+        "en": "Completes the separate setting that does this by policy. Values changed: DODownloadMode, SystemSettingsDownloadMode."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+          "name": "DODownloadMode",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization",
+          "name": "SystemSettingsDownloadMode",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_miracast_off",
+      "category": "gpu",
+      "title": {
+        "tr": "Kablosuz ekran yansıtmayı kapat",
+        "en": "Turn off wireless display"
+      },
+      "description": {
+        "tr": "Kablolu ekranlar etkilenmez. Değişen değerler: MiracastForceDisable.",
+        "en": "Wired screens are not affected. Values changed: MiracastForceDisable."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "MiracastForceDisable",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_tdr_delay",
+      "category": "gpu",
+      "title": {
+        "tr": "Ekran kartı bekleme süresini uzat",
+        "en": "Give the graphics card more time"
+      },
+      "description": {
+        "tr": "Ağır işlerde 'sürücü yanıt vermedi' hatasını azaltabilir. Değişen değerler: TdrDelay.",
+        "en": "Can reduce 'driver stopped responding' errors under heavy load. Values changed: TdrDelay."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Ekran kartı gerçekten takılırsa görüntü 12 saniye donar. Microsoft bu değeri yalnız sürücü denemesi için önerir.",
+        "en": "If the graphics card really hangs, the picture freezes for 12 seconds. Microsoft recommends this value only for driver testing."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "TdrDelay",
+          "data": { "type": "dword", "value": 12 }
+        }
+      ]
+    },
+    {
+      "id": "xos_warp_residency",
+      "category": "gpu",
+      "title": {
+        "tr": "Yazılımsal çizim bellek desteğini aç",
+        "en": "Turn on software renderer memory support"
+      },
+      "description": {
+        "tr": "Oyunlarda fark beklenmez. Değişen değerler: WarpSupportsResourceResidency.",
+        "en": "Do not expect a difference in games. Values changed: WarpSupportsResourceResidency."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "WarpSupportsResourceResidency",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_game_bar_block",
+      "category": "game",
+      "title": {
+        "tr": "Game Bar'ı tümüyle engelle",
+        "en": "Block Game Bar completely"
+      },
+      "description": {
+        "tr": "Game Bar'ın yedi programının açılması engellenir. Bazı Xbox uygulaması özellikleri de çalışmaz. Değişen değerler: ShowStartupPanel, UseNexusForGameBarEnabled, AudioCaptureEnabled, CursorCaptureEnabled, GameDVR_Enabled, AllowGameDVR, Debugger.",
+        "en": "Seven Game Bar programs are blocked from starting. Some Xbox app features stop too. Values changed: ShowStartupPanel, UseNexusForGameBarEnabled, AudioCaptureEnabled, CursorCaptureEnabled, GameDVR_Enabled, AllowGameDVR, Debugger."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "ShowStartupPanel",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "UseNexusForGameBarEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AudioCaptureEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "CursorCaptureEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "GameDVR_Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\GameBarPresenceWriter.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\bcastdvr.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\GamePanel.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\GameBar.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\GameBarFTServer.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\GameBarFT.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\XboxGameBarWidgets.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        }
+      ]
+    },
+    {
+      "id": "xos_touch_keyboard_off",
+      "category": "input",
+      "title": {
+        "tr": "Dokunmatik klavye önerilerini kapat",
+        "en": "Turn off touch keyboard suggestions"
+      },
+      "description": {
+        "tr": "Normal klavyen etkilenmez. Dokunmatik ekran kullanıyorsan açma. Değişen değerler: IsInputAppPreloadEnabled, BluebirdDTWMultiplier, DisablePersonalizationGTKM, DynamicAutocorrectionAllowed, INLINEPREDICTIONMINPREDICTIONLENGTH, INLINEPREDICTIONMINPREFIXLENGTH, ClosestInteractiveBoundsUpdateIntervalInMilliseconds, SearchHeightInDIPS, SearchWidthInDIPS, AUTOCORRECTIONTRIGGERS ve 6 değer daha.",
+        "en": "Your normal keyboard is not affected. Do not use it on a touch screen. Values changed: IsInputAppPreloadEnabled, BluebirdDTWMultiplier, DisablePersonalizationGTKM, DynamicAutocorrectionAllowed, INLINEPREDICTIONMINPREDICTIONLENGTH, INLINEPREDICTIONMINPREFIXLENGTH, ClosestInteractiveBoundsUpdateIntervalInMilliseconds, SearchHeightInDIPS, SearchWidthInDIPS, AUTOCORRECTIONTRIGGERS and 6 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input",
+          "name": "IsInputAppPreloadEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "BluebirdDTWMultiplier",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "DisablePersonalizationGTKM",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "DynamicAutocorrectionAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "INLINEPREDICTIONMINPREDICTIONLENGTH",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "INLINEPREDICTIONMINPREFIXLENGTH",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\ControllerProcessor\\CursorMagnetism",
+          "name": "ClosestInteractiveBoundsUpdateIntervalInMilliseconds",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\ControllerProcessor\\CursorMagnetism",
+          "name": "SearchHeightInDIPS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\ControllerProcessor\\CursorMagnetism",
+          "name": "SearchWidthInDIPS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1",
+          "name": "BluebirdDTWMultiplier",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1",
+          "name": "DynamicAutocorrectionAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "AUTOCORRECTIONTRIGGERS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "AUTOCORRECTSUPPRESSPREVCHARS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "BluebirdDTWMultiplier",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "DynamicAutocorrectionAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "PERIODSHORTCUTCHARS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "PERIODSHORTCUTDELAY",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409",
+          "name": "PERIODSHORTCUTDELAYCANDSELECTION",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "AUTOCORRECTIONTRIGGERS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "AUTOCORRECTSUPPRESSPREVCHARS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "BluebirdDTWMultiplier",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "COMMONEMOJIPRETERMINATORS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "COMMONEMOJITERMINATORS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "DynamicAutocorrectionAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "PERIODSHORTCUTCHARS",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "PERIODSHORTCUTDELAY",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings\\proc_1\\loc_0409\\im_1",
+          "name": "PERIODSHORTCUTDELAYCANDSELECTION",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Input",
+          "name": "IsInputAppPreloadEnabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_print_screen_plain",
+      "category": "input",
+      "title": {
+        "tr": "PrtScn tuşunu eski hâline getir",
+        "en": "Restore the classic PrtScn key"
+      },
+      "description": {
+        "tr": "Win+Shift+S çalışmaya devam eder. Değişen değerler: PrintScreenKeyForSnippingEnabled.",
+        "en": "Win+Shift+S keeps working. Values changed: PrintScreenKeyForSnippingEnabled."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Control Panel\\Keyboard",
+          "name": "PrintScreenKeyForSnippingEnabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_access_shortcuts_off",
+      "category": "input",
+      "title": {
+        "tr": "Ekran Okuyucu ve karşıtlık kısayollarını kapat",
+        "en": "Turn off Narrator and contrast shortcuts"
+      },
+      "description": {
+        "tr": "Bu özellikleri kullanıyorsan açma. Değişen değerler: WinEnterLaunchEnabled, Flags.",
+        "en": "Do not use this if you rely on these features. Values changed: WinEnterLaunchEnabled, Flags."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Narrator\\NoRoam",
+          "name": "WinEnterLaunchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Control Panel\\Accessibility\\HighContrast",
+          "name": "Flags",
+          "data": { "type": "sz", "value": "4194" }
+        }
+      ]
+    },
+    {
+      "id": "xos_low_disk_warning_off",
+      "category": "storage",
+      "title": {
+        "tr": "Az yer kaldı uyarısını kapat",
+        "en": "Turn off the low disk space warning"
+      },
+      "description": {
+        "tr": "Dolu alanı bu programın taramasında görebilirsin. Değişen değerler: NoLowDiskSpaceChecks.",
+        "en": "You can see used space in this program's scan. Values changed: NoLowDiskSpaceChecks."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoLowDiskSpaceChecks",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_storage_sense_off",
+      "category": "storage",
+      "title": {
+        "tr": "Otomatik disk temizliğini kapat",
+        "en": "Turn off automatic disk cleanup"
+      },
+      "description": {
+        "tr": "Disk sağlığı modeli güncellemeleri de kapanır. Değişen değerler: AllowAutomaticAppArchiving, AllowStorageSenseGlobal, AllowDiskHealthModelUpdates.",
+        "en": "Disk health model updates are turned off too. Values changed: AllowAutomaticAppArchiving, AllowStorageSenseGlobal, AllowDiskHealthModelUpdates."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows\\Appx",
+          "name": "AllowAutomaticAppArchiving",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\StorageSense",
+          "name": "AllowStorageSenseGlobal",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\StorageHealth",
+          "name": "AllowDiskHealthModelUpdates",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_index_limits",
+      "category": "storage",
+      "title": {
+        "tr": "Arama dizinini sınırla",
+        "en": "Limit the search index"
+      },
+      "description": {
+        "tr": "Outlook araması yavaşlar. Diskte 2 GB'tan az yer kalınca dizin durur. Değişen değerler: PreventIndexingLowDiskSpaceMB, DisableBackoff, DisableRemovableDriveIndexing, PreventIndexOnBattery, PreventIndexingOutlook.",
+        "en": "Outlook search gets slower. Indexing stops when less than 2 GB is free. Values changed: PreventIndexingLowDiskSpaceMB, DisableBackoff, DisableRemovableDriveIndexing, PreventIndexOnBattery, PreventIndexingOutlook."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "PreventIndexingLowDiskSpaceMB",
+          "data": { "type": "dword", "value": 2048 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableBackoff",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableRemovableDriveIndexing",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "PreventIndexOnBattery",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "PreventIndexingOutlook",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_debug_logs_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Hata ayıklama kayıtlarını kapat",
+        "en": "Turn off debug logs"
+      },
+      "description": {
+        "tr": "Bir sorunu incelerken bu kayıtlar gerekebilir, o zaman geri al. Değişen değerler: SleepStudyDisabled, DisableTelemetry, EnablePerformanceCounters, CallStackTracingEnabled, CallStackTracingNoisy, AdapterLoggingEnabled, EnableAt, PolicyDebugLevel, GDIEnableReferenceStackTraces, USERExtraInstrumentations ve 8 değer daha.",
+        "en": "These logs can help when investigating a problem; undo it then. Values changed: SleepStudyDisabled, DisableTelemetry, EnablePerformanceCounters, CallStackTracingEnabled, CallStackTracingNoisy, AdapterLoggingEnabled, EnableAt, PolicyDebugLevel, GDIEnableReferenceStackTraces, USERExtraInstrumentations and 8 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "SleepStudyDisabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\KeyGuard",
+          "name": "DisableTelemetry",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Cryptography\\CatalogDB",
+          "name": "EnablePerformanceCounters",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows Media Foundation\\Platform",
+          "name": "CallStackTracingEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows Media Foundation\\Platform",
+          "name": "CallStackTracingNoisy",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Configuration",
+          "name": "AdapterLoggingEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Configuration",
+          "name": "EnableAt",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SecEdit",
+          "name": "PolicyDebugLevel",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "GDIEnableReferenceStackTraces",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "USERExtraInstrumentations",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "USERPostMortemLogging",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\Win32kWPP\\Parameters",
+          "name": "VerboseOn",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+          "name": "NoDebugThread",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+          "name": "RsopLogging",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\UIPI",
+          "name": "EnableMessageSQM",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Lsa\\Audit",
+          "name": "EtwDirect",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Wdf",
+          "name": "WdfGlobalLogsDisabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Wdf",
+          "name": "WdfGlobalSleepStudyDisabled",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_powershell_logs_off",
+      "category": "privacy",
+      "title": {
+        "tr": "PowerShell kayıtlarını kapat",
+        "en": "Turn off PowerShell logs"
+      },
+      "description": {
+        "tr": "Ev bilgisayarlarında zaten kapalıdır. Değişen değerler: EnableModuleLogging, EnableScriptBlockLogging, EnableProtectedEventLogging.",
+        "en": "Already off on home PCs. Values changed: EnableModuleLogging, EnableScriptBlockLogging, EnableProtectedEventLogging."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ModuleLogging",
+          "name": "EnableModuleLogging",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging",
+          "name": "EnableScriptBlockLogging",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\EventLog\\ProtectedEventLogging",
+          "name": "EnableProtectedEventLogging",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_start_tracking_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Başlat menüsünün izlemesini kapat",
+        "en": "Stop Start menu tracking"
+      },
+      "description": {
+        "tr": "Son belgeler menüsü ve yeni uygulama bildirimi de kapanır. Değişen değerler: Start_NotifyNewApps, Start_TrackCachedFileUpdaterContract, Start_TrackConnectedSearchHistory, Start_TrackEnabled, Start_TrackOpenPickerContract, Start_TrackSavePickerContract, Start_TrackSearchContract, Start_TrackShareContractMFU, NoRecentDocsMenu, DisableGraphRecentItems.",
+        "en": "The recent documents menu and new app notices are turned off too. Values changed: Start_NotifyNewApps, Start_TrackCachedFileUpdaterContract, Start_TrackConnectedSearchHistory, Start_TrackEnabled, Start_TrackOpenPickerContract, Start_TrackSavePickerContract, Start_TrackSearchContract, Start_TrackShareContractMFU, NoRecentDocsMenu, DisableGraphRecentItems."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_NotifyNewApps",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackCachedFileUpdaterContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackConnectedSearchHistory",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackOpenPickerContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackSavePickerContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackSearchContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackShareContractMFU",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackCachedFileUpdaterContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackConnectedSearchHistory",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackOpenPickerContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackSavePickerContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackSearchContract",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackShareContractMFU",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoRecentDocsMenu",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableGraphRecentItems",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_clipboard_cloud_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Panonun buluta gitmesini kapat",
+        "en": "Keep the clipboard off the cloud"
+      },
+      "description": {
+        "tr": "Bu bilgisayardaki Win+V geçmişi çalışmaya devam eder. Değişen değerler: AllowClipboardHistory, CloudClipboardAutomaticUpload, CloudClipRDPOverride, AllowCrossDeviceClipboard.",
+        "en": "Win+V history on this PC keeps working. Values changed: AllowClipboardHistory, CloudClipboardAutomaticUpload, CloudClipRDPOverride, AllowCrossDeviceClipboard."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "AllowClipboardHistory",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Clipboard",
+          "name": "CloudClipboardAutomaticUpload",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Clipboard",
+          "name": "CloudClipRDPOverride",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "AllowCrossDeviceClipboard",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_typing_data_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Yazma ve el yazısı verisini kapat",
+        "en": "Turn off typing and handwriting data"
+      },
+      "description": {
+        "tr": "Klavye önerileri sana uyum sağlamaz. Değişen değerler: Insights, UserStatsEnabled, RestrictImplicitInkCollection, AllowInputPersonalization, PreventHandwritingErrorReports, PreventHandwritingDataSharing, Enabled, AllowLinguisticDataCollection.",
+        "en": "Keyboard suggestions do not adapt to you. Values changed: Insights, UserStatsEnabled, RestrictImplicitInkCollection, AllowInputPersonalization, PreventHandwritingErrorReports, PreventHandwritingDataSharing, Enabled, AllowLinguisticDataCollection."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "Insights",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Input\\Settings",
+          "name": "UserStatsEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitInkCollection",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\InputPersonalization",
+          "name": "AllowInputPersonalization",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+          "name": "PreventHandwritingErrorReports",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\TabletPC",
+          "name": "PreventHandwritingDataSharing",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\TextInput",
+          "name": "AllowLinguisticDataCollection",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_cloud_notifications_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Buluttan gelen bildirimleri kapat",
+        "en": "Turn off cloud notifications"
+      },
+      "description": {
+        "tr": "Posta ve mesaj uygulamaları yalnız açıkken haber verir. Değişen değerler: InitializePlatformOnStartup, HourlyTelemetyThreshold, NoCloudApplicationNotification.",
+        "en": "Mail and chat apps notify you only while open. Values changed: InitializePlatformOnStartup, HourlyTelemetyThreshold, NoCloudApplicationNotification."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Mesaj, takvim ve doğrulama bildirimleri gelmeyebilir.",
+        "en": "Message, calendar and sign-in approval notifications may not arrive."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "InitializePlatformOnStartup",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "HourlyTelemetyThreshold",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "NoCloudApplicationNotification",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_tips_ads_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Windows tanıtımlarını kökten kapat",
+        "en": "Turn off Windows promotions fully"
+      },
+      "description": {
+        "tr": "Windows Öne Çıkanlar resimleri de durur; kendi kilit ekranı resmini seçebilirsin. Değişen değerler: DisableSoftLanding, DisableWindowsSpotlightFeatures, DisableCloudOptimizedContent, DisableWindowsConsumerFeatures, SubscribedContent-338387Enabled, ContentDeliveryAllowed, DisableTailoredExperiencesWithDiagnosticData, AllowOnlineTips, PreInstalledAppsEverEnabled, FeatureManagementEnabled ve 4 değer daha.",
+        "en": "Windows Spotlight pictures stop too; you can pick your own lock screen picture. Values changed: DisableSoftLanding, DisableWindowsSpotlightFeatures, DisableCloudOptimizedContent, DisableWindowsConsumerFeatures, SubscribedContent-338387Enabled, ContentDeliveryAllowed, DisableTailoredExperiencesWithDiagnosticData, AllowOnlineTips, PreInstalledAppsEverEnabled, FeatureManagementEnabled and 4 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableSoftLanding",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsSpotlightFeatures",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338387Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "ContentDeliveryAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableTailoredExperiencesWithDiagnosticData",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "AllowOnlineTips",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEverEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "FeatureManagementEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "RotatingLockScreenOverlayEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-310093Enabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353698Enabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_diagnostic_data_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Tanılama verisini politikayla kapat",
+        "en": "Turn off diagnostic data by policy"
+      },
+      "description": {
+        "tr": "Windows Home bir kısım temel veriyi yine de gönderir. DeviceCensus aracı da engellenir. Değişen değerler: AllowDesktopAnalyticsProcessing, MicrosoftEdgeDataOptIn, AllowWUfBCloudProcessing, AllowUpdateComplianceProcessing, AllowCommercialDataPipeline, DisableOneSettingsDownloads, DoNotShowFeedbackNotifications, LimitDumpCollection, LimitDiagnosticLogCollection, DisableDiagnosticDataViewer ve 9 değer daha.",
+        "en": "Windows Home still sends some basic data. The DeviceCensus tool is blocked too. Values changed: AllowDesktopAnalyticsProcessing, MicrosoftEdgeDataOptIn, AllowWUfBCloudProcessing, AllowUpdateComplianceProcessing, AllowCommercialDataPipeline, DisableOneSettingsDownloads, DoNotShowFeedbackNotifications, LimitDumpCollection, LimitDiagnosticLogCollection, DisableDiagnosticDataViewer and 9 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowDesktopAnalyticsProcessing",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "MicrosoftEdgeDataOptIn",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowWUfBCloudProcessing",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowUpdateComplianceProcessing",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowCommercialDataPipeline",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "DisableOneSettingsDownloads",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "DoNotShowFeedbackNotifications",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "LimitDumpCollection",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "LimitDiagnosticLogCollection",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "DisableDiagnosticDataViewer",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\EventTranscriptKey",
+          "name": "EnableEventTranscript",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "name": "AllowTelemetry",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "name": "DoNotShowFeedbackNotifications",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Software Protection Platform",
+          "name": "NoGenTicket",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\MdmCommon\\SettingValues",
+          "name": "LocationSyncEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "name": "MaxTelemetryAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\SQMClient\\Windows",
+          "name": "CEIPEnable",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\SQMClient",
+          "name": "UploadDisableFlag",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "DisallowRun",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\DeviceCensus.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SYSTEMROOT%\\System32\\taskkill.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\DisallowRun",
+          "name": "1",
+          "data": { "type": "sz", "value": "DeviceCensus.exe" }
+        }
+      ]
+    },
+    {
+      "id": "xos_error_reports_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Hata raporlarının kalanını kapat",
+        "en": "Turn off the rest of error reporting"
+      },
+      "description": {
+        "tr": "Bulunamayan sürücüler de Microsoft'a bildirilmez. Değişen değerler: DisableSendGenericDriverNotFoundToWER, DisableSendRequestAdditionalSoftwareToWER, Disabled, DontSendAdditionalData, LoggingDisabled, DefaultConsent, DefaultOverrideBehavior, DisableArchive, DisableWerUpload.",
+        "en": "Missing drivers are not reported to Microsoft either. Values changed: DisableSendGenericDriverNotFoundToWER, DisableSendRequestAdditionalSoftwareToWER, Disabled, DontSendAdditionalData, LoggingDisabled, DefaultConsent, DefaultOverrideBehavior, DisableArchive, DisableWerUpload."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceInstall\\Settings",
+          "name": "DisableSendGenericDriverNotFoundToWER",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceInstall\\Settings",
+          "name": "DisableSendRequestAdditionalSoftwareToWER",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "Disabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "DontSendAdditionalData",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "LoggingDisabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+          "name": "DefaultConsent",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+          "name": "DefaultOverrideBehavior",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "LoggingDisabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "DisableArchive",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "DisableWerUpload",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_app_compat_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Program uyumluluk izlemesini kapat",
+        "en": "Turn off app compatibility tracking"
+      },
+      "description": {
+        "tr": "Zamanlanmış sorun giderme de kapanır. Eski bir oyunu uyumluluk modunda yine elle açabilirsin. Değişen değerler: ScenarioExecutionEnabled, DisableInventory, DisablePCA, DisableUAR.",
+        "en": "Scheduled troubleshooting is turned off too. You can still set compatibility mode by hand for an old game. Values changed: ScenarioExecutionEnabled, DisableInventory, DisablePCA, DisableUAR."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WDI\\{9c5a40da-b965-4fc3-8781-88dd50a6299d}",
+          "name": "ScenarioExecutionEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "name": "DisableInventory",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "name": "DisablePCA",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "name": "DisableUAR",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_ai_policies_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Windows yapay zekâsını politikayla kapat",
+        "en": "Turn off Windows AI by policy"
+      },
+      "description": {
+        "tr": "Uygulamaların Windows'taki yapay zekâ modellerini kullanması da engellenir. Değişen değerler: TurnOffWindowsCopilot, IsUserEligible, AutoOpenCopilotLargeScreens, Microsoft.Copilot_8wekyb3d8bbwe!App, DisableClickToDo, DisableSettingsAgent, LetAppsAccessSystemAIModels, DisableAIDataAnalysis, AllowRecallEnablement.",
+        "en": "Apps are also blocked from using the AI models in Windows. Values changed: TurnOffWindowsCopilot, IsUserEligible, AutoOpenCopilotLargeScreens, Microsoft.Copilot_8wekyb3d8bbwe!App, DisableClickToDo, DisableSettingsAgent, LetAppsAccessSystemAIModels, DisableAIDataAnalysis, AllowRecallEnablement."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\Shell\\Copilot\\BingChat",
+          "name": "IsUserEligible",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings",
+          "name": "AutoOpenCopilotLargeScreens",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\ShowJumpView",
+          "name": "Microsoft.Copilot_8wekyb3d8bbwe!App",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableClickToDo",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableSettingsAgent",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+          "name": "LetAppsAccessSystemAIModels",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "AllowRecallEnablement",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_edge_ai_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Edge'in yapay zekâsını kapat",
+        "en": "Turn off AI in Edge"
+      },
+      "description": {
+        "tr": "Edge ayarlarında 'kuruluşunuz tarafından yönetiliyor' yazar. Değişen değerler: HubsSidebarEnabled, CopilotPageContext, EdgeHistoryAISearchEnabled, ComposeInlineEnabled, GenAILocalFoundationalModelSettings.",
+        "en": "Edge settings show 'managed by your organization'. Values changed: HubsSidebarEnabled, CopilotPageContext, EdgeHistoryAISearchEnabled, ComposeInlineEnabled, GenAILocalFoundationalModelSettings."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HubsSidebarEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "CopilotPageContext",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeHistoryAISearchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ComposeInlineEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "GenAILocalFoundationalModelSettings",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_bing_installers_block",
+      "category": "privacy",
+      "title": {
+        "tr": "Bing ve Copilot kurucularını engelle",
+        "en": "Block Bing and Copilot installers"
+      },
+      "description": {
+        "tr": "Dört kurucu programın açılması engellenir. Değişen değerler: Debugger.",
+        "en": "Four installer programs are blocked from starting. Values changed: Debugger."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\BingChatInstaller.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\BGAUpsell.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\BCILauncher.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\FeatureLoader.exe",
+          "name": "Debugger",
+          "data": { "type": "sz", "value": "%SystemRoot%\\System32\\systray.exe" }
+        }
+      ]
+    },
+    {
+      "id": "xos_maps_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Harita güncellemelerini kapat",
+        "en": "Turn off map updates"
+      },
+      "description": {
+        "tr": "İnternetteki haritalar etkilenmez. Değişen değerler: AllowUntriggeredNetworkTrafficOnSettingsPage, AutoDownloadAndUpdateMapData, AutoUpdateEnabled.",
+        "en": "Online maps are not affected. Values changed: AllowUntriggeredNetworkTrafficOnSettingsPage, AutoDownloadAndUpdateMapData, AutoUpdateEnabled."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Maps",
+          "name": "AllowUntriggeredNetworkTrafficOnSettingsPage",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Maps",
+          "name": "AutoDownloadAndUpdateMapData",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\Maps",
+          "name": "AutoUpdateEnabled",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_find_my_device_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Cihazımı Bul'u kapat",
+        "en": "Turn off Find My Device"
+      },
+      "description": {
+        "tr": "Evde duran masaüstü bilgisayarda kaybın olmaz. Değişen değerler: AllowFindMyDevice.",
+        "en": "You lose nothing on a desktop that stays at home. Values changed: AllowFindMyDevice."
+      },
+      "risk": "caution",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "caution_note": {
+        "tr": "Dizüstün çalınır ya da kaybolursa yerini bulamazsın.",
+        "en": "If your laptop is lost or stolen, you cannot locate it."
+      },
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\FindMyDevice",
+          "name": "AllowFindMyDevice",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_sync_policies_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Ayar eşitlemesini politikayla kapat",
+        "en": "Turn off settings sync by policy"
+      },
+      "description": {
+        "tr": "Tarayıcının kendi eşitlemesi ayrıdır. Değişen değerler: DisableSettingSync, DisableSettingSyncUserOverride, DisableSyncOnPaidNetwork, SyncPolicy, DisableApplicationSettingSync, DisableApplicationSettingSyncUserOverride, DisableAppSyncSettingSync, DisableAppSyncSettingSyncUserOverride, DisableDesktopThemeSettingSync, DisableDesktopThemeSettingSyncUserOverride ve 11 değer daha.",
+        "en": "Your browser's own sync is separate. Values changed: DisableSettingSync, DisableSettingSyncUserOverride, DisableSyncOnPaidNetwork, SyncPolicy, DisableApplicationSettingSync, DisableApplicationSettingSyncUserOverride, DisableAppSyncSettingSync, DisableAppSyncSettingSyncUserOverride, DisableDesktopThemeSettingSync, DisableDesktopThemeSettingSyncUserOverride and 11 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableSyncOnPaidNetwork",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "SyncPolicy",
+          "data": { "type": "dword", "value": 5 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableApplicationSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableApplicationSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableAppSyncSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableAppSyncSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableDesktopThemeSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableDesktopThemeSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableStartLayoutSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableStartLayoutSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableWebBrowserSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableWebBrowserSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableWindowsSettingSync",
+          "data": { "type": "dword", "value": 2 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableWindowsSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Experience",
+          "name": "AllowSyncMySettings",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableCredentialsSettingSync",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisableCredentialsSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisablePersonalizationSettingSync",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+          "name": "DisablePersonalizationSettingSyncUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_search_cloud_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Aramada Cortana, Bing ve bulutu kapat",
+        "en": "Turn off Cortana, Bing and cloud search"
+      },
+      "description": {
+        "tr": "Sesle uyandırma ve konuşma modeli indirme de kapanır. Değişen değerler: HistoryViewEnabled, DeviceHistoryEnabled, VoiceActivationOn, VoiceShortcut, VoiceActivationEnableAboveLockscreen, ModelDownloadAllowed, CortanaConsent, CanCortanaBeEnabled, CortanaEnabled, DisableSearchBoxSuggestions ve 15 değer daha.",
+        "en": "Voice activation and speech model downloads are turned off too. Values changed: HistoryViewEnabled, DeviceHistoryEnabled, VoiceActivationOn, VoiceShortcut, VoiceActivationEnableAboveLockscreen, ModelDownloadAllowed, CortanaConsent, CanCortanaBeEnabled, CortanaEnabled, DisableSearchBoxSuggestions and 15 more."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "HistoryViewEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "DeviceHistoryEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Speech_OneCore\\Preferences",
+          "name": "VoiceActivationOn",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "VoiceShortcut",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Speech_OneCore\\Preferences",
+          "name": "VoiceActivationEnableAboveLockscreen",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Speech_OneCore\\Preferences",
+          "name": "ModelDownloadAllowed",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CortanaConsent",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CanCortanaBeEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CortanaEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "DisableSearchBoxSuggestions",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "BingSearchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsDynamicSearchBoxEnabled",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsMSACloudSearchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsAADCloudSearchEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "Software\\Microsoft\\Speech_OneCore\\Preferences",
+          "name": "VoiceActivationDefaultOn",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowCortanaAboveLock",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowCortana",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowCloudSearch",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowSearchToUseLocation",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OOBE",
+          "name": "DisableVoice",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Experience\\AllowCortana",
+          "name": "value",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CortanaEnabled",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CortanaInAmbientMode",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "EnableDynamicContentInWSB",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "ConnectedSearchUseWeb",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Speech",
+          "name": "AllowSpeechModelUpdate",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "xos_outlook_install_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Yeni Outlook'un kendiliğinden kurulmasını engelle",
+        "en": "Stop the new Outlook from installing itself"
+      },
+      "description": {
+        "tr": "Kurulu Outlook silinmez. Değişen değerler: BlockedOobeUpdaters.",
+        "en": "An installed Outlook is not removed. Values changed: BlockedOobeUpdaters."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "none",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\Orchestrator\\UScheduler_Oobe",
+          "name": "BlockedOobeUpdaters",
+          "data": { "type": "sz", "value": "[\"MS_Outlook\"]" }
+        }
+      ]
+    },
+    {
+      "id": "xos_background_apps_user",
+      "category": "privacy",
+      "title": {
+        "tr": "Arka plan uygulamalarını hesabında kapat",
+        "en": "Turn off background apps for your account"
+      },
+      "description": {
+        "tr": "Yalnız kendi hesabını etkiler. Değişen değerler: GlobalUserOverride.",
+        "en": "Affects only your account. Values changed: GlobalUserOverride."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "recommended",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+          "name": "GlobalUserOverride",
+          "data": { "type": "dword", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "xos_cross_device_resume_off",
+      "category": "privacy",
+      "title": {
+        "tr": "Telefondan devam etmeyi kapat",
+        "en": "Turn off resume from phone"
+      },
+      "description": {
+        "tr": "Windows'un ilgili özellik anahtarı da kapatılır (1387020943). Değişen değerler: value, 1387020943, EnabledState, EnabledStateOptions, Variant, VariantPayload, VariantPayloadKind.",
+        "en": "The related Windows feature switch is turned off too (1387020943). Values changed: value, 1387020943, EnabledState, EnabledStateOptions, Variant, VariantPayload, VariantPayloadKind."
+      },
+      "risk": "safe",
+      "in_one_click": true,
+      "new": true,
+      "reboot": "required",
+      "one_way": false,
+      "min_build": 19044,
+      "ops": [
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SOFTWARE\\Microsoft\\PolicyManager\\default\\Connectivity\\DisableCrossDeviceResume",
+          "name": "value",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Policies\\Microsoft\\FeatureManagement\\Overrides",
+          "name": "1387020943",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1387020943",
+          "name": "EnabledState",
+          "data": { "type": "dword", "value": 1 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1387020943",
+          "name": "EnabledStateOptions",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1387020943",
+          "name": "Variant",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1387020943",
+          "name": "VariantPayload",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hklm",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\FeatureManagement\\Overrides\\8\\1387020943",
+          "name": "VariantPayloadKind",
+          "data": { "type": "dword", "value": 0 }
+        },
+        {
+          "op": "reg_set",
+          "hive": "hkcu",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CrossDeviceResume\\Configuration",
+          "name": "IsResumeAllowed",
+          "data": { "type": "dword", "value": 0 }
+        }
+      ]
+    }
+  ]
+}

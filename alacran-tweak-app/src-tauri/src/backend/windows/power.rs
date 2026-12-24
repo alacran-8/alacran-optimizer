@@ -2,9 +2,9 @@
 //! and written to an explicit scheme; GUIDs are lower-case, no braces.
 
 use ::windows::core::GUID;
-use ::windows::Win32::Foundation::{LocalFree, ERROR_SUCCESS, HLOCAL, WIN32_ERROR};
+use ::windows::Win32::Foundation::{LocalFree, ERROR_FILE_NOT_FOUND, ERROR_MORE_DATA, ERROR_SUCCESS, HLOCAL, WIN32_ERROR};
 use ::windows::Win32::System::Power::{
-    PowerDuplicateScheme, PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex,
+    PowerDeleteScheme, PowerDuplicateScheme, PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerReadFriendlyName,
     PowerSetActiveScheme, PowerWriteACValueIndex, PowerWriteDCValueIndex,
 };
 use anyhow::{anyhow, bail};
@@ -158,6 +158,38 @@ pub fn duplicate_scheme(source: &str) -> Result<String> {
             &format!("cannot duplicate power scheme {source}"),
         )?;
         Ok(format_guid(&take_guid(p)?))
+    }
+}
+
+/// `PowerEnumerate` leaves hidden plans out on some PCs (Ultimate Performance
+/// copies among them), so the name is what tells whether a plan exists.
+pub fn scheme_name(guid: &str) -> Result<Option<String>> {
+    let g = parse_guid(guid)?;
+    let what = format!("cannot read the name of power scheme {guid}");
+    let read = |buf: Option<*mut u8>, size: &mut u32| unsafe {
+        PowerReadFriendlyName(None, Some(&g), None, None, buf, size)
+    };
+    let mut size = 0u32;
+    let code = read(None, &mut size);
+    if code == ERROR_FILE_NOT_FOUND {
+        return Ok(None);
+    }
+    if code != ERROR_MORE_DATA {
+        check(code.0, &what)?;
+    }
+    let mut buf = vec![0u16; (size as usize).div_ceil(2)];
+    check(read(Some(buf.as_mut_ptr().cast()), &mut size).0, &what)?;
+    let len = buf.iter().position(|&u| u == 0).unwrap_or(buf.len());
+    Ok(Some(String::from_utf16_lossy(&buf[..len])))
+}
+
+pub fn delete_scheme(guid: &str) -> Result<()> {
+    let g = parse_guid(guid)?;
+    unsafe {
+        check(
+            PowerDeleteScheme(None, &g).0,
+            &format!("cannot delete power scheme {guid}"),
+        )
     }
 }
 

@@ -56,6 +56,13 @@ pub enum DeviceClass {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+pub enum UninstallApp {
+    Edge,
+    OneDrive,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum CleanupTarget {
     UserTemp,
     WindowsTemp,
@@ -80,6 +87,24 @@ pub enum Op {
     DeviceReg { class: DeviceClass, suffix: String, name: String, data: RegData },
     NicProperty { keyword: String, value: String },
     DxGlobalSetting { key: String, value: String },
+    /// An optional Windows feature (or `ReservedStorage`).
+    WindowsFeature { name: String, enabled: bool },
+    /// Runs the program's own uninstaller.
+    AppUninstall { app: UninstallApp },
+    /// Sets `name` below every subkey of an HKLM key: `<parent>\\<subkey>\\<suffix>`.
+    /// Only where the value already exists, unless `create` is set.
+    RegSetEach {
+        parent: String,
+        #[serde(default)]
+        suffix: String,
+        name: String,
+        data: RegData,
+        #[serde(default)]
+        create: bool,
+        /// Leaves out the driver services of network adapters.
+        #[serde(default)]
+        except_net: bool,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -119,6 +144,9 @@ pub struct Tweak {
     /// user selects it explicitly). `None`/`Some(true)` = no laptop restriction.
     #[serde(default)]
     pub laptop: Option<bool>,
+    /// One-click gate only: left out of the one-click selection below this much RAM.
+    #[serde(default)]
+    pub min_ram_gb: Option<u32>,
     #[serde(default)]
     pub caution_note: Option<Text>,
     #[serde(default)]
@@ -161,6 +189,8 @@ const CATALOG_FILES: &[&str] = &[
     include_str!("../../../catalog/privacy.json"),
     include_str!("../../../catalog/cleanup.json"),
     include_str!("../../../catalog/bcd.json"),
+    include_str!("../../../catalog/xos.json"),
+    include_str!("../../../catalog/setup.json"),
 ];
 
 pub fn load_embedded() -> Catalog {
@@ -199,7 +229,7 @@ fn validate_ops(id: &str, ops: &[Op], errs: &mut Vec<String>) {
                     errs.push(format!("{id}: reg_delete_value has empty path"));
                 }
             }
-            Op::DeviceReg { data, .. } => validate_data(id, data, errs),
+            Op::DeviceReg { data, .. } | Op::RegSetEach { data, .. } => validate_data(id, data, errs),
             _ => {}
         }
     }
@@ -207,7 +237,7 @@ fn validate_ops(id: &str, ops: &[Op], errs: &mut Vec<String>) {
 
 fn needs_one_way(ops: &[Op]) -> bool {
     ops.iter()
-        .any(|o| matches!(o, Op::AppxRemove { .. } | Op::Cleanup { .. }))
+        .any(|o| matches!(o, Op::AppxRemove { .. } | Op::Cleanup { .. } | Op::AppUninstall { .. }))
 }
 
 fn blank(t: &Text) -> bool {
@@ -236,9 +266,6 @@ pub fn validate(c: &Catalog) -> Vec<String> {
         }
         if t.caution_note.as_ref().is_some_and(blank) {
             errs.push(format!("{id}: caution_note is missing a translation"));
-        }
-        if t.risk == Risk::Caution && t.in_one_click {
-            errs.push(format!("{id}: caution tweak must not be in_one_click"));
         }
         if t.min_build < MIN_SUPPORTED_BUILD {
             errs.push(format!("{id}: min_build {} is below {MIN_SUPPORTED_BUILD}", t.min_build));

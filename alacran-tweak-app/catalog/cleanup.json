@@ -8,8 +8,8 @@
         "en": "Clean user temporary files"
       },
       "description": {
-        "tr": "Programların kendi geçici klasörüne (%TEMP%) bıraktığı dosyaları siler ve disk alanı açar. Kullanımda olan dosyalar atlanır. Silinen dosyalar geri alınamaz.",
-        "en": "Deletes the files programs left in your temporary folder (%TEMP%) and frees disk space. Files in use are skipped. Deleted files cannot be restored."
+        "tr": "Programların kendi geçici klasörüne (%TEMP%) bıraktığı dosyaları siler ve disk alanı açar. Son 24 saatte değişen dosya ve klasörlere dokunmaz; süren bir kurulum bozulmaz. Kullanımda olan dosyalar atlanır. Silinen dosyalar geri alınamaz.",
+        "en": "Deletes the files programs left in your temporary folder (%TEMP%) and frees disk space. Files and folders changed in the last 24 hours are kept, so a running install is not broken. Files in use are skipped. Deleted files cannot be restored."
       },
       "risk": "safe",
       "in_one_click": true,
@@ -27,8 +27,8 @@
         "en": "Clean Windows temporary files"
       },
       "description": {
-        "tr": "Windows ve servislerin C:\\Windows\\Temp klasörüne bıraktığı geçici dosyaları siler ve disk alanı açar. Kullanımda olan dosyalar atlanır. Silinen dosyalar geri alınamaz.",
-        "en": "Deletes the temporary files Windows and its services left in C:\\Windows\\Temp and frees disk space. Files in use are skipped. Deleted files cannot be restored."
+        "tr": "Windows ve servislerin C:\\Windows\\Temp klasörüne bıraktığı geçici dosyaları siler ve disk alanı açar. Son 24 saatte değişen dosya ve klasörlere dokunmaz. Kullanımda olan dosyalar atlanır. Silinen dosyalar geri alınamaz.",
+        "en": "Deletes the temporary files Windows and its services left in C:\\Windows\\Temp and frees disk space. Files and folders changed in the last 24 hours are kept. Files in use are skipped. Deleted files cannot be restored."
       },
       "risk": "safe",
       "in_one_click": true,

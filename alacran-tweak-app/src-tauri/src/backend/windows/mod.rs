@@ -5,7 +5,10 @@
 //! with fixture strings. The setters are never exercised on a development host
 //! (see the project constraints); they run inside the test VM only.
 
-use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData};
+use std::sync::{Mutex, PoisonError};
+use std::time::{Duration, Instant};
+
+use crate::catalog::{CleanupTarget, DeviceClass, Hive, RegData, UninstallApp};
 
 use super::{Result, SystemBackend};
 
@@ -13,11 +16,13 @@ pub mod appx;
 pub mod bcd;
 pub mod cleanup;
 pub mod devices;
+pub mod features;
 pub mod power;
 pub mod registry;
 pub mod services;
 pub mod session;
 pub mod tasks;
+pub mod uninstall;
 
 /// Error text used whenever an HKCU operation has no interactive user hive.
 pub const NO_USER_SESSION: &str = "kullanıcı oturumu bulunamadı";
@@ -67,12 +72,15 @@ impl Drop for ComGuard {
 /// owner.
 pub struct WinBackend {
     sid: String,
+    /// Listing the apps is slow and one catalog read asks about dozens of them.
+    apps: Mutex<Option<(Instant, Vec<String>)>>,
 }
 
 impl WinBackend {
     pub fn new() -> Self {
         Self {
             sid: session::interactive_sid().unwrap_or_default(),
+            apps: Mutex::new(None),
         }
     }
 }
@@ -94,6 +102,10 @@ impl SystemBackend for WinBackend {
 
     fn reg_key_exists(&self, h: Hive, path: &str) -> Result<bool> {
         registry::key_exists(h, &self.sid, path)
+    }
+
+    fn reg_subkeys(&self, h: Hive, path: &str) -> Result<Vec<String>> {
+        registry::subkeys(h, &self.sid, path)
     }
 
     fn reg_set(&mut self, h: Hive, path: &str, name: &str, data: &RegData) -> Result<()> {
@@ -147,6 +159,14 @@ impl SystemBackend for WinBackend {
         power::set_active_scheme(guid)
     }
 
+    fn scheme_name(&self, guid: &str) -> Result<Option<String>> {
+        power::scheme_name(guid)
+    }
+
+    fn delete_scheme(&mut self, guid: &str) -> Result<()> {
+        power::delete_scheme(guid)
+    }
+
     fn duplicate_scheme(&mut self, source: &str) -> Result<String> {
         power::duplicate_scheme(source)
     }
@@ -163,8 +183,37 @@ impl SystemBackend for WinBackend {
         bcd::delete(name)
     }
 
+    fn appx_installed(&self) -> Result<Vec<String>> {
+        let mut apps = self.apps.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some((at, list)) = &*apps {
+            if at.elapsed() < Duration::from_secs(3) {
+                return Ok(list.clone());
+            }
+        }
+        let list = appx::installed(&self.sid)?;
+        *apps = Some((Instant::now(), list.clone()));
+        Ok(list)
+    }
+
     fn appx_remove(&mut self, pattern: &str) -> Result<u32> {
+        *self.apps.lock().unwrap_or_else(PoisonError::into_inner) = None;
         appx::remove(pattern, &self.sid)
+    }
+
+    fn app_installed(&self, app: UninstallApp) -> Result<bool> {
+        Ok(uninstall::installed(app))
+    }
+
+    fn app_uninstall(&mut self, app: UninstallApp) -> Result<()> {
+        uninstall::run(app, &self.sid)
+    }
+
+    fn feature_get(&self, name: &str) -> Result<Option<bool>> {
+        features::get(name)
+    }
+
+    fn feature_set(&mut self, name: &str, enabled: bool) -> Result<()> {
+        features::set(name, enabled)
     }
 
     fn cleanup(&mut self, t: CleanupTarget) -> Result<u64> {
