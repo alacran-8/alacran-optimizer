@@ -48,7 +48,8 @@ const PAINT: Record<Theme, Paint> = {
   },
 };
 
-const KEY = "theme";
+// Not "theme": older versions saved lava there, and this way everyone starts once in gold.
+const KEY = "theme2";
 const listeners = new Set<() => void>();
 let theme: Theme = "gold";
 
