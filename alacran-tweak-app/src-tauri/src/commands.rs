@@ -38,7 +38,7 @@ const RESTORE_POINT_NAME: &str = "Alacran Optimizer";
 pub const ALLOWED_LINKS: &[&str] = &[
     "https://kick.com/alacranfps",
     "https://www.youtube.com/@alacrann",
-    "https://www.alacrantweak.com",
+    "https://alacranoptimizer.tech",
     "https://github.com/alacran-8/alacran-optimizer",
     "https://github.com/alacran-8/alacran-optimizer/releases",
     "mailto:zorseker.3322@gmail.com",
@@ -1065,9 +1065,9 @@ mod tests {
     fn open_link_rejects_unknown_url() {
         for bad in [
             "https://evil.example.com",
-            "http://www.alacrantweak.com",
-            "https://www.alacrantweak.com.evil.com",
-            "https://www.alacrantweak.com/",
+            "http://alacranoptimizer.tech",
+            "https://alacranoptimizer.tech.evil.com",
+            "https://alacranoptimizer.tech/",
             "file:///C:/Windows/System32/cmd.exe",
             "mailto:other@example.com",
             "https://kick.com/alacranfps/",

@@ -9,6 +9,7 @@
     "search": "Search",
     "theme": "Color theme",
     "themes": {
+      "gold": "Gold",
       "lava": "Lava red",
       "ice": "Ice blue",
       "violet": "Violet",

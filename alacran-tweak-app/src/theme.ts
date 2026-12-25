@@ -1,13 +1,13 @@
-// The four colour themes. CSS colours are in app.css under [data-theme];
+// The five colour themes. CSS colours are in app.css under [data-theme];
 // the numbers here are for the two painted pictures: backdrop and water.
-export const THEMES = ["lava", "ice", "violet", "black"] as const;
+export const THEMES = ["gold", "black", "lava", "ice", "violet"] as const;
 export type Theme = (typeof THEMES)[number];
 
 interface Paint {
   /** Same colour as --base. */
   base: number[];
-  /** Backdrop ramp, cold to hot. */
-  heat: number[][];
+  /** Backdrop ramp, cold to hot; null paints the website's gold silk. */
+  heat: number[][] | null;
   /** [surface, near the top, bottom, light]; null keeps the score colours. */
   water: number[] | null;
   /** Light the tank's metal and glass mirror: [floor, sides]. */
@@ -15,11 +15,17 @@ interface Paint {
 }
 
 const PAINT: Record<Theme, Paint> = {
+  gold: {
+    base: [13, 11, 12],
+    heat: null,
+    water: null,
+    room: [0.5, 0.36, 0.1, 1, 0.84, 0.52],
+  },
   lava: {
     base: [13, 8, 7],
-    heat: [[11, 6, 6], [74, 12, 11], [178, 38, 20], [246, 128, 38], [255, 224, 150]],
+    heat: [[11, 5, 6], [74, 6, 10], [176, 14, 20], [234, 38, 36], [255, 132, 112]],
     water: null,
-    room: [0.75, 0.24, 0.08, 1, 0.6, 0.35],
+    room: [0.72, 0.06, 0.06, 1, 0.4, 0.35],
   },
   ice: {
     base: [7, 11, 15],
@@ -35,15 +41,16 @@ const PAINT: Record<Theme, Paint> = {
   },
   black: {
     base: [10, 10, 11],
-    heat: [[8, 8, 9], [26, 26, 28], [66, 66, 70], [138, 138, 144], [235, 235, 238]],
-    water: [0.95, 0.96, 1, 0.42, 0.44, 0.48, 0.1, 0.1, 0.12, 0.85, 0.87, 0.92],
+    // Flat on purpose: no pattern behind the plain black theme.
+    heat: Array(5).fill([10, 10, 11]),
+    water: null,
     room: [0.3, 0.3, 0.32, 0.7, 0.7, 0.74],
   },
 };
 
 const KEY = "theme";
 const listeners = new Set<() => void>();
-let theme: Theme = "lava";
+let theme: Theme = "gold";
 
 export const getTheme = (): Theme => theme;
 export const themePaint = (): Paint => PAINT[theme];
@@ -60,7 +67,7 @@ export function initTheme(): void {
   } catch {
     // Blocked storage: the default theme.
   }
-  theme = THEMES.find((x) => x === saved) ?? "lava";
+  theme = THEMES.find((x) => x === saved) ?? "gold";
   document.documentElement.dataset.theme = theme;
 }
 

@@ -130,7 +130,7 @@ Antivirüs araçları, sistem ayarlarını değiştiren ve henüz imzalanmamış
 Uygulama tamamen ücretsiz. Bilgisayarına özel, birebir ileri seviye optimizasyon istersen:
 
 <p>
-<a href="https://www.alacrantweak.com"><img src="https://img.shields.io/badge/Web-alacrantweak.com-880202?style=flat-square"></a>
+<a href="https://alacranoptimizer.tech"><img src="https://img.shields.io/badge/Web-alacranoptimizer.tech-880202?style=flat-square"></a>
 <a href="https://www.youtube.com/@alacrann"><img src="https://img.shields.io/badge/YouTube-@alacrann-c4302b?style=flat-square&logo=youtube&logoColor=white"></a>
 <a href="https://kick.com/alacranfps"><img src="https://img.shields.io/badge/Kick-alacranfps-53fc18?style=flat-square&logo=kick&logoColor=black"></a>
 <img src="https://img.shields.io/badge/Discord-alacran__-5865f2?style=flat-square&logo=discord&logoColor=white">

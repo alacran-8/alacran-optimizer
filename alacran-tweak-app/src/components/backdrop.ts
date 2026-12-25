@@ -29,6 +29,30 @@ function fold(x: number, y: number): number {
   return Math.sin(p) + 0.22 * Math.sin(p * 2.3 + b * 3);
 }
 
+/** The website's gold silk (assets/bg.js there), standing still, as light to add. */
+function silk(x: number, y: number, w: number, h: number, out: number[]): void {
+  const size = Math.max(h, w * 0.6) / 2.3;
+  const u = (x - w / 2) / size;
+  const v = (y - h / 2) / size;
+  let px = 0.86 * u - 0.5 * v + 3.1;
+  let py = 0.5 * u + 0.86 * v + 1.7;
+  for (let i = 1; i < 5; i++) {
+    px += (0.62 / i) * Math.sin(i * 1.25 * py + 0.96 + i * 1.7);
+    py += (0.56 / i) * Math.cos(i * 1.1 * px - 0.78 + i * 2.6);
+  }
+  const turn = (px * 2.3 + py * 1.5) / (Math.PI * 2);
+  const at = turn - Math.floor(turn);
+  const ease = (k: number) => k * k * (3 - 2 * k);
+  // One face of the fold brightens softly, the other ends in shadow.
+  const lit = (ease(Math.min(1, at / 0.76)) * ease(Math.min(1, (1 - at) / 0.18))) ** 1.7;
+  const glint = Math.exp(-(((at - 0.79) * 34) ** 2)) * 0.24;
+  const far = 255 * (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(py * 1.3 - px * 0.5 + 1)));
+  const body = lit * 0.46;
+  out[0] = ((0.5 + 0.5 * lit) * body + glint) * far;
+  out[1] = ((0.3 + 0.48 * lit) * body + 0.88 * glint) * far;
+  out[2] = ((0.04 + 0.22 * lit) * body + 0.5 * glint) * far;
+}
+
 /** Width of the glass edge around the window, in CSS px (--rim in app.css). */
 const RIM = 9;
 const CORNER = 22;
@@ -58,6 +82,7 @@ function paint(canvas: HTMLCanvasElement): void {
   const span = ww * 0.4226 + wh * 0.9063;
   const img = ctx.createImageData(w, h);
   const px = img.data;
+  const gold = [0, 0, 0];
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const cx = x * 2 + 1;
@@ -74,6 +99,18 @@ function paint(canvas: HTMLCanvasElement): void {
         const sy = y + Math.round(Math.sign(wh / 2 - cy) * (qy > -CORNER ? pull : 0));
         j = Math.max(0, Math.min(h - 1, sy)) * row + Math.max(0, Math.min(w - 1, sx));
       }
+      const i = (y * w + x) * 4;
+      // Full heat behind the menu and hero, calm behind the lists.
+      const along = ((cx - ww / 2) * 0.4226 + (cy - wh / 2) * 0.9063) / span + 0.5;
+      const calm = rim ? 1 : 1 - 0.74 * Math.max(0, Math.min(1, (along - 0.34) / 0.44));
+      px[i + 3] = 255;
+      if (!ramp) {
+        // The menu's small text sits on the brightest fold.
+        const menu = 0.45 + 0.55 * Math.max(0, Math.min(1, (cx - 190) / 90));
+        silk((j % row) * 2, Math.floor(j / row) * 2, ww, wh, gold);
+        for (let c = 0; c < 3; c++) px[i + c] = base[c] + gold[c] * calm * (rim ? 1.3 : menu);
+        continue;
+      }
       const gx = (field[j] - field[j + 1]) * 20;
       const gy = (field[j] - field[j + row]) * 20;
       // Lit from the upper left, like the highlights on the panels and orbs.
@@ -84,14 +121,9 @@ function paint(canvas: HTMLCanvasElement): void {
       const heat = Math.min(3.999, (lit ** 2.4 * 1.25 + gloss * 2.3) * (rim ? 1.25 : live) + (rim ? 0.35 : 0));
       const k = Math.floor(heat);
       const f = heat - k;
-      const i = (y * w + x) * 4;
-      // Full heat behind the menu and hero, calm behind the lists.
-      const along = ((cx - ww / 2) * 0.4226 + (cy - wh / 2) * 0.9063) / span + 0.5;
-      const calm = rim ? 1 : 1 - 0.74 * Math.max(0, Math.min(1, (along - 0.34) / 0.44));
       for (let c = 0; c < 3; c++) {
         px[i + c] = base[c] + (ramp[k][c] * (1 - f) + ramp[k + 1][c] * f - base[c]) * calm;
       }
-      px[i + 3] = 255;
     }
   }
   ctx.putImageData(img, 0, 0);

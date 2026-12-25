@@ -11,7 +11,7 @@ const DISCORD = "alacran_";
 const KICK = "https://kick.com/alacranfps";
 const YOUTUBE = "https://www.youtube.com/@alacrann";
 const EMAIL = "zorseker.3322@gmail.com";
-const SITE = "https://www.alacrantweak.com";
+const SITE = "https://alacranoptimizer.tech";
 
 async function copyText(text: string): Promise<void> {
   try {
@@ -80,7 +80,7 @@ export async function renderContact(el: HTMLElement): Promise<void> {
       channel("ch-discord", "discord", t("contact.discord"), DISCORD, copy),
       channel("ch-youtube", "youtube", t("contact.youtube"), "@alacrann", openBtn(YOUTUBE)),
       channel("ch-mail", "mail", t("contact.email"), EMAIL, openBtn(`mailto:${EMAIL}`)),
-      channel("ch-site", "globe", t("contact.site"), "alacrantweak.com", openBtn(SITE)),
+      channel("ch-site", "globe", t("contact.site"), "alacranoptimizer.tech", openBtn(SITE)),
     ),
   );
 }

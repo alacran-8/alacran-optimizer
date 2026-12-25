@@ -4,7 +4,7 @@ import { getTheme, setTheme, THEMES } from "../theme";
 import { openSearch } from "./search";
 import { getLang, setLang, t } from "../i18n";
 
-const SWATCH = { lava: "#d2401c", ice: "#3fa4dc", violet: "#8a4fd8", black: "#1b1b1d" };
+const SWATCH = { gold: "#d9a52e", lava: "#d81f26", ice: "#3fa4dc", violet: "#8a4fd8", black: "#1b1b1d" };
 
 const inTauri = () => "__TAURI_INTERNALS__" in window;
 

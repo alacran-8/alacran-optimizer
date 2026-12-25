@@ -3,7 +3,7 @@
   color-scheme: dark;
   /* Channels, so one theme colour serves every opacity. */
   --tint: 255 236 222; /* light on glass, lines */
-  --hot: 255 178 108; /* light from below */
+  --hot: 255 120 108; /* light from below */
   --ink: 10 6 5;
   --panel: 26 18 15;
   --lift: 52 37 31;
@@ -16,16 +16,16 @@
   --line-strong: rgb(var(--tint) / 0.24);
 
   /* Filled bars, top to bottom. */
-  --flow-1: #ffc27a;
-  --flow-2: #e8701c;
-  --flow-3: #a83a0c;
+  --flow-1: #ff9a8c;
+  --flow-2: #e0262a;
+  --flow-3: #860d14;
 
   --txt: #f5efec;
   --mut: #b9aba4;
   --dim: #a89a93;
 
-  --gold: #f0bc38;
-  --gold-hi: #f6ca54;
+  --gold: #f5ecea;
+  --gold-hi: #ffffff;
   --gold-ink: #140d0a;
   --gold-soft: rgb(from var(--gold) r g b / 0.14);
 
@@ -50,6 +50,25 @@
   /* Glass edge of the window; both are 0 while it fills the screen. */
   --rim: 0px;
   --corner: 0px;
+}
+
+/* Same colours as alacranoptimizer.tech: white controls, gold only in the light. */
+[data-theme="gold"] {
+  --tint: 255 247 236;
+  --hot: 255 206 110;
+  --ink: 9 8 8;
+  --panel: 21 19 18;
+  --lift: 45 41 37;
+  --base: #0d0b0c;
+  --txt: #f6f4f2;
+  --mut: #b8b4b0;
+  --dim: #a29d98;
+  --gold: #f1efeb;
+  --gold-hi: #ffffff;
+  --gold-ink: #0d0b0c;
+  --flow-1: #ffe6a0;
+  --flow-2: #d9a52e;
+  --flow-3: #7d5a12;
 }
 
 [data-theme="ice"] {
