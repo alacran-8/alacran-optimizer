@@ -48,7 +48,7 @@ float box(vec3 p, vec3 b, float r) {
 // Laptop: keyboard half. Desktop: neck and foot.
 float stand(vec3 p) {
   if (laptop > 0.5) return box(p - vec3(0, -1.03, 0.94), vec3(1.5, 0.055, 0.92), 0.05);
-  return min(box(p - vec3(0, -1.2, -0.16), vec3(0.17, 0.36, 0.05), 0.04),
+  return min(box(p - vec3(0, -1.2, -0.12), vec3(0.17, 0.36, 0.05), 0.04),
              box(p - vec3(0, -1.53, 0.0), vec3(0.66, 0.035, 0.4), 0.03));
 }
 float shell(vec3 p) { return box(p, CASE, 0.13); }
@@ -115,12 +115,6 @@ void main() {
   float px = focal * 2.0 / res.y;
   vec3 o = vec3(0.0, 0.0, ${CAMERA.toFixed(2)}), d = normalize(vec3(uv * focal, -1.0));
   mat2 rx = rot(pitch), ry = rot(yaw);
-  // A monitor turns on its stand, so the stand and the desk keep still. A laptop turns as a whole.
-  vec3 fo = o, fd = d;
-  mat2 fx = laptop > 0.5 ? rx : rot(${pitchOf(false).toFixed(2)}), fy = laptop > 0.5 ? ry : rot(0.0);
-  fo.yz = fx * fo.yz; fd.yz = fx * fd.yz;
-  fo.xz = fy * fo.xz; fd.xz = fy * fd.xz;
-  fo.y += look;
   o.yz = rx * o.yz; d.yz = rx * d.yz;
   o.xz = ry * o.xz; d.xz = ry * d.xz;
   o.y += look;
@@ -130,9 +124,9 @@ void main() {
 
   // Desk: contact shadow and the light the tank throws on it
   float floorY = laptop > 0.5 ? -1.1 : -1.57;
-  float tf = (floorY - fo.y) / fd.y;
+  float tf = (floorY - o.y) / d.y;
   if (tf > 0.0) {
-    vec3 g = fo + fd * tf - vec3(0, 0, laptop > 0.5 ? 0.9 : 0.1);
+    vec3 g = o + d * tf - vec3(0, 0, laptop > 0.5 ? 0.9 : 0.1);
     float near = exp(-dot(g.xz * vec2(0.62, 0.85), g.xz * vec2(0.62, 0.85)) * 0.9);
     float fade = smoothstep(1.0, 0.72, abs(uv.y)) * smoothstep(res.x / res.y, res.x / res.y - 0.3, abs(uv.x));
     acc = vec4(spill * near * 0.4 * lit, near * 0.55) * fade;
@@ -140,7 +134,7 @@ void main() {
 
   float ts = 3.5, near = 1e3, at = 0.0;
   for (int i = 0; i < 44; i++) {
-    float h = stand(fo + fd * ts);
+    float h = stand(o + d * ts);
     if (h / ts < near) { near = h / ts; at = ts; }
     if (h < 0.0015 || ts > 9.5) break;
     ts += h;
@@ -148,9 +142,9 @@ void main() {
   float cs = 1.0 - smoothstep(0.0, px, near - 0.0004);
   vec4 standCol = vec4(0.0);
   if (cs > 0.0) {
-    vec3 p = fo + fd * at, n = standNormal(p);
-    vec3 r = reflect(fd, n);
-    vec3 c = vec3(0.05, 0.043, 0.042) + room(r) * (0.1 + 0.5 * pow(1.0 - max(0.0, dot(-fd, n)), 4.0));
+    vec3 p = o + d * at, n = standNormal(p);
+    vec3 r = reflect(d, n);
+    vec3 c = vec3(0.05, 0.043, 0.042) + room(r) * (0.1 + 0.5 * pow(1.0 - max(0.0, dot(-d, n)), 4.0));
     if (laptop > 0.5) {
       float z = p.z - 0.02;
       if (n.y > 0.9) {
