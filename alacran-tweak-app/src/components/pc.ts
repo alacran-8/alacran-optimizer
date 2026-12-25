@@ -205,7 +205,9 @@ function follow(dt: number): void {
     toNod += Math.max(-0.18, Math.min(0.18, Math.atan(y / away) * 0.3));
   }
   const ease = 1 - Math.exp(-dt * 6);
-  yaw += (toYaw - yaw) * ease;
+  const turn = (toYaw - yaw) * ease;
+  yaw += turn;
+  tilt = Math.max(-0.35, Math.min(0.35, tilt + turn * 0.6)); // the liquid stays behind while the screen turns, then swings back
   nod += (toNod - nod) * ease;
   turning = Math.abs(toYaw - yaw) + Math.abs(toNod - nod) > 0.004;
 }
