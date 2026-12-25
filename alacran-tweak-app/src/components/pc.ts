@@ -201,10 +201,10 @@ function follow(dt: number): void {
     const away = Math.max(1, box.width * 0.6);
     const x = pointer[0] - box.left - box.width / 2;
     const y = pointer[1] - box.top - box.height * screenMiddle(laptop);
-    toYaw = -Math.max(-0.8, Math.min(0.8, Math.atan(x / away)));
-    toNod += Math.max(-0.3, Math.min(0.3, Math.atan(y / away) * 0.5));
+    toYaw = -Math.max(-0.5, Math.min(0.5, Math.atan(x / away) * 0.6));
+    toNod += Math.max(-0.18, Math.min(0.18, Math.atan(y / away) * 0.3));
   }
-  const ease = 1 - Math.exp(-dt * 14);
+  const ease = 1 - Math.exp(-dt * 6);
   yaw += (toYaw - yaw) * ease;
   nod += (toNod - nod) * ease;
   turning = Math.abs(toYaw - yaw) + Math.abs(toNod - nod) > 0.004;
