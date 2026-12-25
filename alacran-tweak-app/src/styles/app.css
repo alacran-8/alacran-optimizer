@@ -303,7 +303,7 @@ body {
 .titlebar .logo {
   width: 20px;
   height: 20px;
-  background: url("../../src-tauri/icons/64x64.png") center / contain no-repeat;
+  background: url("../../src-tauri/icons/32x32.png") center / contain no-repeat;
   flex: none;
 }
 
