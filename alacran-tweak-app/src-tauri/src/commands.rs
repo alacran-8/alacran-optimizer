@@ -32,15 +32,15 @@ use crate::tray;
 
 pub use crate::store::RESTORE_FREQUENCY_ID;
 const SYSTEM_DRIVE: &str = "C:";
-const RESTORE_POINT_NAME: &str = "Alacran Tweak Tool";
+const RESTORE_POINT_NAME: &str = "Alacran Optimizer";
 
 /// Exact-match allowlist for `open_link`.
 pub const ALLOWED_LINKS: &[&str] = &[
     "https://kick.com/alacranfps",
     "https://www.youtube.com/@alacrann",
     "https://www.alacrantweak.com",
-    "https://github.com/alacran-8/alacran-tweaking-tool",
-    "https://github.com/alacran-8/alacran-tweaking-tool/releases",
+    "https://github.com/alacran-8/alacran-optimizer",
+    "https://github.com/alacran-8/alacran-optimizer/releases",
     "mailto:zorseker.3322@gmail.com",
     "https://developer.microsoft.com/microsoft-edge/webview2/",
     "https://dilsadseker.dev",
@@ -1106,7 +1106,7 @@ mod tests {
         assert_eq!(freq(&st), None);
         assert_eq!(
             calls.lock().unwrap().log,
-            ["protection_enabled", "create_restore_point Alacran Tweak Tool"]
+            ["protection_enabled", "create_restore_point Alacran Optimizer"]
         );
         // second apply: no new restore point
         st.apply_tweaks(&sel(), true, &mut |_| {}).unwrap();
@@ -1142,7 +1142,7 @@ mod tests {
         assert_eq!(rep.applied, 1);
         assert_eq!(
             calls.lock().unwrap().log,
-            ["protection_enabled", "create_restore_point Alacran Tweak Tool"]
+            ["protection_enabled", "create_restore_point Alacran Optimizer"]
         );
         let _ = std::fs::remove_dir_all(root);
     }

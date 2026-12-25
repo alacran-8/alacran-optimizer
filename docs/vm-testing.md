@@ -9,7 +9,7 @@ VirtualBox, manage the VM, copy files and build. Never run `vm_gate.exe`
 
 - `alacran-tweak-app/src-tauri/src/bin/vm_gate.rs`: dev-only headless runner
   built on the real lib (`catalog`, `WinBackend`, `engine`, `store`,
-  `sysinfo`). Not shipped; `AlacranTweak.exe` is unchanged. Modes:
+  `sysinfo`). Not shipped; `AlacranOptimizer.exe` is unchanged. Modes:
   - `dump <out.json>`: every op of every tweak (all options), resolved per
     device / NIC / active power plan, read through the backend, written as a
     sorted map `target -> value`. One-way ops (appx, cleanup) have no state.
@@ -104,7 +104,7 @@ Per round (starting from snapshot `clean`):
 "$VB" snapshot $VM restore clean && "$VB" startvm $VM --type headless   # wait until up
 "$VB" guestcontrol $VM mkdir --username gate --password "$PW" 'C:\gate'
 "$VB" guestcontrol $VM copyto --username gate --password "$PW" \
-  'C:\at-target\release\vm_gate.exe' 'C:\at-target\release\AlacranTweak.exe' 'C:\gate\'
+  'C:\at-target\release\vm_gate.exe' 'C:\at-target\release\AlacranOptimizer.exe' 'C:\gate\'
 gate dump 'C:\gate\before.json'
 gate apply <oneclick|all-safe|ids:...>
 greboot
@@ -122,7 +122,7 @@ Rounds: `oneclick`; `all-safe`; caution round `ids:` with `perf_bcd_*`,
 `net_irq_affinity`, `cpu_process_mitigations_off`, `pow_hibernate_off`,
 `prv_background_apps_off`; a `revert-category` round. UI check (guestcontrol
 processes have no desktop, so use the console): Win+R, `keyboardputstring
-'C:\gate\AlacranTweak.exe --dry-run'`, Enter, then
+'C:\gate\AlacranOptimizer.exe --dry-run'`, Enter, then
 `"$VB" controlvm $VM screenshotpng <png>`.
 
 ## Results

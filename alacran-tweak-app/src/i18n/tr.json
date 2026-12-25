@@ -1,6 +1,6 @@
 {
   "titlebar": {
-    "title": "Alacran Tweak Tool",
+    "title": "Alacran Optimizer",
     "dryRun": "DENEME MODU",
     "dryRunHint": "Deneme modu: hiçbir ayar gerçekten uygulanmaz",
     "minimize": "Küçült",
@@ -177,7 +177,7 @@
     "gpuUnknown": "Bilinmiyor",
     "batteryWarning": "Test pilde yapıldı, sonuç prizdeki değerden düşük çıkmış olabilir.",
     "busyWarning": "Test başlarken işlemci yükü %30 üstündeydi, sonuç düşük çıkmış olabilir.",
-    "cardTitle": "Alacran Tweak Tool",
+    "cardTitle": "Alacran Optimizer",
     "cardCpu": "İşlemci",
     "cardGpu": "Ekran kartı",
     "cardRam": "Bellek",

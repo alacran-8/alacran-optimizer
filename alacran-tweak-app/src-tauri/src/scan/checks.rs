@@ -968,7 +968,7 @@ mod tests {
     #[test]
     fn descendant_pids_includes_self_and_children_only() {
         let procs = vec![
-            ProcEntry { pid: 100, parent_pid: 4, name: "AlacranTweak.exe".into() },
+            ProcEntry { pid: 100, parent_pid: 4, name: "AlacranOptimizer.exe".into() },
             ProcEntry { pid: 200, parent_pid: 100, name: "msedgewebview2.exe".into() },
             ProcEntry { pid: 201, parent_pid: 200, name: "msedgewebview2.exe".into() },
             ProcEntry { pid: 300, parent_pid: 4, name: "chrome.exe".into() },

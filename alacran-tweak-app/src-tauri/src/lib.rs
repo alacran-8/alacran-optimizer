@@ -53,7 +53,7 @@ fn ensure_webview2() {
         MessageBoxW(
             None,
             PCWSTR(text.as_ptr()),
-            w!("Alacran Tweak Tool"),
+            w!("Alacran Optimizer"),
             MB_YESNO | MB_ICONWARNING,
         )
     };
@@ -126,7 +126,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while running Alacran Tweak Tool")
+        .expect("error while running Alacran Optimizer")
         .run(|app, event| {
             match event {
                 tauri::RunEvent::Exit => {

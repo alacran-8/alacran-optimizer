@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Alacran Tweak Tool" width="100%">
+<img src="docs/assets/banner.svg" alt="Alacran Optimizer" width="100%">
 
 <br>
 
-[![İndir](https://img.shields.io/github/v/release/alacran-8/alacran-tweaking-tool?label=%C4%B0ndir&style=for-the-badge&color=880202)](https://github.com/alacran-8/alacran-tweaking-tool/releases/latest)
-[![İndirme](https://img.shields.io/github/downloads/alacran-8/alacran-tweaking-tool/total?label=%C4%B0ndirme&style=for-the-badge&color=b8860b)](https://github.com/alacran-8/alacran-tweaking-tool/releases)
+[![İndir](https://img.shields.io/github/v/release/alacran-8/alacran-optimizer?label=%C4%B0ndir&style=for-the-badge&color=880202)](https://github.com/alacran-8/alacran-optimizer/releases/latest)
+[![İndirme](https://img.shields.io/github/downloads/alacran-8/alacran-optimizer/total?label=%C4%B0ndirme&style=for-the-badge&color=b8860b)](https://github.com/alacran-8/alacran-optimizer/releases)
 [![Lisans](https://img.shields.io/badge/Lisans-MIT-2b2b2b?style=for-the-badge)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/alacran-8/alacran-tweaking-tool/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/alacran-8/alacran-tweaking-tool/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/alacran-8/alacran-optimizer/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/alacran-8/alacran-optimizer/actions/workflows/ci.yml)
 
 **Türkçe** · [English](#-english) · [Geliştiricinin portfolyosu](https://dilsadseker.dev)
 
@@ -16,10 +16,11 @@
 <br>
 
 Oyun ve sistem ayarlarını tek bir pencereden, **ne yaptığını görerek** ve **istediğin an geri alarak** değiştir.<br>
-Kurulum yok, gizli işlem yok — sadece tek bir `AlacranTweak.exe`.
+Kurulum yok, gizli işlem yok — sadece tek bir `AlacranOptimizer.exe`.<br>
+Eski adı Alacran Tweak Tool.
 
 <div align="center">
-<img src="docs/assets/screenshot.png" alt="Alacran Tweak Tool ana ekran" width="88%">
+<img src="docs/assets/screenshot.png" alt="Alacran Optimizer ana ekran" width="88%">
 </div>
 
 <br>
@@ -90,14 +91,14 @@ Oyun, Pil ve Sessiz profilleri tek tıkla. Oyun modu açıkken oyun başlayınca
 
 ## 🚀 Nasıl kullanılır?
 
-1. **[Releases](https://github.com/alacran-8/alacran-tweaking-tool/releases/latest)** sayfasından `AlacranTweak.exe`'yi indir.
+1. **[Releases](https://github.com/alacran-8/alacran-optimizer/releases/latest)** sayfasından `AlacranOptimizer.exe`'yi indir.
 2. Çift tıkla ve yönetici iznini onayla.
 3. **Bilgisayarı tara**'ya bas, sonuçlara bak.
 4. **Önerilen ayarları uygula**'ya bas ya da kategorilere girip istediğin ayarları seç.
 5. Bitince bilgisayarı yeniden başlat.
 
 > [!TIP]
-> Önce denemek mi istiyorsun? `AlacranTweak.exe --dry-run` ile aç: her şeyi gösterir ama **hiçbir şeyi değiştirmez**.
+> Önce denemek mi istiyorsun? `AlacranOptimizer.exe --dry-run` ile aç: her şeyi gösterir ama **hiçbir şeyi değiştirmez**.
 
 ## 🔒 Güvende misin?
 
@@ -112,7 +113,7 @@ Oyun, Pil ve Sessiz profilleri tek tıkla. Oyun modu açıkken oyun başlayınca
 > Dosya henüz dijital olarak imzalı değil. Windows SmartScreen uyarı verirse **Ek bilgi → Yine de çalıştır**.
 > İndirdiğin dosyayı doğrulamak için SHA-256 değeri her sürüm notunda yazıyor:
 > ```powershell
-> Get-FileHash .\AlacranTweak.exe -Algorithm SHA256
+> Get-FileHash .\AlacranOptimizer.exe -Algorithm SHA256
 > ```
 
 Antivirüs araçları, sistem ayarlarını değiştiren ve henüz imzalanmamış programlarda yanlış alarm verebilir. Şüphe duyarsan indirdiğin dosyayı [VirusTotal](https://www.virustotal.com/) ile kontrol et ve sürüm notundaki SHA-256 değeriyle karşılaştır.
@@ -143,7 +144,7 @@ Geliştirme ortamı, testler ve yeni tweak ekleme kuralları için [CONTRIBUTING
 <summary><b>📜 Eski sürüm (1.1, .bat)</b></summary>
 <br>
 
-Eski Batch sürümü [`legacy/`](legacy) klasöründe ve [Releases](https://github.com/alacran-8/alacran-tweaking-tool/releases) sayfasında duruyor.
+Eski Batch sürümü [`legacy/`](legacy) klasöründe ve [Releases](https://github.com/alacran-8/alacran-optimizer/releases) sayfasında duruyor.
 Hataları düzeltilmiş kopyası ve düzeltme notları: [`legacy/fixed/`](legacy/fixed).
 Yeni sürüme hangi ayarların neden alınmadığı: [`docs/dropped-tweaks.md`](docs/dropped-tweaks.md).
 
@@ -163,7 +164,7 @@ npx vitest run
 scripts\build.cmd
 ```
 
-Çıktı: `C:\at-target\release\AlacranTweak.exe`. Uygulama ve geri alma testleri sanal makinede yapılır: [`docs/vm-testing.md`](docs/vm-testing.md).
+Çıktı: `C:\at-target\release\AlacranOptimizer.exe`. Uygulama ve geri alma testleri sanal makinede yapılır: [`docs/vm-testing.md`](docs/vm-testing.md).
 
 </details>
 
@@ -186,7 +187,7 @@ A free, single-file tweak app for Windows 10 (21H2+) and Windows 11. Every chang
 - **Risky tweaks are separate** — marked **CAUTION**, with what you lose written below them before you apply.
 - **No installer, no downloads, no data collection.** Only the Internet test, when you start it, sends measurement packets to your modem, your DNS server, 1.1.1.1, 8.8.8.8 and 9.9.9.9. A system restore point is created before the first apply.
 
-**Use:** download `AlacranTweak.exe` from [Releases](https://github.com/alacran-8/alacran-tweaking-tool/releases/latest), run it, accept the admin prompt. `--dry-run` shows everything and changes nothing.
+**Use:** download `AlacranOptimizer.exe` from [Releases](https://github.com/alacran-8/alacran-optimizer/releases/latest), run it, accept the admin prompt. `--dry-run` shows everything and changes nothing.
 
 **Requirements:** Windows 10 21H2+ / 11 x64, admin rights, WebView2 Runtime, System Protection on for the system drive. The file is not code-signed yet; check the SHA-256 in the release notes.
 

@@ -84,7 +84,7 @@ fn add(app: &AppHandle, turkish: bool) -> tauri::Result<()> {
         ],
     )?;
     let mut icon = TrayIconBuilder::with_id(TRAY)
-        .tooltip("Alacran Tweak Tool")
+        .tooltip("Alacran Optimizer")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, e| match e.id.as_ref() {

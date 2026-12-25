@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $exe = "alacran-tweak-app/src-tauri/target/release/AlacranTweak.exe"
+          $exe = "alacran-tweak-app/src-tauri/target/release/AlacranOptimizer.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
           "SHA-256: ``$hash``" | Out-File notes.md -Encoding utf8
-          gh release create "${{ github.ref_name }}" $exe --draft --title "Alacran Tweak Tool ${{ github.ref_name }}" --notes-file notes.md
+          gh release create "${{ github.ref_name }}" $exe --draft --title "Alacran Optimizer ${{ github.ref_name }}" --notes-file notes.md

@@ -1,6 +1,6 @@
 {
   "titlebar": {
-    "title": "Alacran Tweak Tool",
+    "title": "Alacran Optimizer",
     "dryRun": "DRY RUN",
     "dryRunHint": "Dry-run mode: no setting is actually applied",
     "minimize": "Minimize",
@@ -177,7 +177,7 @@
     "gpuUnknown": "Unknown",
     "batteryWarning": "The test ran on battery power, so results may be lower than plugged in.",
     "busyWarning": "CPU load was above 30% when the test started, so results may be lower.",
-    "cardTitle": "Alacran Tweak Tool",
+    "cardTitle": "Alacran Optimizer",
     "cardCpu": "Processor",
     "cardGpu": "Graphics",
     "cardRam": "Memory",
