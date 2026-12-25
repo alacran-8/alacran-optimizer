@@ -38,7 +38,8 @@ let speed = 0;
 let stir = 0;
 let yaw = YAW;
 let nod = 0;
-let aim: [number, number] = [0, 0];
+let pointer: [number, number] | null = null;
+let turning = false;
 
 let raf = 0;
 let last = 0;
@@ -159,7 +160,7 @@ function tick(now: number): void {
     return;
   }
   raf = requestAnimationFrame(tick);
-  if (last && now - last < 30) return;
+  if (last && now - last < (turning ? 12 : 30)) return; // smoother while it follows the pointer
   const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 30;
   // A GPU that cannot keep up gets fewer pixels instead of a stutter.
   slow = last && now - last > 55 ? slow + 1 : Math.max(0, slow - 0.25);
@@ -184,10 +185,27 @@ function tick(now: number): void {
   stir += (push - stir) * (1 - Math.exp(-dt * (push > stir ? 8 : 1.1)));
   const ease = 1 - Math.exp(-dt * 3);
   color = color.map((c, i) => c + (goal[i] - c) * ease);
-  yaw += (YAW - aim[0] * 0.3 - yaw) * ease; // a smaller yaw faces right, towards the pointer
-  nod += (aim[1] * 0.09 - nod) * ease;
+  follow(dt);
   resize();
   draw();
+}
+
+/** Turns the screen to face the pointer, measured from where the computer stands. A smaller yaw faces right. */
+function follow(dt: number): void {
+  let toYaw = YAW;
+  let toNod = 0;
+  if (pointer) {
+    const box = canvas.getBoundingClientRect();
+    const away = Math.max(1, box.width * 0.9);
+    const x = pointer[0] - box.left - box.width / 2;
+    const y = pointer[1] - box.top - box.height * screenMiddle(laptop);
+    toYaw = -Math.max(-0.6, Math.min(0.6, Math.atan(x / away)));
+    toNod = Math.max(-0.22, Math.min(0.22, Math.atan(y / away) * 0.5));
+  }
+  const ease = 1 - Math.exp(-dt * 9);
+  yaw += (toYaw - yaw) * ease;
+  nod += (toNod - nod) * ease;
+  turning = Math.abs(toYaw - yaw) + Math.abs(toNod - nod) > 0.004;
 }
 
 function wake(): void {
@@ -196,7 +214,7 @@ function wake(): void {
 window.addEventListener("focus", wake);
 document.addEventListener("visibilitychange", wake);
 window.addEventListener("pointermove", (e) => {
-  aim = [(e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1];
+  pointer = [e.clientX, e.clientY];
 });
 
 onThemeChange(() => {
@@ -233,12 +251,15 @@ export function pcPicture(width: number): { image: HTMLCanvasElement; screenMidd
     canvas.height = Math.round(w / ASPECT);
     draw();
   };
+  const pose = [yaw, nod];
+  [yaw, nod] = [YAW, 0]; // the card always shows it from the same side
   shown = target();
   size(width);
   const image = document.createElement("canvas");
   image.width = canvas.width;
   image.height = canvas.height;
   image.getContext("2d")?.drawImage(canvas, 0, 0);
+  [yaw, nod] = pose;
   size(old);
   return { image, screenMiddle: screenMiddle(laptop) };
 }
