@@ -13,7 +13,7 @@ import { pcView } from "../components/pc";
 import { openSheet } from "../components/sheet";
 import { toast } from "../components/toast";
 import { catalogViews, lockWhileBusy, restorePointStatus } from "../data";
-import { button, h, ic, reducedMotion } from "../dom";
+import { button, h, ic } from "../dom";
 import { getLang, t, tx } from "../i18n";
 import {
   oneClickTweaks,
@@ -241,7 +241,7 @@ export function healthPc(
   );
   const tone = health === null ? "ember" : scoreBand(health);
   // Without focus nothing is drawn, so the old number would stay on the screen.
-  if (health === null || from === null || reducedMotion() || !document.hasFocus()) {
+  if (health === null || from === null || !document.hasFocus()) {
     pc.set(health ?? 0, tone);
     return pc.el;
   }

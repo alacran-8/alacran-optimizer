@@ -1,7 +1,7 @@
 // Sidebar + content layout shared by every screen (including Home).
 import type { TweakView } from "../api";
 import { glass } from "../components/glass";
-import { button, h, ic, reducedMotion } from "../dom";
+import { button, h, ic } from "../dom";
 import { t } from "../i18n";
 import { categoriesWithTweaks, CATEGORY_GROUPS } from "../logic";
 import * as router from "../router";
@@ -28,7 +28,7 @@ function slidePill(side: HTMLElement): HTMLElement {
     const top = on.offsetTop;
     pill.style.top = `${top}px`;
     pill.style.height = `${on.offsetHeight}px`;
-    if (pillTop !== null && pillTop !== top && !reducedMotion()) {
+    if (pillTop !== null && pillTop !== top) {
       pill.animate(
         [{ transform: `translateY(${pillTop - top}px)` }, { transform: "none" }],
         { duration: 340, easing: "cubic-bezier(0.3, 1.35, 0.5, 1)" },
@@ -52,7 +52,7 @@ export function slideTab(tabs: HTMLElement, group: string): void {
     line.style.left = `${left}px`;
     line.style.top = `${on.offsetTop + on.offsetHeight - 2}px`;
     line.style.width = `${width}px`;
-    if (lastTab?.group === group && lastTab.left !== left && !reducedMotion()) {
+    if (lastTab?.group === group && lastTab.left !== left) {
       line.animate(
         [
           { transform: `translateX(${lastTab.left - left}px) scaleX(${lastTab.width / width})` },

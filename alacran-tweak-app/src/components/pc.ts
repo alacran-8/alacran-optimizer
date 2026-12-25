@@ -1,6 +1,6 @@
 // The user's computer as a glass tank: the liquid stands at the score. One canvas
 // moves from page to page, so level, colour and motion carry over.
-import { h, reducedMotion } from "../dom";
+import { h } from "../dom";
 import { onThemeChange, themePaint } from "../theme";
 import { focalOf, LEAN, lookOf, pitchOf, prepare, screenMiddle, type Uniforms } from "./pc-gl";
 
@@ -39,6 +39,7 @@ let stir = 0;
 let yaw = YAW;
 let nod = 0;
 let pointer: [number, number] | null = null;
+let moved = false;
 let turning = false;
 
 let raf = 0;
@@ -140,7 +141,7 @@ function drawFlat(): void {
 
 // Runs at about 30 frames a second and only while the window is in front, so it
 // costs nothing during a game.
-const mayMove = () => document.hasFocus() && !document.hidden && !reducedMotion();
+const mayMove = () => !document.hidden && (document.hasFocus() || turning); // it finishes its turn before it rests
 
 function resize(): void {
   const width = canvas.parentElement?.offsetWidth || canvas.clientWidth || 440;
@@ -160,10 +161,10 @@ function tick(now: number): void {
     return;
   }
   raf = requestAnimationFrame(tick);
-  if (last && now - last < (turning ? 12 : 30)) return; // smoother while it follows the pointer
+  if (last && now - last < (turning ? 0 : 12)) return; // every frame of the display while it follows the pointer
   const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 30;
   // A GPU that cannot keep up gets fewer pixels instead of a stutter.
-  slow = last && now - last > 55 ? slow + 1 : Math.max(0, slow - 0.25);
+  slow = last && now - last > (quality > 0.7 ? 28 : 55) ? slow + 1 : Math.max(0, slow - 0.25);
   if (slow > 20 && quality > 0.5) {
     quality *= 0.75;
     slow = 0;
@@ -192,17 +193,18 @@ function tick(now: number): void {
 
 /** Turns the screen to face the pointer, measured from where the computer stands. A smaller yaw faces right. */
 function follow(dt: number): void {
-  let toYaw = YAW;
-  let toNod = 0;
+  // Until the pointer first moves it stands at an angle; once it has, it faces the pointer or straight ahead.
+  let toYaw = moved ? 0 : YAW;
+  let toNod = moved ? -pitchOf(laptop) * 0.6 : 0;
   if (pointer) {
     const box = canvas.getBoundingClientRect();
-    const away = Math.max(1, box.width * 0.9);
+    const away = Math.max(1, box.width * 0.6);
     const x = pointer[0] - box.left - box.width / 2;
     const y = pointer[1] - box.top - box.height * screenMiddle(laptop);
-    toYaw = -Math.max(-0.6, Math.min(0.6, Math.atan(x / away)));
-    toNod = Math.max(-0.22, Math.min(0.22, Math.atan(y / away) * 0.5));
+    toYaw = -Math.max(-0.8, Math.min(0.8, Math.atan(x / away)));
+    toNod += Math.max(-0.3, Math.min(0.3, Math.atan(y / away) * 0.5));
   }
-  const ease = 1 - Math.exp(-dt * 9);
+  const ease = 1 - Math.exp(-dt * 14);
   yaw += (toYaw - yaw) * ease;
   nod += (toNod - nod) * ease;
   turning = Math.abs(toYaw - yaw) + Math.abs(toNod - nod) > 0.004;
@@ -215,7 +217,16 @@ window.addEventListener("focus", wake);
 document.addEventListener("visibilitychange", wake);
 window.addEventListener("pointermove", (e) => {
   pointer = [e.clientX, e.clientY];
+  moved = true;
 });
+const rest = () => {
+  if (!pointer) return;
+  pointer = null;
+  turning = true;
+  wake();
+};
+document.documentElement.addEventListener("pointerleave", rest);
+window.addEventListener("blur", rest);
 
 onThemeChange(() => {
   goal = toneOf(tone);

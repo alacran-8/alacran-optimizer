@@ -3092,26 +3092,6 @@ button.tool > .ic {
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  /* The backdrop is a painting, not transparency, so it stays. */
-  .glass,
-  .modal,
-  .sheet,
-  .toast {
-    background: rgb(var(--panel));
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
 /* ---------- Before / after, startup, profiles, temperature, internet, disk ---------- */
 .fine {
   color: var(--mut);

@@ -36,6 +36,3 @@ export function button(
   b.addEventListener("click", onClick);
   return b;
 }
-
-export const reducedMotion = (): boolean =>
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;

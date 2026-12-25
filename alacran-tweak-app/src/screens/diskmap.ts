@@ -4,7 +4,7 @@ import { errorText } from "../apply";
 import { progressBar } from "../components/progress";
 import { toast } from "../components/toast";
 import { catalogViews, lockWhileBusy, pageJob, stopJob } from "../data";
-import { button, h, ic, reducedMotion } from "../dom";
+import { button, h, ic } from "../dom";
 import { getLang, t } from "../i18n";
 import { DISK_KINDS, diskKind, formatSize, squarify, type DiskKind } from "../logic";
 import { pageHead, withSidebar } from "./layout";
@@ -40,7 +40,7 @@ function mapView(drive: Drive, map: DiskMap): HTMLElement {
     const stage = host.querySelector<HTMLElement>(".map");
     const layer = host.querySelector<HTMLElement>(".map-layer");
     (host.querySelector<HTMLElement>(".map .tile") ?? host).focus({ preventScroll: true });
-    if (!old || !stage || !layer || reducedMotion()) return;
+    if (!old || !stage || !layer) return;
     const box = from ?? layer.querySelector<HTMLElement>(`[data-name="${CSS.escape(child?.name ?? "")}"]`);
     if (!box) return;
     const [x, y, w, d] = [box.style.left, box.style.top, box.style.width, box.style.height].map(parseFloat);

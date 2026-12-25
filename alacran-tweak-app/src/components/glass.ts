@@ -113,7 +113,6 @@ function release(id: string): void {
 export function glass<T extends HTMLElement>(el: T): T {
   el.classList.add("glass");
   if (typeof ResizeObserver === "undefined") return el;
-  if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return el;
   let current = "";
   let timer = 0;
   const fit = () => {
