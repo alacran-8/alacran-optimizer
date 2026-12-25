@@ -7,7 +7,7 @@ import { button, h, ic } from "../dom";
 import { t } from "../i18n";
 import { pageHead, withSidebar } from "./layout";
 
-export const VERSION = "3.0.0";
+export const VERSION = "3.0.1";
 const GITHUB = "https://github.com/alacran-8/alacran-tweaking-tool";
 const RELEASES = "https://github.com/alacran-8/alacran-tweaking-tool/releases";
 const PORTFOLIO = "https://dilsadseker.dev";
